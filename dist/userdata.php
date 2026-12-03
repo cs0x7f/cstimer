@@ -20,7 +20,13 @@
 	header("Access-Control-Allow-Origin: *");
 	$uid = $_POST['id'];
 
-	$db = new mysqli('localhost', 'cstimer', '', 'cstimer');
+	$db = new mysqli(
+		getenv('CSTIMER_DB_HOST'),
+		getenv('CSTIMER_DB_USER'),
+		getenv('CSTIMER_DB_PASSWORD'),
+		getenv('CSTIMER_DB_NAME'),
+		(int)(getenv('CSTIMER_DB_PORT') ?: 3306)
+	);
 	if ($db->connect_errno) {
 		echo '{"retcode":500,"reason":"db connect error"}';
 		die('Could not connect: ' . $db->connect_error);
