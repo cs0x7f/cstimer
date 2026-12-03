@@ -20,7 +20,13 @@
 	header("Access-Control-Allow-Origin: *");
 	$uid = $_POST['id'];
 
-	$db = new mysqli('localhost', 'cstimer', '', 'cstimer');
+	$db = new mysqli(
+		getenv('CSTIMER_DB_HOST'),
+		getenv('CSTIMER_DB_USER'),
+		getenv('CSTIMER_DB_PASSWORD'),
+		getenv('CSTIMER_DB_NAME'),
+		(int)(getenv('CSTIMER_DB_PORT') ?: 3306)
+	);
 	if ($db->connect_errno) {
 		echo '{"retcode":500,"reason":"db connect error"}';
 		die('Could not connect: ' . $db->connect_error);
@@ -50,7 +56,7 @@
 					SELECT `value_len`, `value_nsolv`, `upload_time` FROM `export_data` WHERE `uid` = '$uid'
 					UNION ALL 
 					SELECT 0, `value_nsolv`, `upload_time` FROM `export_data2` WHERE `uid` = '$uid'
-				) t1 ORDER BY `upload_time` DESC";
+				) t1 ORDER BY `upload_time` DESC LIMIT 10";
 		$ret = $db->query($sql);
 		if ($ret === false) {
 			echo '{"retcode":500,"reason":"db select error"}';
