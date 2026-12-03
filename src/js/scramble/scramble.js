@@ -499,7 +499,7 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 			inputDiv = $('<table>');
 			inputText = $('<textarea style="width:100%;height:100%;">');
 			puzzleSelect = $('<select>');
-			var puzzles = ["333", "222so", "444wca", "555wca", "666wca", "777wca", "clkwca", "mgmp", "pyrso", "skbso", "sqrs"];
+			var puzzles = ["333", "222so", "444wca", "555wca", "666wca", "777wca", "clkwca", "mgmp", "pyrso", "skbso", "ftoso", "sqrs"];
 			for (var i = 0; i < puzzles.length; i++) {
 				puzzleSelect.append($('<option>').val(puzzles[i]).html(menu.getValName(puzzles[i])));
 			}
