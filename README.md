@@ -43,3 +43,9 @@ Some features of csTimer may not work properly on domains other than "cstimer.ne
 # csTimer Module
 
 Since [cb6c4266](https://github.com/cs0x7f/cstimer/commit/cb6c42667dc5e68717b2d5ac8fb0623f87a5f1cd), you can use some csTimer features through the npm package [cstimer_module](https://www.npmjs.com/package/cstimer_module), e.g. generating large amounts of scrambles. For usage details, refer to the npm page. If you run into any problems, please open an issue in this repository.
+
+# Additional Permission for Mobile App Store Distribution
+
+The copyright holders of this Program (cstimer and cstimer_module) hereby grant an additional permission under section 7 of the GNU General Public License, version 3 ("GPLv3"), to convey the Program through mobile application stores (including Apple App Store and Google Play) notwithstanding the requirements of section 6 of GPLv3 regarding Installation Information.
+
+This permission is granted provided that you conspicuously offer the Corresponding Source to all recipients via a public repository and do not further restrict their rights under GPLv3.
