@@ -3,6 +3,7 @@
 var exportFunc = execMain(function() {
 	var wcaLoginUrl = 'https://www.worldcubeassociation.org/oauth/authorize?client_id=63a89d6694b1ea2d7b7cbbe174939a4d2adf8dd26e69acacd1280af7e7727554&response_type=code&scope=public&redirect_uri=' + encodeURI(location.href.split('?')[0]);
 	var gglLoginUrl = 'https://accounts.google.com/o/oauth2/v2/auth?client_id=738060786798-octf9tngnn8ibd6kau587k34au263485.apps.googleusercontent.com&response_type=token&scope=https://www.googleapis.com/auth/drive.appdata&redirect_uri=' + encodeURI(location.href.split('?')[0]);
+	var USER_CANCEL = '__CSTIMER_USER_CANCEL__';
 
 	var exportDiv = $('<div />');
 	var exportTable = $('<table class="expOauth expUpDown">');
@@ -286,7 +287,7 @@ var exportFunc = execMain(function() {
 			msgf.push((ff + 1) + '. ' + msgfmt.replace('%s', nsolv || (size ? Math.ceil(size / 1024) + ' KB' : 'N/A'))
 				.replace('%t', new Date(files[ff].modifiedTime).toLocaleString()));
 		}
-		return ~~$.prompt(msgf.join('\n'), '1');
+		return $.prompt(msgf.join('\n'), '1');
 	}
 
 	function downloadData(e) {
@@ -306,6 +307,10 @@ var exportFunc = execMain(function() {
 			var idx = 1;
 			if (kernel.getProp('expp')) {
 				idx = promptWhichFile(val['files'] || mathlib.valuedArray(cnt, {}));
+				if (idx == null) {
+					return Promise.reject(USER_CANCEL);
+				}
+				idx = ~~idx;
 				if (idx <= 0 || idx > cnt) {
 					return Promise.reject(LGHINT_INVALID);
 				}
@@ -391,6 +396,9 @@ var exportFunc = execMain(function() {
 			}, 'json');
 		}
 		return jobs.then(cntCallback).catch(function(msg) {
+			if (msg === USER_CANCEL) {
+				return;
+			}
 			$.alert(EXPORT_ERROR + (msg ? ': ' + msg : ''));
 		}).then(function() {
 			target.html(rawText);
@@ -416,7 +424,7 @@ var exportFunc = execMain(function() {
 			}
 			var idx = 1;
 			if (kernel.getProp('expp')) {
-				idx = promptWhichFile(files);
+				idx = ~~promptWhichFile(files);
 				if (idx <= 0 || idx > files.length) {
 					return updateUserInfoFromGGL();
 				}
