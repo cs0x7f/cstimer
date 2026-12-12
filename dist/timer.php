@@ -1,14 +1,5 @@
 <?php
-// if ($_SERVER['HTTP_HOST'] == "www.cstimer.net" && !isset($_REQUEST['noredirect'])) {
-//   header("HTTP/1.1 301 Moved Permanently"); 
-//   header("Location: https://cstimer.net".$_SERVER["REQUEST_URI"]);
-//   die(0);
-// }
-// if ($_SERVER['HTTP_HOST'] == "cstimer.net" && !((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || $_SERVER['SERVER_PORT'] == 443)) {
-//   header("HTTP/1.1 301 Moved Permanently"); 
-//   header("Location: https://cstimer.net".$_SERVER["REQUEST_URI"]);
-//   die(0);
-// }
+ob_start();
 ?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
 <html manifest="cache.manifest">
@@ -51,3 +42,8 @@
 <tr><td id="multiphase"></td></tr>
 </tbody></table>
 </body></html>
+<?php
+$__e = '"' . md5($__h = ob_get_clean()) . '"';
+header('ETag: ' . $__e);
+if (in_array(trim($_SERVER['HTTP_IF_NONE_MATCH'] ?? ''), [$__e, 'W/' . $__e], true)) exit(http_response_code(304));
+echo $__h;
