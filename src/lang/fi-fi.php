@@ -1,4 +1,4 @@
-<h1>csTimer version <?php echo $version;?> - Professional Speedcubing/Training Timer</h1>
+<h1>csTimer versio <?php echo $version;?> - Ammattimainen speedcubing/harjoittelutimeri</h1>
 <?php include('lang.php') ?>
 <h2>Introduction</h2>
 <p>csTimer is a professional timing program designed for Rubik's cube speedsolvers, it provides:</p>
@@ -85,7 +85,7 @@
 <li><strong data="opt_preTime">Time to hold the space bar (seconds)</strong>. How long the space bar should be held before the timer turns green.</li>
 <li><strong data="opt_phases">Monivaiheinen</strong>. Number of phases, press any key to mark a split point when timing.</li>
 <li><strong data="opt_stkHead">Use Stackmat status information</strong>. Stackmat will report its state, e.g. whether left or right area is touched, then csTimer is able to use these information, however, the data error might occur and cause unexpected behavior.</li>
-<li><strong data="opt_scrSize">Sekoituksen pituus</strong>. Size of the scramble text.</li>
+<li><strong data="opt_scrSize">Sekoituksen koko</strong>. Size of the scramble text.</li>
 <li><strong data="opt_scrASize">Auto scramble size</strong>. The size of the scramble text will be automatically adjusted by the length of the scramble, which works with together previous option.</li>
 <li><strong data="opt_scrMono">tasalevyinen sekoitus</strong>. Use monospaced font for scramble text.</li>
 <li><strong data="opt_scrLim">Rajoita sekoitusalueen korkeutta</strong>. When the scramble area is too high, a scroll bar will occur to avoid the raising of the scramble panel.</li>

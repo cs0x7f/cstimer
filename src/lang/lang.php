@@ -23,7 +23,7 @@
 <option value="?lang=pl-pl">Polski</option>
 <option value="?lang=pt-pt">Português</option>
 <option value="?lang=ro-ro">Română</option>
-<option value="?lang=ru-ru">Pусский</option>
+<option value="?lang=ru-ru">Русский</option>
 <option value="?lang=sk-sk">Slovenčina</option>
 <option value="?lang=sl-si">Slovenski</option>
 <option value="?lang=sr-sp">Српски</option>

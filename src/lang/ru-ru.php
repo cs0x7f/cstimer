@@ -1,4 +1,4 @@
-<h1>csTimer версии <?php echo $version;?> - профессиональный спидкубинг/тренировачный таймер</h1>
+<h1>csTimer версия <?php echo $version;?> - Профессиональный таймер для спидкубинга/тренировок</h1>
 <?php include('lang.php') ?>
 <h2>Введение</h2>
 <p>csTimer - это профессиональный таймер, предназначенный для спидкуберов, он предоставляет:</p>
@@ -82,8 +82,8 @@
 <li><strong data="opt_input">вставлять время с</strong>. csTimer может добавлять сборки разными способами, кроме клавиатуры он поддерживает ввод вручную, автоматическую запись времени из стакмата и подключение к смарт-кубу по bluetooth</li>
 <li><strong data="opt_intUN">Единица измерения при вводе целого числа</strong>. Когда вы вводите целое число XXX в поле ввода, что означает, XXX секунд или XXX наносекунд, или XXX миллисекунд?</li>
 <li><strong data="opt_timeU">обновление таймера</strong>. Как часто обновляется таймер.</li>
-<li><strong data="opt_preTime">время пространства(секунд)</strong>. Как долго пробел должен удерживаться перед тем, как таймер станет зелёным.</li>
-<li><strong data="opt_phases">число этапов</strong>. Количество фаз, нажмите любую клавишу, чтобы отметить разделение</li>
+<li><strong data="opt_preTime">Время удержания пробела (секунды)</strong>. Как долго пробел должен удерживаться перед тем, как таймер станет зелёным.</li>
+<li><strong data="opt_phases">Многофазный</strong>. Количество фаз, нажмите любую клавишу, чтобы отметить разделение</li>
 <li><strong data="opt_stkHead">Использовать информацию о статусе Stackmat</strong>. Стакмат будет сообщать о своем состоянии, например прикосновение с левой или правой частью, затем csTimer может использовать эту информацию, но ошибка может привести к непредсказуемому поведению.</li>
 <li><strong data="opt_scrSize">размер скрамбла</strong>. Размер текста скрамбла.</li>
 <li><strong data="opt_scrASize">Размер автоматического скрамбла</strong>. Размер текста скрамбла будет автоматически подстраиваться под длину скрамбла. Работает с прошлой опцией.</li>
@@ -97,7 +97,7 @@
 <li><strong data="opt_scrKeyM">Главный(ые) ход(ы) в скрамбле</strong>. Mark a key move in the scramble, e.g. the move that take the state away from square shape in SQ1 scrambles.</li>
 <li><strong data="opt_scrClk">Действие при нажатии на скрамбл</strong>. Поведение когда нажимается текст скрамбла - копировать скрамбл или сгенерировать новый скрамбл.</li>
 <li><strong data="opt_trim">Кол-во лучших сборок, не учитываемых при подсчете среднего времени</strong>. Количество сборок от лучших до худших которые не учитывается при расчете среднего</li>
-<li><strong data="opt_statsum">как суммарный после списка времени</strong>. Показывать окно статистики перед списком времени.</li>
+<li><strong data="opt_statsum">Показывать сводку перед списком времени</strong>. Показывать окно статистики перед списком времени.</li>
 <li><strong data="opt_statthres">Показывать целевое время лучшей сборки сеанса</strong>. In the statistics table, the time required to refresh personal best after next solve is displayed. "N/A" means the next solve will not refresh PB no matter how fast it is, "&#8734;" means any time except DNF will refresh PB.</li>
 <li><strong data="opt_printScr">печатать скрамблы в статистику</strong>. Print scramble in round statistics dialog.</li>
 <li><strong data="opt_printDate">Добавлять дату сборки в статистику</strong>. Print solving date in round statistics dialog.</li>
@@ -109,7 +109,7 @@
 <li><strong data="opt_rsfor1s">Показывать статистику при нажатии на номер сборки</strong>. When click the first row of the time list, show a round statistics for a single solve.</li>
 <li><strong data="opt_statal">Статистические индикаторы</strong>. Statistical indicator for the statistics table, when customizing, aoX and moX are available.</li>
 <li><strong data="opt_delmul">Включить множественное удаление</strong>. Able to delete multiple solves starts from a solve, for avoid misunderstand, the selected solve will be the oldest solve to delete.</li>
-<li><strong data="opt_disPrec">точное распределение времени</strong>. Time interval for the time distribution tool.</li>
+<li><strong data="opt_disPrec">точность распределения времени</strong>. Time interval for the time distribution tool.</li>
 <li><strong data="opt_solSpl">Показывать решение постепенно</strong>. If selected, only the length of a solution from a solver is displayed, and you can view the solution one move by one move, otherwise, the whole solution is displayed.</li>
 <li><strong data="opt_imgSize">Размер изображения скрамбла</strong>. Set the size of scramble image.</li>
 <li><strong data="opt_NTools">количество инструментов</strong>. csTimer is able to show up to 4 tools simultaneously.</li>
@@ -128,7 +128,7 @@
 </ul>
 <h2>Подробности инструментов</h2>
 <ul>
-<li><strong data="tool_scrgen">ГенераторСкрамблов</strong>. Вы можете сгенерировать до 999 скрамблов одним кликом при помощи этого инструмента.</li>
+<li><strong data="tool_scrgen">Генератор скрамблов</strong>. Вы можете сгенерировать до 999 скрамблов одним кликом при помощи этого инструмента.</li>
 <li><strong data="tool_cfm">Подтвердить время</strong>. Инструмент для просмотра текущих решений с его комментарием, скрамблом, дата и реконструкция, если таковые имеются; это также диалоговое окно, видимое при нажатие на решение.</li>
 <li><strong data="tool_hugestats">межсессионная статистика</strong>. Вы можете использовать межсессионную статистику с помощью этого инструмента.</li>
 <li><strong data="tool_stats">Статистика</strong>. Таблица со статистикой, похожая на таблицу в панели времени списка.</li>

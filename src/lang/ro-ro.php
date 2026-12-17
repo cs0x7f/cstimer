@@ -1,4 +1,4 @@
-<h1>csTimer version <?php echo $version;?> - Professional Speedcubing/Training Timer</h1>
+<h1>csTimer versiunea <?php echo $version;?> - Cronometru profesional pentru speedcubing/antrenament</h1>
 <?php include('lang.php') ?>
 <h2>Introduction</h2>
 <p>csTimer is a professional timing program designed for Rubik's cube speedsolvers, it provides:</p>
@@ -72,7 +72,7 @@
 <li><strong data="opt_wndTool">Stil afișare panou de unelte</strong>. Make tool panel embedded into background.</li>
 <li><strong data="opt_bgImgO">background image opacity</strong>. Opacity of the background image.</li>
 <li><strong data="opt_bgImgS">background image</strong>. You can select your own image as the background image, however, only https urls are available due to security constraint of the browser.</li>
-<li><strong data="opt_timerSize">marimea timer-urui</strong>. Set the size of main timer.</li>
+<li><strong data="opt_timerSize">mărimea cronometrului</strong>. Set the size of main timer.</li>
 <li><strong data="opt_smallADP">A se utiliza font mic după zecimală</strong>. Use a smaller font size after the digital point in main timer.</li>
 <li><strong data="opt_color">Alegeți culoarea temei</strong>. Select color schemes of csTimer. Click csTimer's logo to show more color schemes.</li>
 <li><strong data="opt_useMouse">folosește cronometrul mouse-ului</strong>. Use mouse to start timer, keyboard-trigger will also be available.</li>
@@ -82,7 +82,7 @@
 <li><strong data="opt_input">intrând în timpuri cu</strong>. csTimer is able to add solves by several ways, it supports manually input, automatically record from a stackmat timer, connect to a bluetooth smart cube or play virtual Rubik's cube, besides keyboard timing.</li>
 <li><strong data="opt_intUN">Unit when entering an integer</strong>. When you type an integer XXX in the input box, what does it mean, XXX second or XXX centisecond or XXX millisecond?</li>
 <li><strong data="opt_timeU">actualizarea temporizatorului este</strong>. How timer is updated when timing.</li>
-<li><strong data="opt_preTime">timpul de menținere a spațiului în minus (secunde))</strong>. How long the space bar should be held before the timer turns green.</li>
+<li><strong data="opt_preTime">timpul de menținere a barei de spațiu (secunde)</strong>. How long the space bar should be held before the timer turns green.</li>
 <li><strong data="opt_phases">mai multe faze</strong>. Number of phases, press any key to mark a split point when timing.</li>
 <li><strong data="opt_stkHead">Use Stackmat status information</strong>. Stackmat will report its state, e.g. whether left or right area is touched, then csTimer is able to use these information, however, the data error might occur and cause unexpected behavior.</li>
 <li><strong data="opt_scrSize">Mărimea amestecării.</strong>. Size of the scramble text.</li>
@@ -94,7 +94,7 @@
 <li><strong data="opt_scrNeut">Color neutral</strong>. If turned on, the position/first-layer color of some training scrambles will be random.</li>
 <li><strong data="opt_scrEqPr">Probabilities for training-scramble states</strong>. For training scrambles, the probability of each case can be set to: follow the probability of the actual solving process; or let all cases appear with equal probability; or let all cases appear randomly in sequence (that is, to ensure that all N cases appear at least once in the next 2 N scrambles).</li>
 <li><strong data="opt_scrFast">Amestecare rapida pentru 4x4x4 (non-oficială)</strong>. WCA official 4x4x4 scramble requires huge computation resources, select this option to use a random-move scramble for 4x4x4 instead.</li>
-<li><strong data="opt_scrKeyM">Etichetați mișcarea (mutările) cheii în amestecare</strong>. Mark a key move in the scramble, e.g. the move that take the state away from square shape in SQ1 scrambles.</li>
+<li><strong data="opt_scrKeyM">Etichetați mișcările-cheie din amestecare</strong>. Mark a key move in the scramble, e.g. the move that take the state away from square shape in SQ1 scrambles.</li>
 <li><strong data="opt_scrClk">Action when clicking scramble</strong>. Behavior when you click on the scramble text, copy scramble or generate next scramble.</li>
 <li><strong data="opt_trim">Number of solves trimmed from the better side</strong>. Number of solves trimmed at head and tail of solves when calculating average.</li>
 <li><strong data="opt_statsum">Show summary before time list</strong>. Show the statistics table before time list.</li>

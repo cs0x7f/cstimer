@@ -1,4 +1,4 @@
-<h1>h</h1>
+<h1>csTimer verzia <?php echo $version;?> - Profesionálny časovač na speedcubing/tréning</h1>
 <?php include('lang.php') ?>
 <h2>Introďúšon</h2>
 <p>csTimer is a professional timing program designed for Rubik's cube speedsolvers, it provides:</p>
@@ -63,7 +63,7 @@
 <li><strong data="opt_expp">Import non-latest data</strong>. If you've uploaded multiple backups, you can import from one of the up to 10 most recently uploaded backups, if you accidentally upload an empty backup, this option will help you retrieve your solves.</li>
 <li><strong data="opt_useLogo">hint messages in logo</strong>. csTimer's Logo will serve as an information display panel that prompts for a variety of information you may be interested in, such as breaking PB.</li>
 <li><strong data="opt_showAvg">show average label</strong>. Two lines of labels are displayed below the the main timer, the current two averages, ao5 and ao12 by default.</li>
-<li><strong data="opt_zoom">Lupa</strong>. You can adjust sizes of all elements by this option.</li>
+<li><strong data="opt_zoom">Priblíženie</strong>. You can adjust sizes of all elements by this option.</li>
 <li><strong data="opt_font">Select timer&#x27;s font</strong>. Font of the main timer.</li>
 <li><strong data="opt_uidesign">UI design is</strong>. You can switch ui design to material-like, or hide shadows by this option.</li>
 <li><strong data="opt_view">UI style is</strong>. Switch between desktop and mobile views.</li>

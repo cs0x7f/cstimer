@@ -63,7 +63,7 @@
 <li><strong data="opt_expp">Importar datos no actualizados</strong>. Si has exportado múltiples copias de seguridad, puedes importar de una de las 10 copias más recientes. En caso de que accidentalmente exportes una copia vacía, esta opción te ayudará a recuperar tus tiempos.</li>
 <li><strong data="opt_useLogo">Mensajes de sugerencias en el logo</strong>. El logo de csTimer sirve como una pantalla para mostrar información de interés, tal como romper récords personales.</li>
 <li><strong data="opt_showAvg">Mostrar la información de avg</strong>. Dos líneas de información son mostradas bajo el cronómetro principal, los promedios de 5 y 12 actuales, por defecto, aunque pueden modificarse estos valores.</li>
-<li><strong data="opt_zoom">Distancia de visión</strong>. Puedes ajustar los tamaños de todos los elementos con esta opción.</li>
+<li><strong data="opt_zoom">Zoom</strong>. Puedes ajustar los tamaños de todos los elementos con esta opción.</li>
 <li><strong data="opt_font">Selecciona la fuente del cronómetro</strong>. Fuente del cronómetro principal.</li>
 <li><strong data="opt_uidesign">El diseño de interfaz de usuario es</strong>. Puedes cambiar el diseño de la interfaz por uno más material, u ocultar las sombras con esta opción.</li>
 <li><strong data="opt_view">Estilo de la interfaz del usuario</strong>. Cambiar entre modo de Computador o modo de Móviles.</li>
@@ -96,7 +96,7 @@
 <li><strong data="opt_scrFast">Usar scramble rápido para 4x4x4 (no oficial)</strong>. La mezcla 4x4x4 oficial de la WCA requiere una alta cantidad de recursos de cálculo, selecciona esta opción para utilizar una mezcla basada en movimientos al azar para el 4x4x4</li>
 <li><strong data="opt_scrKeyM">Movimiento(s) clave de la etiqueta en el scramble</strong>. Marque un movimiento clave en la mezcla, por ej.: el movimiento que quita el estado de forma cuadrada en las mezclas de SQ1</li>
 <li><strong data="opt_scrClk">Acción al hacer clic en mezcla</strong>. Comportamiento al hacer clic en el texto de la mezcla, copiar la mezcla o generar la siguiente mezcla.</li>
-<li><strong data="opt_trim">Cantidad de soluciones recortadas a cada lado</strong>. Eliminar la primera y última solución cuando se calcula el promedio de soluciones</li>
+<li><strong data="opt_trim">Número de resoluciones recortadas del lado mejor</strong>. Eliminar la primera y última solución cuando se calcula el promedio de soluciones</li>
 <li><strong data="opt_statsum">mostrar resumen antes de la lista de tiempos</strong>. Mostrar la tabla de estadísticas antes de la lista de tiempo.</li>
 <li><strong data="opt_statthres">Show target time for session best</strong>. In the statistics table, the time required to refresh personal best after next solve is displayed. "N/A" means the next solve will not refresh PB no matter how fast it is, "&#8734;" means any time except DNF will refresh PB.</li>
 <li><strong data="opt_printScr">Publicar mezcla(s) en las estadísticas.</strong>. Mostrar la mezcla en el cuadro de estadísticas redondo</li>
@@ -107,7 +107,7 @@
 <li><strong data="opt_statclr">Habilitar vaciado de sesión</strong>. Cuando está desactivado, un botón '+' (para crear una sesión) reemplazará el botón 'X' del selector de sesiones, Por lo tanto, al hacer clic se creará una nueva sesión vacía en lugar de borrar toda la sesión.</li>
 <li><strong data="opt_absidx">Mostrar índice absoluto en el informe de estadísticas</strong>. Mostrar índice absoluto en la sesión en lugar de 1 a número de soluciones (por ejemplo, 1/2/3 para mo3) en estadísticas redondeadas.</li>
 <li><strong data="opt_rsfor1s">Mostrar estadística al hacer clic en resolver número</strong>. Cuando haga clic en la primera fila de la lista de tiempos, muestre una estadística redondeada para una sola solución.</li>
-<li><strong data="opt_statal">Indicadores estáticos</strong>. Indicador estático para la tabla de estadísticas, al personalizar, aoX y moX están disponibles.</li>
+<li><strong data="opt_statal">Indicadores estadísticos</strong>. Indicador estático para la tabla de estadísticas, al personalizar, aoX y moX están disponibles.</li>
 <li><strong data="opt_delmul">Habilitar eliminación múltiple</strong>. la posibilidad de eluminiar múltiples soluciones comienza desde una solución, para evitar malentendidos, la solución seleccionada será la más antigua a eliminar.</li>
 <li><strong data="opt_disPrec">Precisión de la distribución de tiempos</strong>. Intervalo de tiempo para la herramienta de distribución de tiempo.</li>
 <li><strong data="opt_solSpl">Mostrar la solución progresivamente</strong>. Si se selecciona, solo se muestra la longitud de la solución de la solución, y usted puede ver la solución paso a paso, de lo contrario, toda la solución se muestra.</li>
@@ -118,7 +118,7 @@
 <li><strong data="opt_vrcSpeed">Velocidad base VRC (Giros por segundo)</strong>. Velocidad básica de giro del cubo virtual de Rubik, el giro se acelerará si hay múltiples movimientos para girar.</li>
 <li><strong data="opt_vrcMP">Multi-fase</strong>. División multi-fase automática para cubo de Rubik virtual y Bluetooth.</li>
 <li><strong data="opt_giiMode">Bluetooth cube mode</strong>. Usage mode of smart cube: In normal mode, you need to manually scramble the cube until it is consistent with the scrambled state; in training mode, after pressing the space (or touching the screen on the touch screen), the virtual cube will directly change to the scrambled state. You need to solve virtual cube partially (depends on scramble, e.g. permutation of last layer is not checked in oll training) instead of physical cube; In continuous training mode, in addition to training mode, once the virtual cube is solved, you will directly enter the next solve without pressing space. You can also press ESC (on a touch screen, hold the screen for 2 seconds) to exit the solve.</li>
-<li><strong data="opt_giiVRC">Mostral cubo Giiker virtual</strong>. Mostrar un cubo de Rubik virtual en el cronómetro principal cuando se conecta a un cubo bluetooth.</li>
+<li><strong data="opt_giiVRC">Mostrar cubo Giiker virtual</strong>. Mostrar un cubo de Rubik virtual en el cronómetro principal cuando se conecta a un cubo bluetooth.</li>
 <li><strong data="opt_giiSD">Indicar el final del scramble por el tiempo de espera</strong>. Para un cubo bluetooth, csTimer no puede saber si un movimiento de mezcla o resolución.</li>
 <li><strong data="opt_giiSK">Indicar fin del scramble con la barra espaciadora</strong>. Cuando se presiona la barra espaciadora, el cubo bluetooth se marcará como mezclado, cualquier movimiento después eso se tomará como el comienzo del cronómetro.</li>
 <li><strong data="opt_giiSM">Indicar fin del scramble haciendo</strong>. Usa secuencias específicas de movimiento en el cubo bluetooth para marcar la mezcla.</li>
@@ -130,7 +130,7 @@
 <ul>
 <li><strong data="tool_scrgen">Generador de mezcla</strong>. Usted puede generar hasta 999 mezclas con un solo clic con esta herramienta.</li>
 <li><strong data="tool_cfm">Confirmar tiempo </strong>. Herramienta para ver las soluciones actuales con su comentario, mezcla, fecha de resolución y la reconstrucción si está disponible, que es también el diálogo cuando hace clic en una solución.</li>
-<li><strong data="tool_hugestats">estadísticas de la sesión de cruz</strong>. Usted puede hacer estadísticas de sesiones cruzadas con esta herramienta.</li>
+<li><strong data="tool_hugestats">estadísticas entre sesiones</strong>. Usted puede hacer estadísticas de sesiones cruzadas con esta herramienta.</li>
 <li><strong data="tool_stats">Estadísticas</strong>. Tabla de estadística similar con la tabla en el panel de tiempos de la lista.</li>
 <li><strong data="tool_distribution">Distribución de tiempos</strong>. La distribución del tiempo y el análisis de estabilidad, &lt;X Y/Z significa que hay soluciones Y totalmente inferiores a X segundos, y todas las últimas soluciones Z son menos de X segundos en la sesión.</li>
 <li><strong data="tool_trend">Tendencia del tiempo</strong>. Muestra una curva de tendencia de todas las soluciones en la sesión actual.</li>

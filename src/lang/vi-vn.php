@@ -1,4 +1,4 @@
-<h1>csTimer phiên bản <?php echo $version;?> - Chuyên Nghiệp Đồng hồ đếm giờ cho việc luyện tập speedcubing</h1>
+<h1>csTimer phiên bản <?php echo $version;?> - Đồng hồ bấm giờ chuyên nghiệp cho luyện tập speedcubing</h1>
 <?php include('lang.php') ?>
 <h2>Giới thiệu</h2>
 <p>csTimer là một chương trình đếm giờ chuyên nghiệp được thiết kế cho những người giải khối vuông Rubik chuyên nghiệp; chương trình này cung cấp:</p>
@@ -58,11 +58,11 @@
 <ul>
 <li><strong data="opt_ahide">ẩn tất cả khi giải</strong>. Hide logo and all panels when timing.</li>
 <li><strong data="opt_useMilli">sử dụng 0.001s</strong>. Display the millisecond digit, no matter whether it is checked, the internal timing accuracy of csTimer is 1 millisecond.</li>
-<li><strong data="opt_timeFormat">Thể loại thời gian</strong>. Time format to display.</li>
+<li><strong data="opt_timeFormat">Định dạng thời gian</strong>. Time format to display.</li>
 <li><strong data="opt_atexpa">Tự Động Xuất (mỗi 100 lượt giải)</strong>. If checked, csTimer will export the solves automatically per 100 solves to the specified place, local file, csTimer server, or Google Storage.</li>
 <li><strong data="opt_expp">Thêm vào dữ liệu cũ</strong>. If you've uploaded multiple backups, you can import from one of the up to 10 most recently uploaded backups, if you accidentally upload an empty backup, this option will help you retrieve your solves.</li>
 <li><strong data="opt_useLogo">hint messages in logo</strong>. csTimer's Logo will serve as an information display panel that prompts for a variety of information you may be interested in, such as breaking PB.</li>
-<li><strong data="opt_showAvg">cho xem avg ở dưới timer</strong>. Two lines of labels are displayed below the the main timer, the current two averages, ao5 and ao12 by default.</li>
+<li><strong data="opt_showAvg">Hiển thị nhãn trung bình</strong>. Two lines of labels are displayed below the the main timer, the current two averages, ao5 and ao12 by default.</li>
 <li><strong data="opt_zoom">Phóng to</strong>. You can adjust sizes of all elements by this option.</li>
 <li><strong data="opt_font">Kiểu chữ timer</strong>. Font of the main timer.</li>
 <li><strong data="opt_uidesign">Thiết kế giao diện</strong>. You can switch ui design to material-like, or hide shadows by this option.</li>
@@ -70,24 +70,24 @@
 <li><strong data="opt_wndScr">Cách hiển thị thanh công thức tráo</strong>. Make scramble panel embedded into background.</li>
 <li><strong data="opt_wndStat">Cách hiển thị thanh thống kê thời gian</strong>. Make list times panel embedded into background.</li>
 <li><strong data="opt_wndTool">Cách hiển thị bảng công cụ</strong>. Make tool panel embedded into background.</li>
-<li><strong data="opt_bgImgO">Background</strong>. Opacity of the background image.</li>
-<li><strong data="opt_bgImgS">background</strong>. You can select your own image as the background image, however, only https urls are available due to security constraint of the browser.</li>
-<li><strong data="opt_timerSize">kích cớ của timer</strong>. Set the size of main timer.</li>
+<li><strong data="opt_bgImgO">Độ mờ của ảnh nền</strong>. Opacity of the background image.</li>
+<li><strong data="opt_bgImgS">Ảnh nền</strong>. You can select your own image as the background image, however, only https urls are available due to security constraint of the browser.</li>
+<li><strong data="opt_timerSize">kích cỡ của timer</strong>. Set the size of main timer.</li>
 <li><strong data="opt_smallADP">Sử dụng font nhỏ hơn cho chữ số hàng thập phân</strong>. Use a smaller font size after the digital point in main timer.</li>
 <li><strong data="opt_color">Chọn màu nền</strong>. Select color schemes of csTimer. Click csTimer's logo to show more color schemes.</li>
 <li><strong data="opt_useMouse">sử dụng chuột</strong>. Use mouse to start timer, keyboard-trigger will also be available.</li>
-<li><strong data="opt_useIns">dử dụng thời gian chuẩn bị của WCA</strong>. Enable WCA inspection procedure, which is a 15-second countdown, auto +2/DNF penalty will also be enabled if you inspecting more than 15 seconds.</li>
+<li><strong data="opt_useIns">Sử dụng thời gian chuẩn bị của WCA</strong>. Enable WCA inspection procedure, which is a 15-second countdown, auto +2/DNF penalty will also be enabled if you inspecting more than 15 seconds.</li>
 <li><strong data="opt_voiceIns">Giọng nói cho thời gian chuẩn bị của WCA</strong>. Alert at 8s/12s of inspection, to simulate the alert from judge in WCA competitions.</li>
 <li><strong data="opt_voiceVol">Voice volume</strong>. Voice level of the alert above.</li>
 <li><strong data="opt_input">Nhập thời gian với</strong>. csTimer is able to add solves by several ways, it supports manually input, automatically record from a stackmat timer, connect to a bluetooth smart cube or play virtual Rubik's cube, besides keyboard timing.</li>
 <li><strong data="opt_intUN">Unit when entering an integer</strong>. When you type an integer XXX in the input box, what does it mean, XXX second or XXX centisecond or XXX millisecond?</li>
-<li><strong data="opt_timeU">cập nhập thời gian</strong>. How timer is updated when timing.</li>
+<li><strong data="opt_timeU">Cập nhật thời gian</strong>. How timer is updated when timing.</li>
 <li><strong data="opt_preTime">Thời gian giữ (Giây(s))</strong>. How long the space bar should be held before the timer turns green.</li>
 <li><strong data="opt_phases">nhiều đợt</strong>. Number of phases, press any key to mark a split point when timing.</li>
 <li><strong data="opt_stkHead">Use Stackmat status information</strong>. Stackmat will report its state, e.g. whether left or right area is touched, then csTimer is able to use these information, however, the data error might occur and cause unexpected behavior.</li>
-<li><strong data="opt_scrSize">kích cớ của scramble</strong>. Size of the scramble text.</li>
+<li><strong data="opt_scrSize">kích cỡ của scramble</strong>. Size of the scramble text.</li>
 <li><strong data="opt_scrASize">Auto scramble size</strong>. The size of the scramble text will be automatically adjusted by the length of the scramble, which works with together previous option.</li>
-<li><strong data="opt_scrMono">Khoảng cách của các chữ scramble</strong>. Use monospaced font for scramble text.</li>
+<li><strong data="opt_scrMono">Công thức tráo dùng phông chữ đơn cách</strong>. Use monospaced font for scramble text.</li>
 <li><strong data="opt_scrLim">Giới hạn chiều cao của vùng scramble</strong>. When the scramble area is too high, a scroll bar will occur to avoid the raising of the scramble panel.</li>
 <li><strong data="opt_scrAlign">Vị trí của scramble</strong>. Alignment of the whole scramble area, include scramble type selector.</li>
 <li><strong data="opt_preScr">pre-scramble</strong>. Pre moves before scramble, which is used for virtual Rubik's cube and scramble image.</li>
@@ -111,9 +111,9 @@
 <li><strong data="opt_delmul">cho phép xóa thời gian cùng 1 lúc</strong>. Able to delete multiple solves starts from a solve, for avoid misunderstand, the selected solve will be the oldest solve to delete.</li>
 <li><strong data="opt_disPrec">time distribution precision</strong>. Time interval for the time distribution tool.</li>
 <li><strong data="opt_solSpl">Hiện cách giải theo thứ tự</strong>. If selected, only the length of a solution from a solver is displayed, and you can view the solution one move by one move, otherwise, the whole solution is displayed.</li>
-<li><strong data="opt_imgSize">kích cớ hình vẽ scramble</strong>. Set the size of scramble image.</li>
+<li><strong data="opt_imgSize">kích cỡ hình vẽ scramble</strong>. Set the size of scramble image.</li>
 <li><strong data="opt_NTools">số công cụ</strong>. csTimer is able to show up to 4 tools simultaneously.</li>
-<li><strong data="opt_useKSC">Sử dụng nút tắt</strong>. Use keyboard shortcut to switch scramble type, generate next scramble, switch between sessions. Click csTimer's logo to show details.</li>
+<li><strong data="opt_useKSC">Sử dụng phím tắt</strong>. Use keyboard shortcut to switch scramble type, generate next scramble, switch between sessions. Click csTimer's logo to show details.</li>
 <li><strong data="opt_useGES">điều khiển bằng cử chỉ</strong>. Use gestures (swiping in different directions) to switch OK/+2/DNF, add comments, generate next scramble, etc. Also available on non-touch screen devices when mouse timer is enabled. Click csTimer's logo to show details.</li>
 <li><strong data="opt_vrcSpeed">Tốc độ ban đầu của rubik ảo (tốc độ xoay ban đầu)</strong>. Base turn speed of the virtual Rubik's cube, the turn will be speed up if there are multiple moves to turn.</li>
 <li><strong data="opt_vrcMP">nhiều đợt</strong>. Automatic multi-phase split for virtual Rubik's cube and bluetooth cube.</li>
@@ -130,10 +130,10 @@
 <ul>
 <li><strong data="tool_scrgen">Scramble Generator</strong>. You are able to generate up to 999 scrambles with one click by this tool.</li>
 <li><strong data="tool_cfm">Xác nhận</strong>. Tool to view current solves with its comment, scramble, solving date and reconstruction if available, which is also the dialog when you click on a solve.</li>
-<li><strong data="tool_hugestats">bắt đầu dấu cộng</strong>. You are able to do cross-session statistics with this tool.</li>
-<li><strong data="tool_stats">Thành tích ( kiểu 1)</strong>. Statistic table similar with the table in the list times panel.</li>
-<li><strong data="tool_distribution">Thành tích ( kiểu 2)</strong>. Time distribution and stability analysis, &lt;X Y/Z means there are totally Z solves less than X seconds, and all of the latest Y solves are less than X seconds in the session.</li>
-<li><strong data="tool_trend">Thành tích ( kiểu 3)</strong>. Shows a trend curve of all solves in current session.</li>
+<li><strong data="tool_hugestats">Thống kê nhiều phiên</strong>. You are able to do cross-session statistics with this tool.</li>
+<li><strong data="tool_stats">Thống kê</strong>. Statistic table similar with the table in the list times panel.</li>
+<li><strong data="tool_distribution">Phân bố thời gian</strong>. Time distribution and stability analysis, &lt;X Y/Z means there are totally Z solves less than X seconds, and all of the latest Y solves are less than X seconds in the session.</li>
+<li><strong data="tool_trend">Xu hướng thời gian</strong>. Shows a trend curve of all solves in current session.</li>
 <li><strong data="tool_dlystat">Daily Statistics</strong>. Count number of solves each day/week/month/year.</li>
 <li><strong data="tool_image">vẽ scramble</strong>. Scramble image to verify a correct scramble, all WCA puzzles are supported.</li>
 <li><strong data="tool_roux1">Công cụ giải &gt; giải Roux S1</strong>. Roux 1st step solver, which solves a 1x2x3 block.</li>

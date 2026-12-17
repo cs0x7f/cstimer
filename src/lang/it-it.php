@@ -62,7 +62,7 @@
 <li><strong data="opt_atexpa">Esportazione automatica (per 100 risoluzioni)</strong>. Se selezionato, csTimer esporterà automaticamente le risoluzioni ogni 100 risoluzioni nella destinazione specificata: file locale, server di csTimer o Google Storage.</li>
 <li><strong data="opt_expp">Importa dati precedenti</strong>. Se hai caricato più backup, puoi importarli da uno dei 10 backup caricati più di recente; se carichi accidentalmente un backup vuoto, questa opzione ti aiuterà a recuperare le tue risoluzioni.</li>
 <li><strong data="opt_useLogo">Suggerimenti nel logo</strong>. Il logo di csTimer fungerà da pannello informativo che mostra vari tipi di informazioni di tuo interesse, come il raggiungimento di un nuovo record personale (PB).</li>
-<li><strong data="opt_showAvg">Mostra svg sotto al cronometro</strong>. Sotto il timer principale vengono visualizzate due righe di etichette, che mostrano le due medie correnti, di default ao5 e ao12.</li>
+<li><strong data="opt_showAvg">Mostra etichetta media</strong>. Sotto il timer principale vengono visualizzate due righe di etichette, che mostrano le due medie correnti, di default ao5 e ao12.</li>
 <li><strong data="opt_zoom">Zoom</strong>. Puoi regolare le dimensioni di tutti gli elementi tramite questa opzione.</li>
 <li><strong data="opt_font">Seleziona il carattere del cronometro</strong>. Carattere del cronometro principale.</li>
 <li><strong data="opt_uidesign">Il design dell&#x27;interfaccia è</strong>. Puoi cambiare il design dell’interfaccia in stile Material oppure nascondere le ombre tramite questa opzione</li>
@@ -84,10 +84,10 @@
 <li><strong data="opt_timeU">L&#x27;aggiornamento del cronometro e&#x27;</strong>. Come il timer viene aggiornato durante il cronometraggio</li>
 <li><strong data="opt_preTime">Tempo di attesa dopo la pressione del tasto spazio (secondo(i))</strong>. Quanto a lungo la barra spaziatrice deve essere premuta prima che il timer diventi verde.</li>
 <li><strong data="opt_phases">Multi-fase</strong>. Numero di fasi, clicca qualsiasi tasto per marcare una divisione durante il cronometraggio</li>
-<li><strong data="opt_stkHead">Usa informationi sullo stato dello Stackmat</strong>. Lo stackmat riporterà il suo stato, es. se l'area destra o sinistra viene toccata, quindi csTimer può usare queste informazioni. Tuttavia, potrebbero esserci errori nei dati che potrebbero causare comportamenti anomali</li>
+<li><strong data="opt_stkHead">Usa informazioni sullo stato dello Stackmat</strong>. Lo stackmat riporterà il suo stato, es. se l'area destra o sinistra viene toccata, quindi csTimer può usare queste informazioni. Tuttavia, potrebbero esserci errori nei dati che potrebbero causare comportamenti anomali</li>
 <li><strong data="opt_scrSize">Lunghezza scramble</strong>. Grandezza del testo dello scramble</li>
 <li><strong data="opt_scrASize">Dimensione auto scramble</strong>. La grandezza del testo dello scramble verrà automaticamente aggiustata in base alla lunghezza dello scramble, la quale funziona insieme all'opzione precedente</li>
-<li><strong data="opt_scrMono">Scramble con singolo spazio</strong>. Usa un carattere a spaziatura fissa per il testo dello scramble</li>
+<li><strong data="opt_scrMono">Scramble monospaziato</strong>. Usa un carattere a spaziatura fissa per il testo dello scramble</li>
 <li><strong data="opt_scrLim">Limita l&#x27;altezza dell&#x27;area di scramble</strong>. Quando l'area dello scramble è troppo alta, apparirà una barra di scorrimento per evitare l'innalzamento del pannello dello scramble</li>
 <li><strong data="opt_scrAlign">Allineamento area di scramble</strong>. Allineamento dell'intera area di scramble, incluso il selettore del tipo di scramble</li>
 <li><strong data="opt_preScr">pre-scramble</strong>. Pre moves before scramble, which is used for virtual Rubik's cube and scramble image.</li>
@@ -96,7 +96,7 @@
 <li><strong data="opt_scrFast">Usa scramble veloce per il 4x4x4 (non ufficiale)</strong>. Lo scramble ufficiale WCA per il 4x4x4 richiede risorse computazionali molto elevate, seleziona questa opzione per usare uno scramble con mosse casuali per il 4x4x4.</li>
 <li><strong data="opt_scrKeyM">Etichetta le mosse principali nello scramble</strong>. Mark a key move in the scramble, e.g. the move that take the state away from square shape in SQ1 scrambles.</li>
 <li><strong data="opt_scrClk">Azione al click sullo scramble</strong>. Comportamento al click sul testo dello scramble, copia lo scramble o genera il prossimo scramble</li>
-<li><strong data="opt_trim">Numero di soluzioni eliminate da ogni lato</strong>. Numero di risoluzioni rimosse in testa e in coda alle risoluzioni quando si calcola la media</li>
+<li><strong data="opt_trim">Numero di risoluzioni scartate dal lato migliore</strong>. Numero di risoluzioni rimosse in testa e in coda alle risoluzioni quando si calcola la media</li>
 <li><strong data="opt_statsum">mostra riepilogo prima della lista dei tempi</strong>. Mostra la tabella delle statistiche prima della lista dei tempi</li>
 <li><strong data="opt_statthres">Mostra il tempo da ottenere per il session best</strong>. Nella tabella delle statistiche, viene mostrato il tempo richiesto per aggiornare i record personali dopo la prossima risoluzione "N/A" significa che la prossima risoluzione non aggiornerà il PB indipendentemente dalla sua velocità, "&#8734;" significa che qualsiasi tempo a eccezione di DNF aggiornerà il PB ​</li>
 <li><strong data="opt_printScr">Stampa scramble(s) con le statistiche</strong>. Print scramble in round statistics dialog.</li>
@@ -113,9 +113,9 @@
 <li><strong data="opt_solSpl">Mostra la soluzione progressivamente</strong>. If selected, only the length of a solution from a solver is displayed, and you can view the solution one move by one move, otherwise, the whole solution is displayed.</li>
 <li><strong data="opt_imgSize">Dimensione della visualizzazione dello scramble</strong>. Imposta la grandezza dell'immagine dello scramble</li>
 <li><strong data="opt_NTools">Numero di strumenti</strong>. csTimer può mostrare fino a 4 utilità contemporaneamente</li>
-<li><strong data="opt_useKSC">Usa abbreviazioni da tastiea</strong>. Usa la scorciatoia da tastiera per cambiare il tipo di scramble, generare il prossimo scramble, cambiare sessione Clicca sul logo di csTimer per mostrare i dettagli Clicca sul logo di csTimer per mostrare i dettagli</li>
+<li><strong data="opt_useKSC">Usa scorciatoie da tastiera</strong>. Usa la scorciatoia da tastiera per cambiare il tipo di scramble, generare il prossimo scramble, cambiare sessione Clicca sul logo di csTimer per mostrare i dettagli Clicca sul logo di csTimer per mostrare i dettagli</li>
 <li><strong data="opt_useGES">usa controllo gestuale</strong>. Usa i gesti (trascinare in direzioni diverse) per spostarsi tra OK/+2/DNF, aggiungere commenti, generare il prossimo scramble, ecc. Also available on non-touch screen devices when mouse timer is enabled. ​</li>
-<li><strong data="opt_vrcSpeed">Velocità VCR (tps)</strong>. Velocità di base del cubo di Rubik virtuale, la rotazione viene velocizzata se ci sono più rotazioni da eseguire</li>
+<li><strong data="opt_vrcSpeed">Velocità base VRC (tps)</strong>. Velocità di base del cubo di Rubik virtuale, la rotazione viene velocizzata se ci sono più rotazioni da eseguire</li>
 <li><strong data="opt_vrcMP">multi-fase</strong>. Separazione automatica multi-fase per il cubo di Rubik virtuale e cubo bluetooth</li>
 <li><strong data="opt_giiMode">Modalità Cubo Bluetooth</strong>. Modalità d'uso del cubo intelligente: In modalità normale, devi mischiare manualmente il cubo fino a quando non è consistente con lo stato mischiato; in modalità allenamento, dopo aver premuto lo spazio (o toccato lo schermo su schermo touch), il cubo virtuale verrà direttamente portato allo stato mischiato Devi risolvere parzialmente il cubo virtuale (dipende dallo scramble, es. la permutazione dell'ultimo strato non viene controllata durante l'allenamento oll) invece che il cubo fisico; In modalità di allenamento continua, oltre alla modalità di allenamento, una volta che il cubo virtuale è risolto, andrai direttamente alla prossima risoluzione senza premere spazio Puoi anche premere ESC (su schermi touch, tieni premuto sullo schermo per 2 secondi) per uscire dalla risoluzione ​ ​</li>
 <li><strong data="opt_giiVRC">Mostra cubo Giiker virtuale</strong>. Mostra un cubo di Rubik virtuale nel timer principale mentre ci si connette a un cubo bluetooth</li>

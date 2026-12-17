@@ -66,7 +66,7 @@
 <li><strong data="opt_zoom">확대/축소</strong>. You can adjust sizes of all elements by this option.</li>
 <li><strong data="opt_font">초시계 글꼴</strong>. Font of the main timer.</li>
 <li><strong data="opt_uidesign">UI 디자인</strong>. You can switch ui design to material-like, or hide shadows by this option.</li>
-<li><strong data="opt_view">화면 최적화</strong>. Switch between desktop and mobile views.</li>
+<li><strong data="opt_view">UI 스타일</strong>. Switch between desktop and mobile views.</li>
 <li><strong data="opt_wndScr">섞기창 표시 스타일</strong>. Make scramble panel embedded into background.</li>
 <li><strong data="opt_wndStat">통계창 표시 스타일</strong>. Make list times panel embedded into background.</li>
 <li><strong data="opt_wndTool">도구창 표시 스타일</strong>. Make tool panel embedded into background.</li>
@@ -76,7 +76,7 @@
 <li><strong data="opt_smallADP">소수점 뒤 작은 글꼴 사용</strong>. Use a smaller font size after the digital point in main timer.</li>
 <li><strong data="opt_color">색 주제</strong>. Select color schemes of csTimer. Click csTimer's logo to show more color schemes.</li>
 <li><strong data="opt_useMouse">마우스로 초시계 사용</strong>. Use mouse to start timer, keyboard-trigger will also be available.</li>
-<li><strong data="opt_useIns">WCA 미리보기 사용</strong>. Enable WCA inspection procedure, which is a 15-second countdown, auto +2/DNF penalty will also be enabled if you inspecting more than 15 seconds.</li>
+<li><strong data="opt_useIns">WCA 관찰 사용</strong>. Enable WCA inspection procedure, which is a 15-second countdown, auto +2/DNF penalty will also be enabled if you inspecting more than 15 seconds.</li>
 <li><strong data="opt_voiceIns">WCA 미리보기 음성 알림</strong>. Alert at 8s/12s of inspection, to simulate the alert from judge in WCA competitions.</li>
 <li><strong data="opt_voiceVol">음성 볼륨</strong>. Voice level of the alert above.</li>
 <li><strong data="opt_input">시간 입력 방법</strong>. csTimer is able to add solves by several ways, it supports manually input, automatically record from a stackmat timer, connect to a bluetooth smart cube or play virtual Rubik's cube, besides keyboard timing.</li>

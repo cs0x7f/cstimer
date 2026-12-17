@@ -1,4 +1,4 @@
-var OK_LANG = 'একদম ঠিক';
+var OK_LANG = 'ঠিক আছে';
 var CANCEL_LANG = 'বাতিল করুন';
 var RESET_LANG = 'রিসেট';
 var ABOUT_LANG = 'সম্পর্কে';

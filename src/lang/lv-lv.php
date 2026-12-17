@@ -1,4 +1,4 @@
-<h1>csTimer version <?php echo $version;?> - Professional Speedcubing/Training Timer</h1>
+<h1>csTimer versija <?php echo $version;?> - Profesionāls speedcubing/treniņu taimeris</h1>
 <?php include('lang.php') ?>
 <h2>Introduction</h2>
 <p>csTimer is a professional timing program designed for Rubik's cube speedsolvers, it provides:</p>
@@ -130,7 +130,7 @@
 <ul>
 <li><strong data="tool_scrgen">Scramble Generator</strong>. You are able to generate up to 999 scrambles with one click by this tool.</li>
 <li><strong data="tool_cfm">Apstiprināt laiku</strong>. Tool to view current solves with its comment, scramble, solving date and reconstruction if available, which is also the dialog when you click on a solve.</li>
-<li><strong data="tool_hugestats">start-sesiju statistika</strong>. You are able to do cross-session statistics with this tool.</li>
+<li><strong data="tool_hugestats">Statistika starp sesijām</strong>. You are able to do cross-session statistics with this tool.</li>
 <li><strong data="tool_stats">Statistika</strong>. Statistic table similar with the table in the list times panel.</li>
 <li><strong data="tool_distribution">laika sadalījums</strong>. Time distribution and stability analysis, &lt;X Y/Z means there are totally Z solves less than X seconds, and all of the latest Y solves are less than X seconds in the session.</li>
 <li><strong data="tool_trend">laika tendence</strong>. Shows a trend curve of all solves in current session.</li>

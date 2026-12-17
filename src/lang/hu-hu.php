@@ -62,7 +62,7 @@
 <li><strong data="opt_atexpa">Automatikus exportálás (100 kirakásonként)</strong>. Ezt bejelölve, a csTimer 100 megoldásonként automatikusan elmenti az adatokat egy választott helyre: egy helyi fájlba, a csTimer szerverére vagy a Google tárhelyedre.</li>
 <li><strong data="opt_expp">A régebbi adatok importálása</strong>. Ha több mentést is feltöltöttél, importálhatod az utolsó 10-ből bármelyiket, így ha véletlenül üres mentést töltesz fel, ez az opció segít visszaállítani a megoldásaidat.</li>
 <li><strong data="opt_useLogo">Tippek a logóban</strong>. csTimer's Logo will serve as an information display panel that prompts for a variety of information you may be interested in, such as breaking PB.</li>
-<li><strong data="opt_showAvg">Avg Label mutatása</strong>. Two lines of labels are displayed below the the main timer, the current two averages, ao5 and ao12 by default.</li>
+<li><strong data="opt_showAvg">Átlag címke mutatása</strong>. Two lines of labels are displayed below the the main timer, the current two averages, ao5 and ao12 by default.</li>
 <li><strong data="opt_zoom">Nagyítás</strong>. You can adjust sizes of all elements by this option.</li>
 <li><strong data="opt_font">időmérő betűtípusa</strong>. Font of the main timer.</li>
 <li><strong data="opt_uidesign">Az oldal stílusa</strong>. You can switch ui design to material-like, or hide shadows by this option.</li>
@@ -76,8 +76,8 @@
 <li><strong data="opt_smallADP">kisebb számok használata a tizedespont után</strong>. Use a smaller font size after the digital point in main timer.</li>
 <li><strong data="opt_color">színséma választása</strong>. Select color schemes of csTimer. Click csTimer's logo to show more color schemes.</li>
 <li><strong data="opt_useMouse">egér használata időmérőként</strong>. Use mouse to start timer, keyboard-trigger will also be available.</li>
-<li><strong data="opt_useIns">WCA memorizációs ideje</strong>. Enable WCA inspection procedure, which is a 15-second countdown, auto +2/DNF penalty will also be enabled if you inspecting more than 15 seconds.</li>
-<li><strong data="opt_voiceIns">WCA megnézési figyelmeztetés hangja</strong>. Alert at 8s/12s of inspection, to simulate the alert from judge in WCA competitions.</li>
+<li><strong data="opt_useIns">WCA inspekció használata</strong>. Enable WCA inspection procedure, which is a 15-second countdown, auto +2/DNF penalty will also be enabled if you inspecting more than 15 seconds.</li>
+<li><strong data="opt_voiceIns">WCA inspekció hangjelzése</strong>. Alert at 8s/12s of inspection, to simulate the alert from judge in WCA competitions.</li>
 <li><strong data="opt_voiceVol">Hang hangereje</strong>. Voice level of the alert above.</li>
 <li><strong data="opt_input">eredmény bevitele</strong>. csTimer is able to add solves by several ways, it supports manually input, automatically record from a stackmat timer, connect to a bluetooth smart cube or play virtual Rubik's cube, besides keyboard timing.</li>
 <li><strong data="opt_intUN">Mértékegység egész megadásakor</strong>. When you type an integer XXX in the input box, what does it mean, XXX second or XXX centisecond or XXX millisecond?</li>
@@ -96,7 +96,7 @@
 <li><strong data="opt_scrFast">Gyors keverés használata 4x4x4-hez (nem hivatalos)</strong>. WCA official 4x4x4 scramble requires huge computation resources, select this option to use a random-move scramble for 4x4x4 instead.</li>
 <li><strong data="opt_scrKeyM">Fő mozdulat(ok) megjelölése a keverésben</strong>. Mark a key move in the scramble, e.g. the move that take the state away from square shape in SQ1 scrambles.</li>
 <li><strong data="opt_scrClk">Akció a keverésre kattintáskor</strong>. Behavior when you click on the scramble text, copy scramble or generate next scramble.</li>
-<li><strong data="opt_trim">A kétoldalt levágott megoldások száma</strong>. Number of solves trimmed at head and tail of solves when calculating average.</li>
+<li><strong data="opt_trim">A jobb oldalról levágott megoldások száma</strong>. Number of solves trimmed at head and tail of solves when calculating average.</li>
 <li><strong data="opt_statsum">összegzés mutatása az időlista előtt</strong>. Show the statistics table before time list.</li>
 <li><strong data="opt_statthres">Show target time for session best</strong>. In the statistics table, the time required to refresh personal best after next solve is displayed. "N/A" means the next solve will not refresh PB no matter how fast it is, "&#8734;" means any time except DNF will refresh PB.</li>
 <li><strong data="opt_printScr">Keverések nyomtatása a statisztikában</strong>. Print scramble in round statistics dialog.</li>
@@ -121,14 +121,14 @@
 <li><strong data="opt_giiVRC">Virtuális Giiker kocka mutatása</strong>. Show a virtual Rubik's cube in the main timer when connecting to a bluetooth cube.</li>
 <li><strong data="opt_giiSD">Megjelőlés kevertként ekkor:</strong>. For a bluetooth cube, csTimer cannot know whether a move is from for scrambling or solving.</li>
 <li><strong data="opt_giiSK">Megjelőlés kevertként szóközzel</strong>. When the space bar is pressed, the bluetooth cube is marked scrambled, any turns after that will treated as the start of timing.</li>
-<li><strong data="opt_giiSM">Megjelelés keverként a következővel</strong>. Use specific move sequences on the bluetooth cube to mark scrambled.</li>
+<li><strong data="opt_giiSM">Megjelölés kevertként a következővel</strong>. Use specific move sequences on the bluetooth cube to mark scrambled.</li>
 <li><strong data="opt_giiBS">Hangjelzés kevertnek jelöléskor</strong>. Beep when some of scramble-finish signal is triggered.</li>
 <li><strong data="opt_giiRST">Giiker kocka visszaállítása csatlakozáskor</strong>. When connecting to a bluetooth cube, csTimer will detect whether it is solved, if not, there might be some hardware problems or the cube is really unsolved.</li>
 <li><strong data="opt_giiAED">Automatikus hardver hiba érzékelés</strong>. Some bluetooth cubes will loss some of moves due to hardware failure, csTimer will try to detect such case.</li>
 </ul>
 <h2>Tools detail</h2>
 <ul>
-<li><strong data="tool_scrgen">KeverésGenerátor</strong>. You are able to generate up to 999 scrambles with one click by this tool.</li>
+<li><strong data="tool_scrgen">Keverésgenerátor</strong>. You are able to generate up to 999 scrambles with one click by this tool.</li>
 <li><strong data="tool_cfm">Idő megerősítése</strong>. Tool to view current solves with its comment, scramble, solving date and reconstruction if available, which is also the dialog when you click on a solve.</li>
 <li><strong data="tool_hugestats">több szakasz statisztikái</strong>. You are able to do cross-session statistics with this tool.</li>
 <li><strong data="tool_stats">Statisztikák</strong>. Statistic table similar with the table in the list times panel.</li>

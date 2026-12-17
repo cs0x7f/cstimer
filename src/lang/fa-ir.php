@@ -1,4 +1,4 @@
-<h1>csTimer version <?php echo $version;?> - Professional Speedcubing/Training Timer</h1>
+<h1>csTimer نسخه <?php echo $version;?> - تایمر حرفه‌ای اسپیدکیوبینگ/تمرین</h1>
 <?php include('lang.php') ?>
 <h2>Introduction</h2>
 <p>csTimer is a professional timing program designed for Rubik's cube speedsolvers, it provides:</p>
@@ -67,8 +67,8 @@
 <li><strong data="opt_font">Select timer&#x27;s font</strong>. Font of the main timer.</li>
 <li><strong data="opt_uidesign">UI design is</strong>. You can switch ui design to material-like, or hide shadows by this option.</li>
 <li><strong data="opt_view">UI style is</strong>. Switch between desktop and mobile views.</li>
-<li><strong data="opt_wndScr">استایل پنیل توی سفه</strong>. Make scramble panel embedded into background.</li>
-<li><strong data="opt_wndStat">آمار استایل دنیل توی سفه</strong>. Make list times panel embedded into background.</li>
+<li><strong data="opt_wndScr">سبک نمایش پنل اسکرامبل</strong>. Make scramble panel embedded into background.</li>
+<li><strong data="opt_wndStat">سبک نمایش پنل آمار</strong>. Make list times panel embedded into background.</li>
 <li><strong data="opt_wndTool">سبک نمایش پنل ابزار</strong>. Make tool panel embedded into background.</li>
 <li><strong data="opt_bgImgO">background image opacity</strong>. Opacity of the background image.</li>
 <li><strong data="opt_bgImgS">background image</strong>. You can select your own image as the background image, however, only https urls are available due to security constraint of the browser.</li>
@@ -76,8 +76,8 @@
 <li><strong data="opt_smallADP">استفاده از فونت کوچک تر بعد از ممیّز</strong>. Use a smaller font size after the digital point in main timer.</li>
 <li><strong data="opt_color">Select color theme</strong>. Select color schemes of csTimer. Click csTimer's logo to show more color schemes.</li>
 <li><strong data="opt_useMouse">Use mouse timer</strong>. Use mouse to start timer, keyboard-trigger will also be available.</li>
-<li><strong data="opt_useIns">استفاده از زمان بازدید WCA</strong>. Enable WCA inspection procedure, which is a 15-second countdown, auto +2/DNF penalty will also be enabled if you inspecting more than 15 seconds.</li>
-<li><strong data="opt_voiceIns">هشدار صوتی زمان بازدید WCA</strong>. Alert at 8s/12s of inspection, to simulate the alert from judge in WCA competitions.</li>
+<li><strong data="opt_useIns">استفاده از بازرسی WCA</strong>. Enable WCA inspection procedure, which is a 15-second countdown, auto +2/DNF penalty will also be enabled if you inspecting more than 15 seconds.</li>
+<li><strong data="opt_voiceIns">هشدار صوتی بازرسی WCA</strong>. Alert at 8s/12s of inspection, to simulate the alert from judge in WCA competitions.</li>
 <li><strong data="opt_voiceVol">Voice volume</strong>. Voice level of the alert above.</li>
 <li><strong data="opt_input">Add solves by</strong>. csTimer is able to add solves by several ways, it supports manually input, automatically record from a stackmat timer, connect to a bluetooth smart cube or play virtual Rubik's cube, besides keyboard timing.</li>
 <li><strong data="opt_intUN">Unit when entering an integer</strong>. When you type an integer XXX in the input box, what does it mean, XXX second or XXX centisecond or XXX millisecond?</li>
@@ -94,7 +94,7 @@
 <li><strong data="opt_scrNeut">Color neutral</strong>. If turned on, the position/first-layer color of some training scrambles will be random.</li>
 <li><strong data="opt_scrEqPr">Probabilities for training-scramble states</strong>. For training scrambles, the probability of each case can be set to: follow the probability of the actual solving process; or let all cases appear with equal probability; or let all cases appear randomly in sequence (that is, to ensure that all N cases appear at least once in the next 2 N scrambles).</li>
 <li><strong data="opt_scrFast">استفاده از اسکرمبل سریع تر برای 4x4x4 (غیر رسمی)</strong>. WCA official 4x4x4 scramble requires huge computation resources, select this option to use a random-move scramble for 4x4x4 instead.</li>
-<li><strong data="opt_scrKeyM">کلید برچسب در تقلا حرکت می کند</strong>. Mark a key move in the scramble, e.g. the move that take the state away from square shape in SQ1 scrambles.</li>
+<li><strong data="opt_scrKeyM">علامت‌گذاری حرکت‌های کلیدی در اسکرامبل</strong>. Mark a key move in the scramble, e.g. the move that take the state away from square shape in SQ1 scrambles.</li>
 <li><strong data="opt_scrClk">Action when clicking scramble</strong>. Behavior when you click on the scramble text, copy scramble or generate next scramble.</li>
 <li><strong data="opt_trim">Number of solves trimmed from the better side</strong>. Number of solves trimmed at head and tail of solves when calculating average.</li>
 <li><strong data="opt_statsum">Show summary before time list</strong>. Show the statistics table before time list.</li>

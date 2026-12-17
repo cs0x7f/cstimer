@@ -1,4 +1,4 @@
-<h1>csTimer version <?php echo $version;?></h1>
+<h1>csTimer version <?php echo $version;?> - Professionell Rubiks kub-timer för speedcubing/träning</h1>
 <?php include('lang.php') ?>
 <h2>Introduktion</h2>
 <p>p</p>
@@ -62,7 +62,7 @@
 <li><strong data="opt_atexpa">Automatisk exportering (per 100 lösningar)</strong>. Om markerad så kommer csTimer exportera lösningarna automatiskt per 100 lösningar till den angivna platsen, lokal fil, csTimers server eller Google Storage.</li>
 <li><strong data="opt_expp">Importera icke-senaste data</strong>. Om du har laddat upp flera säkerhetskopior så kan du importera från en av de upp till 10 senast uppladdade säkerhetskopiorna. Om du av misstag laddar upp en tom säkerhetskopia så kommer detta alternativ att hjälpa dig att hämta dina lösningar.</li>
 <li><strong data="opt_useLogo">Tipsmeddelanden i logotypen</strong>. csTimers logotyp kommer att fungera som en informationspanel som uppmanar en mängd information som du kan vara intresserad av, såsom att bryta PB.</li>
-<li><strong data="opt_showAvg">Visa average markering</strong>. Två rader etiketter visas under huvudtimern, de nuvarande två medelvärden, ao5 och ao12 som standard.</li>
+<li><strong data="opt_showAvg">Visa medelvärdesetikett</strong>. Två rader etiketter visas under huvudtimern, de nuvarande två medelvärden, ao5 och ao12 som standard.</li>
 <li><strong data="opt_zoom">Zooma</strong>. Du kan justera storleken på alla element genom detta alternativ.</li>
 <li><strong data="opt_font">Timerns teckensnitt</strong>. Font of the main timer.</li>
 <li><strong data="opt_uidesign">UI design är</strong>. You can switch ui design to material-like, or hide shadows by this option.</li>
@@ -77,7 +77,7 @@
 <li><strong data="opt_color">Välj färgtema</strong>. Select color schemes of csTimer. Click csTimer's logo to show more color schemes.</li>
 <li><strong data="opt_useMouse">Använd mustimer</strong>. Use mouse to start timer, keyboard-trigger will also be available.</li>
 <li><strong data="opt_useIns">använd WCA inspektion</strong>. Enable WCA inspection procedure, which is a 15-second countdown, auto +2/DNF penalty will also be enabled if you inspecting more than 15 seconds.</li>
-<li><strong data="opt_voiceIns">röstvarning av WCA inspekton</strong>. Alert at 8s/12s of inspection, to simulate the alert from judge in WCA competitions.</li>
+<li><strong data="opt_voiceIns">röstvarning av WCA inspektion</strong>. Alert at 8s/12s of inspection, to simulate the alert from judge in WCA competitions.</li>
 <li><strong data="opt_voiceVol">Röstvolym</strong>. Voice level of the alert above.</li>
 <li><strong data="opt_input">Ange tider med</strong>. csTimer is able to add solves by several ways, it supports manually input, automatically record from a stackmat timer, connect to a bluetooth smart cube or play virtual Rubik's cube, besides keyboard timing.</li>
 <li><strong data="opt_intUN">Enhet vid inmatning av heltal</strong>. When you type an integer XXX in the input box, what does it mean, XXX second or XXX centisecond or XXX millisecond?</li>
@@ -94,11 +94,11 @@
 <li><strong data="opt_scrNeut">Färg neutral</strong>. If turned on, the position/first-layer color of some training scrambles will be random.</li>
 <li><strong data="opt_scrEqPr">Sannolikheter för tillstånd för träningsblandningar</strong>. For training scrambles, the probability of each case can be set to: follow the probability of the actual solving process; or let all cases appear with equal probability; or let all cases appear randomly in sequence (that is, to ensure that all N cases appear at least once in the next 2 N scrambles).</li>
 <li><strong data="opt_scrFast">Använd snabb blandning för 4x4x4 (ej officiell)</strong>. WCA officiella 4x4x4 blandningar kräver enorma beräkningsresurser, välj det här alternativet  för att använda en slumpmässig blandning för 4x4x4 istället.</li>
-<li><strong data="opt_scrKeyM">Markeringsnyckeln flyttas i blandning</strong>. Markera ett nyckeldrag i en blandning, t. ex. draget som tar bort tillståndet från en kvadratisk form i Square-1 blandningar.</li>
+<li><strong data="opt_scrKeyM">Markera nyckeldrag i blandningen</strong>. Markera ett nyckeldrag i en blandning, t. ex. draget som tar bort tillståndet från en kvadratisk form i Square-1 blandningar.</li>
 <li><strong data="opt_scrClk">Händelse vid tryckning på blanda</strong>. Behavior when you click on the scramble text, copy scramble or generate next scramble.</li>
-<li><strong data="opt_trim">Antal lösningar trimmade på varje sida</strong>. Number of solves trimmed at head and tail of solves when calculating average.</li>
+<li><strong data="opt_trim">Antal lösningar som trimmats från den bättre sidan</strong>. Number of solves trimmed at head and tail of solves when calculating average.</li>
 <li><strong data="opt_statsum">Visa sammanfattning före tidslistan</strong>. Show the statistics table before time list.</li>
-<li><strong data="opt_statthres">Visa måltid för sessionsbästa</strong>. In the statistics table, the time required to refresh personal best after next solve is displayed. "N/A" means the next solve will not refresh PB no matter how fast it is, "&#8734;" means any time except DNF will refresh PB.</li>
+<li><strong data="opt_statthres">Visa tidsmål för sessionsbästa</strong>. In the statistics table, the time required to refresh personal best after next solve is displayed. "N/A" means the next solve will not refresh PB no matter how fast it is, "&#8734;" means any time except DNF will refresh PB.</li>
 <li><strong data="opt_printScr">Visa blandning(ar) i statistik</strong>. Visa blandningen i dialogrutan för rundastatistik.</li>
 <li><strong data="opt_printDate">Visa lösningens datum i statistik</strong>. Visa lösningsdatum i dialogrutan för rundstatistik.</li>
 <li><strong data="opt_imrename">Namnge session omedelbart efter skapande</strong>. Immediately rename a session after creating it.</li>

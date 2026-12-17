@@ -96,14 +96,14 @@
 <li><strong data="opt_scrFast">Bruker rask blanding til 4x4x4 (uoffisielt)</strong>. WCA offisielle 4x4x4 blanding krever store beregningsressurser. Velg dette alternativet for å bruke en tilfeldig blanding for 4x4x4 i stedet.</li>
 <li><strong data="opt_scrKeyM">Merk viktige trekk i blanding</strong>. Marker et viktig trekk i blandingen, f.eks. trekk som forandrer formen fra kvadratisk til en annen form i SQ1-blandinger.</li>
 <li><strong data="opt_scrClk">Handling ved klikk av blanding</strong>. Hva som skjer når du klikker på blandingsteksten, kopier blanding eller generer neste blanding.</li>
-<li><strong data="opt_trim">Antall avskåret løser ved hver side</strong>. Antall tider som blir trimmet ved hodet og halen når gjennomsnittet blir kalkulert.</li>
+<li><strong data="opt_trim">Antall løsninger som fjernes fra den bedre siden</strong>. Antall tider som blir trimmet ved hodet og halen når gjennomsnittet blir kalkulert.</li>
 <li><strong data="opt_statsum">Vis sammendrag før listen med tider</strong>. Vis statistikk-tabellen før tidslisten.</li>
 <li><strong data="opt_statthres">Show target time for session best</strong>. In the statistics table, the time required to refresh personal best after next solve is displayed. "N/A" means the next solve will not refresh PB no matter how fast it is, "&#8734;" means any time except DNF will refresh PB.</li>
 <li><strong data="opt_printScr">print blanding(er) i statistikken</strong>. Print blandingen i rund statistikk dialog.</li>
 <li><strong data="opt_printDate">print løsningsdato i statistikkene</strong>. Print blandingen i rund statistik dialog.</li>
 <li><strong data="opt_imrename">gi økten nytt navn umiddelbart etter opprettelse</strong>. Gi straks navn til økten etter at den er opprettet.</li>
 <li><strong data="opt_scr2ss">Opprett ny økt når blandingstype blir byttet</strong>. Når du bytter blandingstype, en ny økt blir laget.</li>
-<li><strong data="opt_statinv">Hvis tider i omvendt rekkefølge</strong>. Snu på tidslisten, så den nyeste tidene/løsningene er nå på bunnen av tidslisten.</li>
+<li><strong data="opt_statinv">Vis tider i omvendt rekkefølge</strong>. Snu på tidslisten, så den nyeste tidene/løsningene er nå på bunnen av tidslisten.</li>
 <li><strong data="opt_statclr">Aktiver tømming av økt</strong>. Når deaktivert vil en '+' knapp (for oppretting av økt) erstatte 'X'-knappen i tillegg til øktvelgeren, Derfor, når du klikker, opprettes en ny tom økt i stedet for å fjerne hele økten.</li>
 <li><strong data="opt_absidx">Vis absolutt indeks i statistikk rapport</strong>. Vis den absolutte indeks i økten, i stedet for 1 til antall tider/løsninger, (f.eks 1/2/3 for mo3) i  rundestatistikk.</li>
 <li><strong data="opt_rsfor1s">Vis status ved klikk på løsningsnummer</strong>. Når du klikker den første raden i tidslisten, vises det en rundestatistikk for en enkelt tid/løsning.</li>
@@ -111,7 +111,7 @@
 <li><strong data="opt_delmul">Aktiver sletting av flere</strong>. I stand til å slette flere tider/løsninger, for å unngå misforståelser vil den valgte tiden/løsningen være det eldste tiden/løsningen som slettes.</li>
 <li><strong data="opt_disPrec">presisjon av tidsfordelingen</strong>. Tidsintervall for tidsfordelingsverktøyet.</li>
 <li><strong data="opt_solSpl">Vis løsning progressivt</strong>. Hvis valgt, vises bare lengden på en løsning fra en løser, og man kan se løsningen steg for steg, ellers blir hele  løsningen vist.</li>
-<li><strong data="opt_imgSize">Blandings størrelse</strong>. Velg størrelse på skriften til blandingen.</li>
+<li><strong data="opt_imgSize">Bildestørrelse for blanding</strong>. Velg størrelse på skriften til blandingen.</li>
 <li><strong data="opt_NTools">antall verktøy</strong>. csTimer kan vise opp til 4 verktøy samtidig.</li>
 <li><strong data="opt_useKSC">bruk snarvei på tastatur</strong>. Use keyboard shortcut to switch scramble type, generate next scramble, switch between sessions. Click csTimer's logo to show details.</li>
 <li><strong data="opt_useGES">bruk bevegelseskontroll</strong>. Use gestures (swiping in different directions) to switch OK/+2/DNF, add comments, generate next scramble, etc. Also available on non-touch screen devices when mouse timer is enabled. Click csTimer's logo to show details.</li>
@@ -137,7 +137,7 @@
 <li><strong data="tool_dlystat">Daily Statistics</strong>. Antall tider/løsninger hver dag/uke/måned/år.</li>
 <li><strong data="tool_image">Tegn blanding</strong>. Blandingsbilde kan verifiseres riktig blanding, alle WCA-leker støttes.</li>
 <li><strong data="tool_roux1">Løsere &gt; Roux S1</strong>. Roux 1. steg blir løst, som løser en 1x2x3-blokk.</li>
-<li><strong data="tool_eoline">Løsere &gt; EOlinje</strong>. EO-linjeløsning, som løser retning av alle 12 kantene og posisjoner for DF og DB-kanter.</li>
+<li><strong data="tool_eoline">Løsere &gt; EOLine</strong>. EO-linjeløsning, som løser retning av alle 12 kantene og posisjoner for DF og DB-kanter.</li>
 <li><strong data="tool_cross">Løsere &gt; kryss</strong>. Kryss-løser som løser DF, DL. DR og DB kanter</li>
 <li><strong data="tool_222face">Løsere &gt; 2x2x2 side</strong>. 2x2x2 side løser, som løser en side av en 2x2x2 kube.</li>
 <li><strong data="tool_333cf">Løsere &gt; Cross + F2L</strong>. Kryss og F2L-løser, som løser Kryss og hele F2L med datasøk, så løsningen kan være langt unna menneskelige løsninger.</li>

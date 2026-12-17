@@ -77,7 +77,7 @@
 <li><strong data="opt_color">रंग विषयवस्तु का चयन करें</strong>. Select color schemes of csTimer. Click csTimer's logo to show more color schemes.</li>
 <li><strong data="opt_useMouse">माउस टाइमर का उपयोग करें</strong>. टाइमर शुरू करने के लिए माउस का उपयोग करें (कीबोर्ड-ट्रिगर भी उपलब्ध होगा)।</li>
 <li><strong data="opt_useIns">WCA निरीक्षण का उपयोग करें</strong>. WCA निरीक्षण प्रक्रिया सक्षम करें, जो 15 सेकंड की उलटी गिनती है। यदि आप 15 सेकंड से अधिक समय तक निरीक्षण करते हैं तो ऑटो +2/डीएनएफ जुर्माना भी सक्षम किया जाएगा।</li>
-<li><strong data="opt_voiceIns">WCA निरिक्षण के लिए आवाज़ की चेतावनी</strong>. WCA प्रतियोगिताओं में जज के अलर्ट का अनुकरण करने के लिए निरीक्षण के 8/12 सेकंड पर अलर्ट।</li>
+<li><strong data="opt_voiceIns">WCA निरीक्षण के लिए आवाज़ की चेतावनी</strong>. WCA प्रतियोगिताओं में जज के अलर्ट का अनुकरण करने के लिए निरीक्षण के 8/12 सेकंड पर अलर्ट।</li>
 <li><strong data="opt_voiceVol">Voice volume</strong>. उपरोक्त चेतावनी का ध्वनि स्तर।</li>
 <li><strong data="opt_input">समयों का अभिलेखन किसके साथ करें?</strong>. csTimer कई तरीकों से समय रिकॉर्ड कर सकता है: कीबोर्ड टाइमिंग, मैन्युअल इनपुट, स्टैकमैट टाइमर से स्वचालित रिकॉर्डिंग, ब्लूटूथ स्मार्ट क्यूब से कनेक्ट करना या वर्चुअल रूबिक क्यूब प्रयोग करना।</li>
 <li><strong data="opt_intUN">Unit when entering an integer</strong>. जब आप इनपुट बॉक्स में पूर्णांक XXX टाइप करते हैं, तो इसका क्या मतलब है, XXX सेकंड या XXX सेंटीसेकंड या XXX मिलीसेकंड?</li>
