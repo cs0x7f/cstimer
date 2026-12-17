@@ -96,7 +96,7 @@
 <li><strong data="opt_scrFast">4x4x4使用快速打亂(非官方)</strong>. WCA的官方4x4x4打亂方法很吃運算資源。如果要改成4x4x4的隨機步驟打亂，可以勾選這個選項。</li>
 <li><strong data="opt_scrKeyM">打亂中標記關鍵步驟</strong>. 標記打亂中的關鍵步驟，例如sq-1打亂中離開正方形的那一個步驟。</li>
 <li><strong data="opt_scrClk">點擊打亂時的動作</strong>. 點擊打亂公式後會發生的事情：複製本次打亂或生成下一組打亂。</li>
-<li><strong data="opt_trim">刪減數據中的資料數</strong>. 計算平均時要去掉的頭尾數據量。</li>
+<li><strong data="opt_trim">從較好一側刪去的成績數</strong>. 計算平均時要去掉的頭尾數據量。</li>
 <li><strong data="opt_statsum">在時間清單前顯示摘要</strong>. 在時間列表前顯示統計資料。</li>
 <li><strong data="opt_statthres">顯示階段最快的目標時間</strong>. 在資料欄中，下一次還原能更新個人紀錄所需要的時間是被顥示的 ‘N/A’ 表示無論下一次解開多快都不會更新個人紀錄, ‘&#8734;’ 代表未完成之外的所有時間都會更新個人紀錄. ​</li>
 <li><strong data="opt_printScr">在統計列表中顯示打亂</strong>. 在數據欄中顯示打亂。</li>
@@ -132,7 +132,7 @@
 <li><strong data="tool_cfm">確認時間</strong>. 用這個工具可以看見這轉的詳細資料，包括打亂、駐記、日期跟解法(如果有的話)，說穿了就是按下成績會跳出來的那個對話框。</li>
 <li><strong data="tool_hugestats">跨階段統計</strong>. 用這個工具可以看見跨階段的統計數據。</li>
 <li><strong data="tool_stats">統計</strong>. 類似左側時間列表的小面板。</li>
-<li><strong data="tool_distribution">分階段計時</strong>. 時間分佈跟穩定度分析，&lt;X Y/Z代表少於X秒的總共有Y轉，而且最近有Z轉小於X秒。</li>
+<li><strong data="tool_distribution">時間分布</strong>. 時間分佈跟穩定度分析，&lt;X Y/Z代表少於X秒的總共有Y轉，而且最近有Z轉小於X秒。</li>
 <li><strong data="tool_trend">時間趨勢</strong>. 顯示現階段的時間分佈曲線。</li>
 <li><strong data="tool_dlystat">每日數據</strong>. 計算每年/每週/每月/每年的復原次數。</li>
 <li><strong data="tool_image">畫出打亂圖形</strong>. 顯示本次打亂後的樣子，支援所有的WCA方塊。</li>

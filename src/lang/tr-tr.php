@@ -68,7 +68,7 @@
 <li><strong data="opt_uidesign">Arayüz Tasarımı</strong>. You can switch ui design to material-like, or hide shadows by this option.</li>
 <li><strong data="opt_view">UI stili</strong>. Switch between desktop and mobile views.</li>
 <li><strong data="opt_wndScr">Karıştırma paneli görünüm stili</strong>. Make scramble panel embedded into background.</li>
-<li><strong data="opt_wndStat">Karıştırma paneli görünüm stili</strong>. Make list times panel embedded into background.</li>
+<li><strong data="opt_wndStat">İstatistik paneli görünüm stili</strong>. Make list times panel embedded into background.</li>
 <li><strong data="opt_wndTool">Aletler Paneli Görünüm Stili</strong>. Make tool panel embedded into background.</li>
 <li><strong data="opt_bgImgO">arkaplan resmi şeffaflığı</strong>. Opacity of the background image.</li>
 <li><strong data="opt_bgImgS">arkaplan resmi</strong>. You can select your own image as the background image, however, only https urls are available due to security constraint of the browser.</li>
@@ -76,7 +76,7 @@
 <li><strong data="opt_smallADP">noktadan sonra küçük karakter kullan</strong>. Use a smaller font size after the digital point in main timer.</li>
 <li><strong data="opt_color">renk teması seç</strong>. Select color schemes of csTimer. Click csTimer's logo to show more color schemes.</li>
 <li><strong data="opt_useMouse">mouse kronometresi kullan</strong>. Use mouse to start timer, keyboard-trigger will also be available.</li>
-<li><strong data="opt_useIns">WCA inecelemesi kullan</strong>. Enable WCA inspection procedure, which is a 15-second countdown, auto +2/DNF penalty will also be enabled if you inspecting more than 15 seconds.</li>
+<li><strong data="opt_useIns">WCA incelemesi kullan</strong>. Enable WCA inspection procedure, which is a 15-second countdown, auto +2/DNF penalty will also be enabled if you inspecting more than 15 seconds.</li>
 <li><strong data="opt_voiceIns">WCA incelemesi ses uyarısı</strong>. Alert at 8s/12s of inspection, to simulate the alert from judge in WCA competitions.</li>
 <li><strong data="opt_voiceVol">Ses düzeyi</strong>. Voice level of the alert above.</li>
 <li><strong data="opt_input">süreleri girmek için kullan</strong>. csTimer is able to add solves by several ways, it supports manually input, automatically record from a stackmat timer, connect to a bluetooth smart cube or play virtual Rubik's cube, besides keyboard timing.</li>
@@ -85,7 +85,7 @@
 <li><strong data="opt_preTime">boşluk tuşuna basılı tutma süresi(saniye)</strong>. How long the space bar should be held before the timer turns green.</li>
 <li><strong data="opt_phases">çok zamanlı</strong>. Number of phases, press any key to mark a split point when timing.</li>
 <li><strong data="opt_stkHead">Stackmat Durum Bilgilerini kullanın</strong>. Stackmat will report its state, e.g. whether left or right area is touched, then csTimer is able to use these information, however, the data error might occur and cause unexpected behavior.</li>
-<li><strong data="opt_scrSize">karıştırma bouyutu</strong>. Size of the scramble text.</li>
+<li><strong data="opt_scrSize">karıştırma boyutu</strong>. Size of the scramble text.</li>
 <li><strong data="opt_scrASize">Otomatik Karıştırma Boyutu</strong>. The size of the scramble text will be automatically adjusted by the length of the scramble, which works with together previous option.</li>
 <li><strong data="opt_scrMono">eş aralıklı karıştırma</strong>. Use monospaced font for scramble text.</li>
 <li><strong data="opt_scrLim">karıştırma bölgesinin yüksekliğini limitle</strong>. When the scramble area is too high, a scroll bar will occur to avoid the raising of the scramble panel.</li>
@@ -93,7 +93,7 @@
 <li><strong data="opt_preScr">pre-scramble</strong>. Pre moves before scramble, which is used for virtual Rubik's cube and scramble image.</li>
 <li><strong data="opt_scrNeut">Renk nötr</strong>. If turned on, the position/first-layer color of some training scrambles will be random.</li>
 <li><strong data="opt_scrEqPr">Eğitim-karışıklık durumları için olasılıklar</strong>. For training scrambles, the probability of each case can be set to: follow the probability of the actual solving process; or let all cases appear with equal probability; or let all cases appear randomly in sequence (that is, to ensure that all N cases appear at least once in the next 2 N scrambles).</li>
-<li><strong data="opt_scrFast">4x4x4 için hızlı karışım kullanma (resmi değil)</strong>. WCA official 4x4x4 scramble requires huge computation resources, select this option to use a random-move scramble for 4x4x4 instead.</li>
+<li><strong data="opt_scrFast">4x4x4 için hızlı karıştırma kullan (resmi değil)</strong>. WCA official 4x4x4 scramble requires huge computation resources, select this option to use a random-move scramble for 4x4x4 instead.</li>
 <li><strong data="opt_scrKeyM">Karıştırmada anahtar hareket(ler)ini etiketleyin</strong>. Mark a key move in the scramble, e.g. the move that take the state away from square shape in SQ1 scrambles.</li>
 <li><strong data="opt_scrClk">Karıştır&#x27;a tıklandığında eylem</strong>. Behavior when you click on the scramble text, copy scramble or generate next scramble.</li>
 <li><strong data="opt_trim">Çözüm sayısı daha iyi tarafa doğru kırpıldı</strong>. Number of solves trimmed at head and tail of solves when calculating average.</li>
@@ -122,15 +122,15 @@
 <li><strong data="opt_giiSD">Beklerse Karıştırılmış Olarak işaretle</strong>. For a bluetooth cube, csTimer cannot know whether a move is from for scrambling or solving.</li>
 <li><strong data="opt_giiSK">space basarak karıştırılmış olarak işaretle</strong>. When the space bar is pressed, the bluetooth cube is marked scrambled, any turns after that will treated as the start of timing.</li>
 <li><strong data="opt_giiSM">yaparak karıştırılmış işaretle</strong>. Use specific move sequences on the bluetooth cube to mark scrambled.</li>
-<li><strong data="opt_giiBS">karıştırma işaretlendiğinde beep yap</strong>. Beep when some of scramble-finish signal is triggered.</li>
-<li><strong data="opt_giiRST">bluetooth&#x27;u kübü çözülmüş olarak resetle</strong>. When connecting to a bluetooth cube, csTimer will detect whether it is solved, if not, there might be some hardware problems or the cube is really unsolved.</li>
+<li><strong data="opt_giiBS">karıştırma işaretlendiğinde bip çal</strong>. Beep when some of scramble-finish signal is triggered.</li>
+<li><strong data="opt_giiRST">Bağlandığında Bluetooth küpünü sıfırla</strong>. When connecting to a bluetooth cube, csTimer will detect whether it is solved, if not, there might be some hardware problems or the cube is really unsolved.</li>
 <li><strong data="opt_giiAED">otomatik donanım hatası algılama</strong>. Some bluetooth cubes will loss some of moves due to hardware failure, csTimer will try to detect such case.</li>
 </ul>
 <h2>Tools detail</h2>
 <ul>
 <li><strong data="tool_scrgen">karıştırma oluşturucu</strong>. You are able to generate up to 999 scrambles with one click by this tool.</li>
 <li><strong data="tool_cfm">Süreyi doğrula</strong>. Tool to view current solves with its comment, scramble, solving date and reconstruction if available, which is also the dialog when you click on a solve.</li>
-<li><strong data="tool_hugestats">Haç-Oturum istatistikler</strong>. You are able to do cross-session statistics with this tool.</li>
+<li><strong data="tool_hugestats">Oturumlar arası istatistikler</strong>. You are able to do cross-session statistics with this tool.</li>
 <li><strong data="tool_stats">İstatistikler</strong>. Statistic table similar with the table in the list times panel.</li>
 <li><strong data="tool_distribution">Süre dağılımı</strong>. Time distribution and stability analysis, &lt;X Y/Z means there are totally Z solves less than X seconds, and all of the latest Y solves are less than X seconds in the session.</li>
 <li><strong data="tool_trend">Süre grafiği</strong>. Shows a trend curve of all solves in current session.</li>

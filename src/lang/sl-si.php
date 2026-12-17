@@ -1,4 +1,4 @@
-<h1>csTimer version <?php echo $version;?> - Professional Speedcubing/Training Timer</h1>
+<h1>csTimer različica <?php echo $version;?> - Profesionalni časomerilnik za speedcubing/trening</h1>
 <?php include('lang.php') ?>
 <h2>Uvod</h2>
 <p>csTimer is a professional timing program designed for Rubik's cube speedsolvers, it provides:</p>
@@ -87,8 +87,8 @@
 <li><strong data="opt_stkHead">Use Stackmat status information</strong>. Stackmat will report its state, e.g. whether left or right area is touched, then csTimer is able to use these information, however, the data error might occur and cause unexpected behavior.</li>
 <li><strong data="opt_scrSize">Velikost mešalnega algoritma</strong>. Size of the scramble text.</li>
 <li><strong data="opt_scrASize">Auto scramble size</strong>. The size of the scramble text will be automatically adjusted by the length of the scramble, which works with together previous option.</li>
-<li><strong data="opt_scrMono">Enozložni mešalni algoritem</strong>. Use monospaced font for scramble text.</li>
-<li><strong data="opt_scrLim">Omejitev velikosti mešalnega algoritma</strong>. When the scramble area is too high, a scroll bar will occur to avoid the raising of the scramble panel.</li>
+<li><strong data="opt_scrMono">Mešalni algoritem s fiksno širino črk</strong>. Use monospaced font for scramble text.</li>
+<li><strong data="opt_scrLim">Omeji višino območja mešanja</strong>. When the scramble area is too high, a scroll bar will occur to avoid the raising of the scramble panel.</li>
 <li><strong data="opt_scrAlign">Položaj mešalnega algoritma</strong>. Alignment of the whole scramble area, include scramble type selector.</li>
 <li><strong data="opt_preScr">pre-scramble</strong>. Pre moves before scramble, which is used for virtual Rubik's cube and scramble image.</li>
 <li><strong data="opt_scrNeut">Barvno nevtralno</strong>. If turned on, the position/first-layer color of some training scrambles will be random.</li>

@@ -82,7 +82,7 @@
 <li><strong data="opt_input">unošenje vremena s/sa</strong>. csTimer is able to add solves by several ways, it supports manually input, automatically record from a stackmat timer, connect to a bluetooth smart cube or play virtual Rubik's cube, besides keyboard timing.</li>
 <li><strong data="opt_intUN">Mjera prilikom unosa brojčanog tipa podatka</strong>. When you type an integer XXX in the input box, what does it mean, XXX second or XXX centisecond or XXX millisecond?</li>
 <li><strong data="opt_timeU">prikaz štoperice je</strong>. How timer is updated when timing.</li>
-<li><strong data="opt_preTime">vrijeme držanja tipke space&quot; (sekunda/e)&quot;</strong>. How long the space bar should be held before the timer turns green.</li>
+<li><strong data="opt_preTime">vrijeme držanja tipke space (sekunda/e)</strong>. How long the space bar should be held before the timer turns green.</li>
 <li><strong data="opt_phases">višefazno</strong>. Number of phases, press any key to mark a split point when timing.</li>
 <li><strong data="opt_stkHead">Koristi informacije Stackmat statusa</strong>. Stackmat will report its state, e.g. whether left or right area is touched, then csTimer is able to use these information, however, the data error might occur and cause unexpected behavior.</li>
 <li><strong data="opt_scrSize">veličina scramble-a</strong>. Size of the scramble text.</li>
@@ -93,14 +93,14 @@
 <li><strong data="opt_preScr">pre-scramble</strong>. Pre moves before scramble, which is used for virtual Rubik's cube and scramble image.</li>
 <li><strong data="opt_scrNeut">Color neutral</strong>. If turned on, the position/first-layer color of some training scrambles will be random.</li>
 <li><strong data="opt_scrEqPr">Probabilities for training-scramble states</strong>. For training scrambles, the probability of each case can be set to: follow the probability of the actual solving process; or let all cases appear with equal probability; or let all cases appear randomly in sequence (that is, to ensure that all N cases appear at least once in the next 2 N scrambles).</li>
-<li><strong data="opt_scrFast">Korištenje brzog rastavljanja za 4x4x4 (nije sluzbeno)</strong>. WCA official 4x4x4 scramble requires huge computation resources, select this option to use a random-move scramble for 4x4x4 instead.</li>
+<li><strong data="opt_scrFast">Korištenje brzog scramblea za 4x4x4 (nije službeno)</strong>. WCA official 4x4x4 scramble requires huge computation resources, select this option to use a random-move scramble for 4x4x4 instead.</li>
 <li><strong data="opt_scrKeyM">Označi ključne poteze u scrambleu</strong>. Mark a key move in the scramble, e.g. the move that take the state away from square shape in SQ1 scrambles.</li>
 <li><strong data="opt_scrClk">Akcija prilikom klika na scramble</strong>. Behavior when you click on the scramble text, copy scramble or generate next scramble.</li>
-<li><strong data="opt_trim">Broj slaganja &quot;odrezanih&quot; sa svake strane</strong>. Number of solves trimmed at head and tail of solves when calculating average.</li>
+<li><strong data="opt_trim">Broj slaganja &quot;odrezanih&quot; s bolje strane</strong>. Number of solves trimmed at head and tail of solves when calculating average.</li>
 <li><strong data="opt_statsum">prikaži sažetak prije liste vremena</strong>. Show the statistics table before time list.</li>
 <li><strong data="opt_statthres">Prikaži ciljano vrijeme za najbolje vrijeme sesije</strong>. In the statistics table, the time required to refresh personal best after next solve is displayed. "N/A" means the next solve will not refresh PB no matter how fast it is, "&#8734;" means any time except DNF will refresh PB.</li>
 <li><strong data="opt_printScr">ispiši scramble/ove u statistici</strong>. Print scramble in round statistics dialog.</li>
-<li><strong data="opt_printDate">ispiši podatke o slaganju u statistici</strong>. Print solving date in round statistics dialog.</li>
+<li><strong data="opt_printDate">ispiši datum slaganja u statistici</strong>. Print solving date in round statistics dialog.</li>
 <li><strong data="opt_imrename">preimenuj sesiju odmah nakon kreiranja</strong>. Immediately rename a session after creating it.</li>
 <li><strong data="opt_scr2ss">kreiraj novu sesiju kada se promijeni tip scramble-a</strong>. When switching scramble type, a new session will be created.</li>
 <li><strong data="opt_statinv">Obrnuta lista vremena</strong>. Invert the time list, thus, latest solves will at the bottom of the time list.</li>
@@ -109,7 +109,7 @@
 <li><strong data="opt_rsfor1s">Prikaži statistiku prilikom klika na broj slaganja</strong>. When click the first row of the time list, show a round statistics for a single solve.</li>
 <li><strong data="opt_statal">Statistički indikatori</strong>. Statistical indicator for the statistics table, when customizing, aoX and moX are available.</li>
 <li><strong data="opt_delmul">Omogući višestruko brisanje</strong>. Able to delete multiple solves starts from a solve, for avoid misunderstand, the selected solve will be the oldest solve to delete.</li>
-<li><strong data="opt_disPrec">preciznost raspona vremena</strong>. Time interval for the time distribution tool.</li>
+<li><strong data="opt_disPrec">preciznost distribucije vremena</strong>. Time interval for the time distribution tool.</li>
 <li><strong data="opt_solSpl">Prikaži progresivno rješenje</strong>. If selected, only the length of a solution from a solver is displayed, and you can view the solution one move by one move, otherwise, the whole solution is displayed.</li>
 <li><strong data="opt_imgSize">Veličina prikaza scramble-a</strong>. Set the size of scramble image.</li>
 <li><strong data="opt_NTools">broj alata</strong>. csTimer is able to show up to 4 tools simultaneously.</li>
@@ -149,7 +149,7 @@
 <li><strong data="tool_skbl1">Solveri &gt; Skewb Face</strong>. Skewb face solver, which solves a layer of skewb, more specifically, 1 center and 4 neighbor corners.</li>
 <li><strong data="tool_giikerutil">Giiker Kocka</strong>. Auxiliary tool for bluetooth cube, which is able to show current state, battery power, real-time reconstruction etc.</li>
 <li><strong data="tool_mtrnm">metronom</strong>. Metronome, besides beeping at specific frequency, you make it beep at specific time after starting solve as well.</li>
-<li><strong data="tool_syncseed">Učestali scrambleovi</strong>. Using same scrambles with friends by setting a common seed.</li>
+<li><strong data="tool_syncseed">Zajednički scramble</strong>. Using same scrambles with friends by setting a common seed.</li>
 <li><strong data="tool_stackmatutil">stackmat</strong>. Auxiliary tool for Stackmat, which is able to view the status, power and noise level of the signal, etc.</li>
 </ul>
 <h2>Links</h2>

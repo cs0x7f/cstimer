@@ -1,4 +1,4 @@
-<h1>إصدار csTimer <?php echo $version;?> - التكعيب السريع الإحترافي/التدريب مؤقت</h1>
+<h1>إصدار csTimer <?php echo $version;?> - مؤقت احترافي للسبيدكيوبينغ/التدريب</h1>
 <?php include('lang.php') ?>
 <h2>مقدمة</h2>
 <p>هذا البرنامج هو برنامج توقيت احترافي صمم للمحترفين في حل مكعب روبيك. و هو يشمل:</p>
@@ -87,7 +87,7 @@
 <li><strong data="opt_stkHead">Use Stackmat status information</strong>. Stackmat will report its state, e.g. whether left or right area is touched, then csTimer is able to use these information, however, the data error might occur and cause unexpected behavior.</li>
 <li><strong data="opt_scrSize">حجم الخلط</strong>. Size of the scramble text.</li>
 <li><strong data="opt_scrASize">Auto scramble size</strong>. The size of the scramble text will be automatically adjusted by the length of the scramble, which works with together previous option.</li>
-<li><strong data="opt_scrMono">خلط احادي الحجم</strong>. Use monospaced font for scramble text.</li>
+<li><strong data="opt_scrMono">خلط بخط ثابت العرض</strong>. Use monospaced font for scramble text.</li>
 <li><strong data="opt_scrLim">الحد من حجم منطقة الخلط</strong>. When the scramble area is too high, a scroll bar will occur to avoid the raising of the scramble panel.</li>
 <li><strong data="opt_scrAlign">محاذاة منطقة الخلط</strong>. Alignment of the whole scramble area, include scramble type selector.</li>
 <li><strong data="opt_preScr">pre-scramble</strong>. Pre moves before scramble, which is used for virtual Rubik's cube and scramble image.</li>
@@ -130,7 +130,7 @@
 <ul>
 <li><strong data="tool_scrgen">Scramble Generator</strong>. You are able to generate up to 999 scrambles with one click by this tool.</li>
 <li><strong data="tool_cfm">تأكيد الوقت</strong>. Tool to view current solves with its comment, scramble, solving date and reconstruction if available, which is also the dialog when you click on a solve.</li>
-<li><strong data="tool_hugestats">احصاء جلسة اتمام الزائد</strong>. You are able to do cross-session statistics with this tool.</li>
+<li><strong data="tool_hugestats">إحصائيات بين الجلسات</strong>. You are able to do cross-session statistics with this tool.</li>
 <li><strong data="tool_stats">الإحصائيات</strong>. Statistic table similar with the table in the list times panel.</li>
 <li><strong data="tool_distribution">توزيع الوقت</strong>. Time distribution and stability analysis, &lt;X Y/Z means there are totally Z solves less than X seconds, and all of the latest Y solves are less than X seconds in the session.</li>
 <li><strong data="tool_trend">اتجاه الوقت</strong>. Shows a trend curve of all solves in current session.</li>
@@ -138,7 +138,7 @@
 <li><strong data="tool_image">رسم الخلط </strong>. Scramble image to verify a correct scramble, all WCA puzzles are supported.</li>
 <li><strong data="tool_roux1">Solvers &gt; روكسS1</strong>. Roux 1st step solver, which solves a 1x2x3 block.</li>
 <li><strong data="tool_eoline">Solvers &gt; خط الEO</strong>. EO line solver, which solves orientations of all 12 edges, and positions of DF and DB edges.</li>
-<li><strong data="tool_cross">Solvers &gt; الزائد</strong>. Cross solver, which solve DF, DL, DR, DB edges.</li>
+<li><strong data="tool_cross">Solvers &gt; التقاطع</strong>. Cross solver, which solve DF, DL, DR, DB edges.</li>
 <li><strong data="tool_222face">Solvers &gt; 2x2x2 face</strong>. 2x2x2 face solver, which solves a face of 2x2x2 cube.</li>
 <li><strong data="tool_333cf">Solvers &gt; Cross + F2L</strong>. Cross and F2L solver, which solves Cross and 4 F2Ls with computer search, so the solution might be far from human solutions.</li>
 <li><strong data="tool_333roux">Solvers &gt; Roux S1 + S2</strong>. Roux 1st and 2nd step solver, which firstly solves a 1x2x3 block on the left face and then expend another 1x2x3 block on the right face with R, M, r, U.</li>

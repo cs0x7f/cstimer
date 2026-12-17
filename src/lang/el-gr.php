@@ -73,7 +73,7 @@
 <li><strong data="opt_bgImgO">background image opacity</strong>. Opacity of the background image.</li>
 <li><strong data="opt_bgImgS">background image</strong>. You can select your own image as the background image, however, only https urls are available due to security constraint of the browser.</li>
 <li><strong data="opt_timerSize">μέγεθος του χρονομέτρου</strong>. Set the size of main timer.</li>
-<li><strong data="opt_smallADP">χρησιμοποίησε μικρό φόντο μετά τα δέκατα</strong>. Use a smaller font size after the digital point in main timer.</li>
+<li><strong data="opt_smallADP">χρησιμοποίησε μικρή γραμματοσειρά μετά τα δέκατα</strong>. Use a smaller font size after the digital point in main timer.</li>
 <li><strong data="opt_color">Select color theme</strong>. Select color schemes of csTimer. Click csTimer's logo to show more color schemes.</li>
 <li><strong data="opt_useMouse">Use mouse timer</strong>. Use mouse to start timer, keyboard-trigger will also be available.</li>
 <li><strong data="opt_useIns">χρησιμοποίησε επιθεώρηση του WCA</strong>. Enable WCA inspection procedure, which is a 15-second countdown, auto +2/DNF penalty will also be enabled if you inspecting more than 15 seconds.</li>
@@ -87,7 +87,7 @@
 <li><strong data="opt_stkHead">Use Stackmat status information</strong>. Stackmat will report its state, e.g. whether left or right area is touched, then csTimer is able to use these information, however, the data error might occur and cause unexpected behavior.</li>
 <li><strong data="opt_scrSize">μέγεθος μπερδέματος</strong>. Size of the scramble text.</li>
 <li><strong data="opt_scrASize">Auto scramble size</strong>. The size of the scramble text will be automatically adjusted by the length of the scramble, which works with together previous option.</li>
-<li><strong data="opt_scrMono">μπέρδεμα χωρίς κενά</strong>. Use monospaced font for scramble text.</li>
+<li><strong data="opt_scrMono">μπέρδεμα με γραμματοσειρά σταθερού πλάτους</strong>. Use monospaced font for scramble text.</li>
 <li><strong data="opt_scrLim">Περιόρισε το ύψος της περιοχής μπερδέματος</strong>. When the scramble area is too high, a scroll bar will occur to avoid the raising of the scramble panel.</li>
 <li><strong data="opt_scrAlign">Τοποθέτηση της περιοχής μπερδέματος</strong>. Alignment of the whole scramble area, include scramble type selector.</li>
 <li><strong data="opt_preScr">pre-scramble</strong>. Pre moves before scramble, which is used for virtual Rubik's cube and scramble image.</li>

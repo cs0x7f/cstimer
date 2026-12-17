@@ -1,4 +1,4 @@
-<h1>csTimer version <?php echo $version;?> - 魔方竞速训练专用计时器</h1>
+<h1>csTimer 版本 <?php echo $version;?> - 魔方竞速训练专用计时器</h1>
 <?php include('lang.php') ?>
 <h2>简介</h2>
 <p>csTimer是专门为魔方爱好者精心设计的一款专业计时软件，它提供了：</p>

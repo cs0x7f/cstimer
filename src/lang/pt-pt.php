@@ -62,7 +62,7 @@
 <li><strong data="opt_atexpa">Exportação automática (a cada 100 resoluções)</strong>. Se for selecionado, o csTimer irá exportar os tempos automaticamente a cada 100 resoluções para o local designado, arquivo local, servidor do csTimer, ou Google Storage.</li>
 <li><strong data="opt_expp">Import non-latest data</strong>. If you've uploaded multiple backups, you can import from one of the up to 10 most recently uploaded backups, if you accidentally upload an empty backup, this option will help you retrieve your solves.</li>
 <li><strong data="opt_useLogo">mensagens de dicas na logo</strong>. csTimer's Logo will serve as an information display panel that prompts for a variety of information you may be interested in, such as breaking PB.</li>
-<li><strong data="opt_showAvg">Mostrar averages rápidas na frente</strong>. Two lines of labels are displayed below the the main timer, the current two averages, ao5 and ao12 by default.</li>
+<li><strong data="opt_showAvg">Mostrar rótulo de média</strong>. Two lines of labels are displayed below the the main timer, the current two averages, ao5 and ao12 by default.</li>
 <li><strong data="opt_zoom">Ampliar</strong>. You can adjust sizes of all elements by this option.</li>
 <li><strong data="opt_font">fonte do cronômetro</strong>. Font of the main timer.</li>
 <li><strong data="opt_uidesign">UI design is</strong>. You can switch ui design to material-like, or hide shadows by this option.</li>
@@ -83,11 +83,11 @@
 <li><strong data="opt_intUN">Unit when entering an integer</strong>. When you type an integer XXX in the input box, what does it mean, XXX second or XXX centisecond or XXX millisecond?</li>
 <li><strong data="opt_timeU">atualização do cronômetro</strong>. How timer is updated when timing.</li>
 <li><strong data="opt_preTime">tempo mantendo a barra de espaços pressionada (segundo(s))</strong>. How long the space bar should be held before the timer turns green.</li>
-<li><strong data="opt_phases">fases de cronometragem</strong>. Number of phases, press any key to mark a split point when timing.</li>
+<li><strong data="opt_phases">multifase</strong>. Number of phases, press any key to mark a split point when timing.</li>
 <li><strong data="opt_stkHead">Use Stackmat status information</strong>. Stackmat will report its state, e.g. whether left or right area is touched, then csTimer is able to use these information, however, the data error might occur and cause unexpected behavior.</li>
 <li><strong data="opt_scrSize">tamanho do embaralhamento</strong>. Size of the scramble text.</li>
 <li><strong data="opt_scrASize">Auto scramble size</strong>. The size of the scramble text will be automatically adjusted by the length of the scramble, which works with together previous option.</li>
-<li><strong data="opt_scrMono">embaralhamento com espaços</strong>. Use monospaced font for scramble text.</li>
+<li><strong data="opt_scrMono">embaralhamento monoespaçado</strong>. Use monospaced font for scramble text.</li>
 <li><strong data="opt_scrLim">Limitar a altura da área de embaralhamento</strong>. When the scramble area is too high, a scroll bar will occur to avoid the raising of the scramble panel.</li>
 <li><strong data="opt_scrAlign">Alinhamento da área do embaralhamento</strong>. Alignment of the whole scramble area, include scramble type selector.</li>
 <li><strong data="opt_preScr">pre-scramble</strong>. Pre moves before scramble, which is used for virtual Rubik's cube and scramble image.</li>
@@ -96,7 +96,7 @@
 <li><strong data="opt_scrFast">Usando embaralhamento rápido para 4x4x4 (não-oficial)</strong>. WCA official 4x4x4 scramble requires huge computation resources, select this option to use a random-move scramble for 4x4x4 instead.</li>
 <li><strong data="opt_scrKeyM">Destacar movimento(s) chave</strong>. Mark a key move in the scramble, e.g. the move that take the state away from square shape in SQ1 scrambles.</li>
 <li><strong data="opt_scrClk">Action when clicking scramble</strong>. Behavior when you click on the scramble text, copy scramble or generate next scramble.</li>
-<li><strong data="opt_trim">Número de resoluções retiradas de cada lado</strong>. Number of solves trimmed at head and tail of solves when calculating average.</li>
+<li><strong data="opt_trim">Número de resoluções retiradas do lado melhor</strong>. Number of solves trimmed at head and tail of solves when calculating average.</li>
 <li><strong data="opt_statsum">mostrar dados antes da lista de tempos</strong>. Show the statistics table before time list.</li>
 <li><strong data="opt_statthres">Show target time for session best</strong>. In the statistics table, the time required to refresh personal best after next solve is displayed. "N/A" means the next solve will not refresh PB no matter how fast it is, "&#8734;" means any time except DNF will refresh PB.</li>
 <li><strong data="opt_printScr">mostrar embaralhamentos nas estatísticas</strong>. Print scramble in round statistics dialog.</li>
@@ -131,7 +131,7 @@
 <li><strong data="tool_scrgen">Gerador de Embaralhamentos</strong>. Você pode gerar até 999 embaralhamentos com um clique através desta ferramenta.</li>
 <li><strong data="tool_cfm">Confirmar tempo</strong>. Ferramenta para visualizar as resoluções atuais com o seu comentário, embaralhamento, data de resolução e reconstrução caso esteja disponível, o que também é a caixa de texto que aparece quando você clica em uma resolução.</li>
 <li><strong data="tool_hugestats">estatísticas de sessão cruzada</strong>. Com esta ferramenta você pode fazer estatísticas de sessões cruzadas.</li>
-<li><strong data="tool_stats">Estatíticas</strong>. Statistic table similar with the table in the list times panel.</li>
+<li><strong data="tool_stats">Estatísticas</strong>. Statistic table similar with the table in the list times panel.</li>
 <li><strong data="tool_distribution">Distribuição dos tempos</strong>. Distribuição de tempos e análise de consistência, &lt;X Y/Z significa que existe um total de Y resoluções abaixo de X segundos, e todas as últimas Z resoluções da sessão estão abaixo de X segundos</li>
 <li><strong data="tool_trend">Gráfico dos tempos</strong>. Shows a trend curve of all solves in current session.</li>
 <li><strong data="tool_dlystat">Daily Statistics</strong>. Count number of solves each day/week/month/year.</li>

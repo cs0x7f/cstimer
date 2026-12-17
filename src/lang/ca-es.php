@@ -76,7 +76,7 @@
 <li><strong data="opt_smallADP">Fer servir lletra petita després del punt decimal</strong>. Use a smaller font size after the digital point in main timer.</li>
 <li><strong data="opt_color">Seleciona tema de color</strong>. Select color schemes of csTimer. Click csTimer's logo to show more color schemes.</li>
 <li><strong data="opt_useMouse">Utilitzar el ratolí com a cronòmetre</strong>. Use mouse to start timer, keyboard-trigger will also be available.</li>
-<li><strong data="opt_useIns">Inspecions WCA</strong>. Enable WCA inspection procedure, which is a 15-second countdown, auto +2/DNF penalty will also be enabled if you inspecting more than 15 seconds.</li>
+<li><strong data="opt_useIns">Inspeccions WCA</strong>. Enable WCA inspection procedure, which is a 15-second countdown, auto +2/DNF penalty will also be enabled if you inspecting more than 15 seconds.</li>
 <li><strong data="opt_voiceIns">Alerta d&#x27;inspecció WCA</strong>. Alert at 8s/12s of inspection, to simulate the alert from judge in WCA competitions.</li>
 <li><strong data="opt_voiceVol">Volum de Veu</strong>. Voice level of the alert above.</li>
 <li><strong data="opt_input">Entrar temps amb</strong>. csTimer is able to add solves by several ways, it supports manually input, automatically record from a stackmat timer, connect to a bluetooth smart cube or play virtual Rubik's cube, besides keyboard timing.</li>
@@ -95,8 +95,8 @@
 <li><strong data="opt_scrEqPr">Probabilities for training-scramble states</strong>. For training scrambles, the probability of each case can be set to: follow the probability of the actual solving process; or let all cases appear with equal probability; or let all cases appear randomly in sequence (that is, to ensure that all N cases appear at least once in the next 2 N scrambles).</li>
 <li><strong data="opt_scrFast">Fer servir barreja ràpida per 4x4x4 (no-oficial)</strong>. WCA official 4x4x4 scramble requires huge computation resources, select this option to use a random-move scramble for 4x4x4 instead.</li>
 <li><strong data="opt_scrKeyM">Marcar moviment(s) clau en la barreja</strong>. Mark a key move in the scramble, e.g. the move that take the state away from square shape in SQ1 scrambles.</li>
-<li><strong data="opt_scrClk">Acció a la hora de fer clic a la barreja</strong>. Behavior when you click on the scramble text, copy scramble or generate next scramble.</li>
-<li><strong data="opt_trim">Nombre de resolucions no contants a cada costat</strong>. Number of solves trimmed at head and tail of solves when calculating average.</li>
+<li><strong data="opt_scrClk">Acció en fer clic a la barreja</strong>. Behavior when you click on the scramble text, copy scramble or generate next scramble.</li>
+<li><strong data="opt_trim">Nombre de resolucions descartades del costat millor</strong>. Number of solves trimmed at head and tail of solves when calculating average.</li>
 <li><strong data="opt_statsum">mostrar resum abans de llista de temps</strong>. Show the statistics table before time list.</li>
 <li><strong data="opt_statthres">Mostrar objectiu de temps per al millor de sessió</strong>. In the statistics table, the time required to refresh personal best after next solve is displayed. "N/A" means the next solve will not refresh PB no matter how fast it is, "&#8734;" means any time except DNF will refresh PB.</li>
 <li><strong data="opt_printScr">imprimir barreja/es a estadístiques</strong>. Print scramble in round statistics dialog.</li>
@@ -118,7 +118,7 @@
 <li><strong data="opt_vrcSpeed">Velocitat base VRC (tps)</strong>. Base turn speed of the virtual Rubik's cube, the turn will be speed up if there are multiple moves to turn.</li>
 <li><strong data="opt_vrcMP">Multi-fase</strong>. Automatic multi-phase split for virtual Rubik's cube and bluetooth cube.</li>
 <li><strong data="opt_giiMode">Mode Cub Bluetooth</strong>. Usage mode of smart cube: In normal mode, you need to manually scramble the cube until it is consistent with the scrambled state; in training mode, after pressing the space (or touching the screen on the touch screen), the virtual cube will directly change to the scrambled state. You need to solve virtual cube partially (depends on scramble, e.g. permutation of last layer is not checked in oll training) instead of physical cube; In continuous training mode, in addition to training mode, once the virtual cube is solved, you will directly enter the next solve without pressing space. You can also press ESC (on a touch screen, hold the screen for 2 seconds) to exit the solve.</li>
-<li><strong data="opt_giiVRC">Mostrar cub Giiker virtual</strong>. Show a virtual Rubik's cube in the main timer when connecting to a bluetooth cube.</li>
+<li><strong data="opt_giiVRC">Mostra el cub Giiker virtual</strong>. Show a virtual Rubik's cube in the main timer when connecting to a bluetooth cube.</li>
 <li><strong data="opt_giiSD">Marcar com a barrejat si passen</strong>. For a bluetooth cube, csTimer cannot know whether a move is from for scrambling or solving.</li>
 <li><strong data="opt_giiSK">Marcar barrejat amb espai</strong>. When the space bar is pressed, the bluetooth cube is marked scrambled, any turns after that will treated as the start of timing.</li>
 <li><strong data="opt_giiSM">Marcar barrejat fent</strong>. Use specific move sequences on the bluetooth cube to mark scrambled.</li>
@@ -130,7 +130,7 @@
 <ul>
 <li><strong data="tool_scrgen">Generador de Barrejes</strong>. You are able to generate up to 999 scrambles with one click by this tool.</li>
 <li><strong data="tool_cfm">Confirmar temps</strong>. Tool to view current solves with its comment, scramble, solving date and reconstruction if available, which is also the dialog when you click on a solve.</li>
-<li><strong data="tool_hugestats">Estadístiques absolutes</strong>. You are able to do cross-session statistics with this tool.</li>
+<li><strong data="tool_hugestats">Estadístiques entre sessions</strong>. You are able to do cross-session statistics with this tool.</li>
 <li><strong data="tool_stats">Estadístiques</strong>. Statistic table similar with the table in the list times panel.</li>
 <li><strong data="tool_distribution">Distribució de temps</strong>. Time distribution and stability analysis, &lt;X Y/Z means there are totally Z solves less than X seconds, and all of the latest Y solves are less than X seconds in the session.</li>
 <li><strong data="tool_trend">Tendència de temps</strong>. Shows a trend curve of all solves in current session.</li>

@@ -94,9 +94,9 @@
 <li><strong data="opt_scrNeut">Barevně neutrální</strong>. If turned on, the position/first-layer color of some training scrambles will be random.</li>
 <li><strong data="opt_scrEqPr">Probabilities for training-scramble states</strong>. For training scrambles, the probability of each case can be set to: follow the probability of the actual solving process; or let all cases appear with equal probability; or let all cases appear randomly in sequence (that is, to ensure that all N cases appear at least once in the next 2 N scrambles).</li>
 <li><strong data="opt_scrFast">Použít rychlí scramble pro 4x4x4(neoficiální)</strong>. Oficiální scrambly pro 4x4x4 jsou náročné na vygenerování. Tato možnost změní scrambly pro 4x4x4 na random-move.</li>
-<li><strong data="opt_scrKeyM">Klíčovy krok pohybů v zamíchání</strong>. Cube</li>
+<li><strong data="opt_scrKeyM">Klíčové tahy ve scramblu</strong>. Cube</li>
 <li><strong data="opt_scrClk">Akce při kliknutí na scramble</strong>. Co se stane, kliknete-li na scramble. Zkopíruje aktuální, či vygeneruje další.</li>
-<li><strong data="opt_trim">Počet nejhorších/nejlepších nepočítaných solvů</strong>. Kolik nejhorších/nejlepších solvů solvů se škrtá při počítání průměru.</li>
+<li><strong data="opt_trim">Počet nejlepších nepočítaných řešení</strong>. Kolik nejhorších/nejlepších solvů solvů se škrtá při počítání průměru.</li>
 <li><strong data="opt_statsum">zobrazit shrnutí před časovím listem</strong>. Statistiky před seznamem časů.</li>
 <li><strong data="opt_statthres">Ukázat cílový čas pro nejlepší čas relace</strong>. In the statistics table, the time required to refresh personal best after next solve is displayed. "N/A" means the next solve will not refresh PB no matter how fast it is, "&#8734;" means any time except DNF will refresh PB.</li>
 <li><strong data="opt_printScr">zobrazit zamíchání ve statistikách</strong>. Vypsat scramble ve statistikách kola.</li>
@@ -105,7 +105,7 @@
 <li><strong data="opt_scr2ss">vytvořit novou relaci při změně typu zamíchání</strong>. Při změně scramblu bude vytvořená nová relace.</li>
 <li><strong data="opt_statinv">Obrátit časový list</strong>. Otočit seznam časů. Nejnovější solvy budou dole.</li>
 <li><strong data="opt_statclr">Povolit vyprázdňování relace</strong>. Není-li zaškrtnuto, '+' nahradí 'X' vedle výběru relace a po kliknutí bude vytvořena nová relace, místo smazání všech časů z aktuální.</li>
-<li><strong data="opt_absidx">Zomrazit abolutní index ve zprávě o statistice</strong>. Show absolute index in the session instead of 1 to number of solves (e.g. 1/2/3 for mo3) in round statistics.</li>
+<li><strong data="opt_absidx">Zobrazit absolutní index ve zprávě o statistice</strong>. Show absolute index in the session instead of 1 to number of solves (e.g. 1/2/3 for mo3) in round statistics.</li>
 <li><strong data="opt_rsfor1s">Zobrazit statistiku při kliknutí na číslo solvu</strong>. When click the first row of the time list, show a round statistics for a single solve.</li>
 <li><strong data="opt_statal">Statistické indikátory</strong>. Statistický indikátor pro tabulku statistik. AoX a moX jsou k dispozici.</li>
 <li><strong data="opt_delmul">Povolit Více Odstranění</strong>. Able to delete multiple solves starts from a solve, for avoid misunderstand, the selected solve will be the oldest solve to delete.</li>
@@ -115,7 +115,7 @@
 <li><strong data="opt_NTools">počet nástrojů</strong>. csTimer může ukazovat až 4 nástroje zároveň.</li>
 <li><strong data="opt_useKSC">použít klávesové zkratky</strong>. Use keyboard shortcut to switch scramble type, generate next scramble, switch between sessions. Click csTimer's logo to show details.</li>
 <li><strong data="opt_useGES">použít ovládání gesty</strong>. Use gestures (swiping in different directions) to switch OK/+2/DNF, add comments, generate next scramble, etc. Also available on non-touch screen devices when mouse timer is enabled. Click csTimer's logo to show details.</li>
-<li><strong data="opt_vrcSpeed">VRS základní rychlost (tps)</strong>. Základní rychlost otáčení virtuální kostky. Bude zrychleno, pokud se má provést víc tahů.</li>
+<li><strong data="opt_vrcSpeed">VRC základní rychlost (tps)</strong>. Základní rychlost otáčení virtuální kostky. Bude zrychleno, pokud se má provést víc tahů.</li>
 <li><strong data="opt_vrcMP">vícefázové</strong>. Automatic multi-phase split for virtual Rubik's cube and bluetooth cube.</li>
 <li><strong data="opt_giiMode">Režim Bluetooth kostky</strong>. Usage mode of smart cube: In normal mode, you need to manually scramble the cube until it is consistent with the scrambled state; in training mode, after pressing the space (or touching the screen on the touch screen), the virtual cube will directly change to the scrambled state. You need to solve virtual cube partially (depends on scramble, e.g. permutation of last layer is not checked in oll training) instead of physical cube; In continuous training mode, in addition to training mode, once the virtual cube is solved, you will directly enter the next solve without pressing space. You can also press ESC (on a touch screen, hold the screen for 2 seconds) to exit the solve.</li>
 <li><strong data="opt_giiVRC">Zobrazit virtuální Giiker kostku</strong>. Show a virtual Rubik's cube in the main timer when connecting to a bluetooth cube.</li>
@@ -130,7 +130,7 @@
 <ul>
 <li><strong data="tool_scrgen">Generátor Zamíchání</strong>. Tímto nástrojem můžete vygenerovat až 999 scramblů jedním kliknutím.</li>
 <li><strong data="tool_cfm">Potvrďte čas</strong>. Tool to view current solves with its comment, scramble, solving date and reconstruction if available, which is also the dialog when you click on a solve.</li>
-<li><strong data="tool_hugestats">statistiky kříže</strong>. Statistiky z více relací.</li>
+<li><strong data="tool_hugestats">statistiky napříč relacemi</strong>. Statistiky z více relací.</li>
 <li><strong data="tool_stats">Statistiky</strong>. Tabulka statistik.</li>
 <li><strong data="tool_distribution">distribuce času</strong>. Analýza distribuce časů a stability. &lt;X Y/Z znamená, že je celkem Y solvů pod X a posledních Z solvů v relaci je pod X.</li>
 <li><strong data="tool_trend">trend času</strong>. Ukazuje trend všech solvů v aktuální relaci.</li>

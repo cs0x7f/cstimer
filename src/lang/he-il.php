@@ -87,7 +87,7 @@
 <li><strong data="opt_stkHead">Use Stackmat status information</strong>. Stackmat will report its state, e.g. whether left or right area is touched, then csTimer is able to use these information, however, the data error might occur and cause unexpected behavior.</li>
 <li><strong data="opt_scrSize">גודל בלגון</strong>. גודל כתב הבלגון.</li>
 <li><strong data="opt_scrASize">גודל ערבוב אוטומטי</strong>. הגודל של כתב הבלגון יותאם באופן אוטומטי לפי אורך הבלגון, עובד גם עם האפשרות הקודמת.</li>
-<li><strong data="opt_scrMono">רווח יחיד בבלגון</strong>. Use monospaced font for scramble text.</li>
+<li><strong data="opt_scrMono">בלגון בגופן ברוחב אחיד</strong>. Use monospaced font for scramble text.</li>
 <li><strong data="opt_scrLim">הגבל את גובה אזור הבלגון</strong>. When the scramble area is too high, a scroll bar will occur to avoid the raising of the scramble panel.</li>
 <li><strong data="opt_scrAlign">יישור אזור הבלגון</strong>. Alignment of the whole scramble area, include scramble type selector.</li>
 <li><strong data="opt_preScr">pre-scramble</strong>. Pre moves before scramble, which is used for virtual Rubik's cube and scramble image.</li>
@@ -96,7 +96,7 @@
 <li><strong data="opt_scrFast">משתמש בבלגון מהיר ל-4×4×4 (לא רשמי)</strong>. WCA official 4x4x4 scramble requires huge computation resources, select this option to use a random-move scramble for 4x4x4 instead.</li>
 <li><strong data="opt_scrKeyM">סמן מהלך(י) מפתח בבלגון</strong>. Mark a key move in the scramble, e.g. the move that take the state away from square shape in SQ1 scrambles.</li>
 <li><strong data="opt_scrClk">Action when clicking scramble</strong>. Behavior when you click on the scramble text, copy scramble or generate next scramble.</li>
-<li><strong data="opt_trim">כמות פתירות חתוכה מכל צד</strong>. Number of solves trimmed at head and tail of solves when calculating average.</li>
+<li><strong data="opt_trim">כמות הפתירות שנחתכות מהצד הטוב</strong>. Number of solves trimmed at head and tail of solves when calculating average.</li>
 <li><strong data="opt_statsum">הראה סיכום לפני רשימת זמנים</strong>. Show the statistics table before time list.</li>
 <li><strong data="opt_statthres">Show target time for session best</strong>. In the statistics table, the time required to refresh personal best after next solve is displayed. "N/A" means the next solve will not refresh PB no matter how fast it is, "&#8734;" means any time except DNF will refresh PB.</li>
 <li><strong data="opt_printScr">הראה ערבוב(ים) בסטטיסטיקות</strong>. Print scramble in round statistics dialog.</li>
@@ -135,7 +135,7 @@
 <li><strong data="tool_distribution">חלוקת זמן</strong>. Time distribution and stability analysis, &lt;X Y/Z means there are totally Z solves less than X seconds, and all of the latest Y solves are less than X seconds in the session.</li>
 <li><strong data="tool_trend">מגמת זמן</strong>. Shows a trend curve of all solves in current session.</li>
 <li><strong data="tool_dlystat">Daily Statistics</strong>. Count number of solves each day/week/month/year.</li>
-<li><strong data="tool_image">בלגון חדש</strong>. Scramble image to verify a correct scramble, all WCA puzzles are supported.</li>
+<li><strong data="tool_image">ציור הבלגון</strong>. Scramble image to verify a correct scramble, all WCA puzzles are supported.</li>
 <li><strong data="tool_roux1">פותרים &gt; פתור Roux S1</strong>. Roux 1st step solver, which solves a 1x2x3 block.</li>
 <li><strong data="tool_eoline">פותרים &gt; פתור EOLine</strong>. EO line solver, which solves orientations of all 12 edges, and positions of DF and DB edges.</li>
 <li><strong data="tool_cross">פותרים &gt; פתור פלוס</strong>. Cross solver, which solve DF, DL, DR, DB edges.</li>

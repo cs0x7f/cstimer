@@ -128,7 +128,7 @@
 </ul>
 <h2>Narzędzia</h2>
 <ul>
-<li><strong data="tool_scrgen">GeneratorScrambli</strong>. Możesz wygenerować maksymalnie 999 scrambli za pomocą jednego kliknięcia tym narzędziem.</li>
+<li><strong data="tool_scrgen">Generator Scrambli</strong>. Możesz wygenerować maksymalnie 999 scrambli za pomocą jednego kliknięcia tym narzędziem.</li>
 <li><strong data="tool_cfm">Potwierdź czas</strong>. Narzędzie do wyświetlania bieżących rozwiązań z komentarzem, scramblem, datą rozwiązania i rekonstrukcję, jeśli jest dostępna, pokazuje się także po kliknięciu czasu ułożenia.</li>
 <li><strong data="tool_hugestats">Statystyki międzysesji</strong>. Możesz przejrzeć statystyki wielu sesji za pomocą tego narzędzia.</li>
 <li><strong data="tool_stats">Statystyki</strong>. Tabela statystyczna podobna z tabelą w panelu listy czasów.</li>
