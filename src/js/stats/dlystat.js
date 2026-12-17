@@ -290,8 +290,8 @@ execMain(function() {
 		var sessionData = JSON.parse(kernel.getProp('sessionData'));
 		var allIdxs = getSessionIdxList();
 		heatSelect.empty().append(
-			$('<option>').val('cur').html('Current Session'),
-			$('<option>').val('all').html('All Sessions')
+			$('<option>').val('cur').html(TOOLS_DLYHEAT_CURSESSION),
+			$('<option>').val('all').html(TOOLS_DLYHEAT_ALLSESSION)
 		);
 		var scrTypes = [];
 		for (var i = 0; i < allIdxs.length; i++) {

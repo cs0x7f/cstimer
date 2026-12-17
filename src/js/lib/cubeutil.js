@@ -33,9 +33,6 @@ var cubeutil = (function() {
 	var roux1Mask = toEqus("---------------------F--F--D--D--D-----LLLLLL-----B--B");
 	var roux2Mask = toEqus("------------RRRRRR---F-FF-FD-DD-DD-D---LLLLLL---B-BB-B");
 	var roux3Mask = toEqus("U-U---U-Ur-rRRRRRRf-fF-FF-FD-DD-DD-Dl-lLLLLLLb-bB-BB-B");
-	var LLPattern = "012345678cdeRRRRRR9abFFFFFFDDDDDDDDDijkLLLLLLfghBBBBBB";
-	var c2LLPattern = "0-1---2-36-7---R-R4-5---F-FD-D---D-Da-b---L-L8-9---B-B";
-	var c2LLMask = toEqus("---------------R-R------F-FD-D---D-D------L-L------B-B");
 	var solvedMask = toEqus(mathlib.SOLVED_FACELET);
 
 	var cubeRots = (function genRots() {
@@ -320,70 +317,16 @@ var cubeutil = (function() {
 		});
 	}
 
-	var identPLL = (function() {
-		var pllPattern = [];
-		return function(facelet) {
-			for (var i = pllPattern.length; i < 22; i++) {
-				var param = i == 21 ? 'UUUUUUUUUFFFRRRBBBLLL' : scramble_333.getPLLImage(i)[0];
-				pllPattern.push(toEqus(LLPattern.replace(/[0-9a-z]/g, function(v) {
-					return param[parseInt(v, 36)].toLowerCase();
-				})));
-			}
-			return searchCaseByPattern(facelet, ollMask, pllPattern);
+	function buildCasePatterns(template, count, getParam, patterns) {
+		patterns = patterns || [];
+		for (var i = patterns.length; i < count; i++) {
+			var param = getParam(i).replace(/G/g, '-');
+			patterns.push(toEqus(template.replace(/[0-9a-z]/g, function(v) {
+				return param[parseInt(v, 36)].toLowerCase();
+			})));
 		}
-	})();
-
-	var identOLL = (function() {
-		var ollPattern = [];
-		return function(facelet) {
-			for (var i = ollPattern.length; i < 58; i++) {
-				var param = scramble_333.getOLLImage(i)[0].replace(/G/g, '-');
-				ollPattern.push(toEqus(LLPattern.replace(/[0-9a-z]/g, function(v) {
-					return param[parseInt(v, 36)].toLowerCase();
-				})));
-			}
-			return searchCaseByPattern(facelet, f2lMask, ollPattern);
-		}
-	})();
-
-	var identCOLL = (function() {
-		var collPattern = [];
-		return function(facelet) {
-			for (var i = collPattern.length; i < 43; i++) {
-				var param = scramble_333.getCOLLImage('D', i)[0].replace(/G/g, '-');
-				collPattern.push(toEqus(LLPattern.replace(/[0-9a-z]/g, function(v) {
-					return param[parseInt(v, 36)].toLowerCase();
-				})));
-			}
-			return searchCaseByPattern(facelet, eollMask, collPattern);
-		}
-	})();
-
-	var identZBLL = (function() {
-		var zbllPattern = [];
-		return function(facelet) {
-			for (var i = zbllPattern.length; i < 493; i++) {
-				var param = scramble_333.getZBLLImage(i)[0].replace(/G/g, '-');
-				zbllPattern.push(toEqus(LLPattern.replace(/[0-9a-z]/g, function(v) {
-					return param[parseInt(v, 36)].toLowerCase();
-				})));
-			}
-			return searchCaseByPattern(facelet, eollMask, zbllPattern);
-		}
-	})();
-
-	var identC2CLL = (function() {
-		var cllPattern = [];
-		return function(facelet) {
-			for (var i = cllPattern.length; i < 40; i++) {
-				var param = scramble_222.getEGLLImage(i)[0].replace(/G/g, '-');
-				cllPattern.push(toEqus(c2LLPattern.replace(/[0-9a-z]/g, function(v) {
-					return param[parseInt(v, 36)].toLowerCase();
-				})));
-			}
-			return searchCaseByPattern(facelet, c2LLMask, cllPattern);
-		}
-	})();
+		return patterns;
+	}
 
 	function searchCaseByPattern(facelet, baseMask, patterns) {
 		var chkList = [];
@@ -402,31 +345,11 @@ var cubeutil = (function() {
 		return -1;
 	}
 
-	function identStep(step, facelet) {
-		switch (step) {
-			case 'PLL':
-				return identPLL(facelet);
-			case 'OLL':
-				return identOLL(facelet);
-			case 'COLL':
-				return identCOLL(facelet);
-			case 'ZBLL':
-				return identZBLL(facelet);
-			case 'C2CLL':
-				return identC2CLL(facelet);
+	function getIdentFacelet(input, opt) {
+		if (opt && opt.input == 'facelet') {
+			return input;
 		}
-	}
-
-	function getIdentData(method) {
-		var identData = {
-			//name: [ident, genImg, startIdx, endIdx, stageIdx]
-			'PLL': [identPLL, scramble_333.getPLLImage, 0, 21, 0],
-			'OLL': [identOLL, scramble_333.getOLLImage, 1, 58, 1],
-			'COLL': [identCOLL, scramble_333.getCOLLImage.bind(null, 'D'), 0, 40, 1],
-			'ZBLL': [identZBLL, scramble_333.getZBLLImage, 0, 493, 0],
-			'CLL': [identC2CLL, scramble_222.getEGLLImage, 0, 40, 1]
-		};
-		return method ? identData[method] : identData;
+		return getScrambledState(['333', input], true);
 	}
 
 	function getScrambledState(scramble, reqFace) {
@@ -630,8 +553,13 @@ var cubeutil = (function() {
 		getPrettyReconstruction: getPrettyReconstruction,
 		moveSeq2str: moveSeq2str,
 		getScrambledState: getScrambledState,
-		identStep: identStep,
-		getIdentData: getIdentData,
+		getIdentFacelet: getIdentFacelet,
+		toEqus: toEqus,
+		buildCasePatterns: buildCasePatterns,
+		searchCaseByPattern: searchCaseByPattern,
+		f2lMask: f2lMask,
+		ollMask: ollMask,
+		eollMask: eollMask,
 		parseScramble: parseScramble,
 		getConjMoves: getConjMoves,
 		getPreConj: getPreConj,

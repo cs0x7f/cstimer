@@ -40,12 +40,12 @@ var scrMgr = (function(rn, rndEl) {
 	};
 
 	/**
-	 *  {type: func(idx) {return [filter, probs, imgGen][idx])
+	 *  {type: func(idx) {return [filter, probs, imgGen, ident][idx])
 	 */
 	var extra = {};
 
 	/**
-	 *	filter_and_probs: [[str1, ..., strN], [prob1, ..., probN], imgGen]
+	 *	filter_and_probs: [[str1, ..., strN], [prob1, ..., probN], imgGen, ident]
 	 */
 	function regScrambler(type, callback, filter_and_probs) {
 		DEBUG && console.log('[regscr]', type);
@@ -68,13 +68,21 @@ var scrMgr = (function(rn, rndEl) {
 	}
 
 	/**
-	 *	return extra info for specific type, idx: 0 => filter, 1 => probs, 2 => imgGen
+	 *	return extra info for specific type, idx: 0 => filter, 1 => probs, 2 => imgGen, 3 => ident
 	 */
 	function getExtra(type, idx) {
 		if (!(type in extra)) {
 			return;
 		}
 		return extra[type](idx);
+	}
+
+	function identCase(type, input, opt) {
+		var ident = getExtra(type, 3);
+		if (!ident) {
+			return -3;
+		}
+		return ident(type, input, opt);
 	}
 
 	/**
@@ -179,6 +187,7 @@ var scrMgr = (function(rn, rndEl) {
 		reg: regScrambler,
 		scramblers: scramblers,
 		getExtra: getExtra,
+		identCase: identCase,
 		mega: mega,
 		formatScramble: formatScramble,
 		rndState: rndState,

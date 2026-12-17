@@ -16,8 +16,19 @@ var trainStat = execMain(function() {
 		}
 		var nsolv = stats.getTimesStatsTable().timesLen;
 		var nrec = nsolv;
-		var method = methodSelect.val() || 'PLL';
-		var ident = cubeutil.getIdentData(method);
+		var method = methodSelect.val() || 'AUTO';
+		if (method == 'AUTO') {
+			method = methodByType[kernel.getProp('scrType', '333')];
+		}
+		if (!method) {
+			table.empty().append(tableTh);
+			tableTh.after('<tr><td colspan=5>' + TOOLS_TRAINSTAT_UNSUPPORTED + '</td></tr>');
+			methodSelect.unbind('change').change(procClick);
+			return;
+		}
+		var cfg = methodCfgs[method];
+		var names = scrMgr.getExtra(cfg.type, 0);
+		var imgGen = scrMgr.getExtra(cfg.type, 2);
 		var nvalid = 0;
 		var caseCnts = [];
 		for (var s = nsolv - 1; s >= nsolv - nrec; s--) {
@@ -45,7 +56,7 @@ var trainStat = execMain(function() {
 		table.empty().append(tableTh);
 
 		var maxSubt = 0;
-		for (var i = ident[2]; i < ident[3]; i++) {
+		for (var i = cfg.start; i < cfg.end; i++) {
 			if (!caseCnts[i]) {
 				continue;
 			}
@@ -62,16 +73,15 @@ var trainStat = execMain(function() {
 			maxSubt = Math.max(maxSubt, mean);
 		}
 
-		for (var i = ident[2]; i < ident[3]; i++) {
+		for (var i = cfg.start; i < cfg.end; i++) {
 			if (!caseCnts[i]) {
 				continue;
 			}
 			var caseCnt = caseCnts[i];
 			var tr = $('<tr>');
-			var param = ident[1](i);
 
 			var trdata = [
-				param[2],
+				names[i],
 				caseCnt[2] + '/' + caseCnt[3],
 				caseCnt[0] / maxSubt * 100,
 				(caseCnt[1] - caseCnt[0]) / maxSubt * 100,
@@ -89,7 +99,7 @@ var trainStat = execMain(function() {
 				'height': '2em',
 				'display': 'block'
 			});
-			ident[1](i, img);
+			imgGen(i, img);
 			table.append(curTr);
 			nvalid++;
 		}
@@ -107,6 +117,13 @@ var trainStat = execMain(function() {
 		}
 	}
 
+	function procSignal(signal, value) {
+		var method = methodSelect.val();
+		if (!method || method == 'AUTO') {
+			update();
+		}
+	}
+
 	function execFunc(fdiv, signal) {
 		if (!(isEnable = (fdiv != undefined))) {
 			return;
@@ -118,13 +135,20 @@ var trainStat = execMain(function() {
 		update();
 	}
 
+	var methodCfgs = {
+		PLL: { type: 'pll', start: 0, end: 21 },
+		OLL: { type: 'oll', start: 1, end: 58 },
+		COLL: { type: 'coll', start: 0, end: 40 },
+		ZBLL: { type: 'zbll', start: 0, end: 493 },
+		CLL: { type: '222eg0', start: 0, end: 40 }
+	};
+	var methodByType = {};
+	for (var key in methodCfgs) {
+		methodByType[methodCfgs[key].type] = key;
+	}
+
 	function calcCaseExtra(method, time, idx) {
-		var data = cubeutil.getScrambledState([null, time[1]]);
-		if (!data) {
-			return;
-		}
-		var cur = cubeutil.getIdentData(method)[0](data.toFaceCube());
-		return [cur];
+		return [scrMgr.identCase(methodCfgs[method].type, time[1])];
 	}
 
 	$(function() {
@@ -132,6 +156,8 @@ var trainStat = execMain(function() {
 			tools.regTool('trainstat', TOOLS_TRAINSTAT, execFunc);
 		}
 		stats.regUtil('trainstat', update);
+		kernel.regListener('trainstat', 'property', procSignal, /^scrType$/);
+		methodSelect.append('<option value="AUTO">' + TOOLS_TRAINSTAT_AUTO + '</option>');
 		var methods = ['PLL', 'OLL', 'COLL', 'ZBLL', 'CLL'];
 		for (var i = 0; i < methods.length; i++) {
 			methodSelect.append('<option value="' + methods[i] + '">' + methods[i] + '</option>');

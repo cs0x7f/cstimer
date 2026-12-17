@@ -401,6 +401,24 @@ var scramble_222 = (function(rn) {
 		image.llImage.drawImage(llface, null, canvas);
 	}
 
+	var c2LLPattern = "0-1---2-36-7---R-R4-5---F-FD-D---D-Da-b---L-L8-9---B-B";
+	var c2LLMask;
+	var cllPattern = [];
+
+	function identC2CLL(type, input, opt) {
+		var facelet = cubeutil.getIdentFacelet(input, opt);
+		if (!facelet) {
+			return -2;
+		}
+		if (!c2LLMask) {
+			c2LLMask = cubeutil.toEqus("---------------R-R------F-FD-D---D-D------L-L------B-B");
+		}
+		cubeutil.buildCasePatterns(c2LLPattern, 40, function(i) {
+			return getLLImage('all', egll_map, egllfilter, i)[0];
+		}, cllPattern);
+		return cubeutil.searchCaseByPattern(facelet, c2LLMask, cllPattern);
+	}
+
 	function getScramble(type, length, state) {
 		var ori, perm, lim;
 		var maxl = type == '222o' ? 0 : 9;
@@ -441,7 +459,7 @@ var scramble_222 = (function(rn) {
 	}
 
 	scrMgr.reg(['222o', '222so', '222nb', '222easy'], getScramble)
-		('222eg0', getLLScramble, [egllfilter, egllprobs, getLLImage.bind(null, 'all', egll_map, egllfilter)])
+		('222eg0', getLLScramble, [egllfilter, egllprobs, getLLImage.bind(null, 'all', egll_map, egllfilter), identC2CLL])
 		('222eg1', getLLScramble, [egllfilter, egllprobs, getLLImage.bind(null, 'all', egll_map, egllfilter)])
 		('222eg2', getLLScramble, [egllfilter, egllprobs, getLLImage.bind(null, 'all', egll_map, egllfilter)])
 		('222tcp', getLLScramble, [tcllpfilter, tcllpprobs, getLLImage.bind(null, 'all', tcllp_map, tcllpfilter)])
