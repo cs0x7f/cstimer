@@ -533,6 +533,11 @@ var caseStat = execMain(function() {
 		$('<th>').addClass('click').attr('data-sort-column', 7).append(titleStr[2]),
 		$('<th>').addClass('click').attr('data-sort-column', 8).append(titleStr[3])
 	);
+	var steps = {
+		cf4op_PLL: { method: 'cf4op', step: 'PLL', type: 'pll', stage: 0, start: 0, end: 21 },
+		cf4op_OLL: { method: 'cf4op', step: 'OLL', type: 'oll', stage: 1, start: 1, end: 58 },
+		cf3zb_ZBLL: { method: 'cf3zb', step: 'ZBLL', type: 'zbll', stage: 0, start: 0, end: 493 }
+	};
 
 	function update() {
 		if (!isEnable) {
@@ -541,8 +546,9 @@ var caseStat = execMain(function() {
 		var nsolv = stats.getTimesStatsTable().timesLen;
 		var nrec = nsolv;
 		var methodStep = methodStepSelect.val() || 'cf4op_PLL';
-		var step = methodStep.split('_')[1];
-		var ident = cubeutil.getIdentData(step);
+		var cfg = steps[methodStep] || steps.cf4op_PLL;
+		var names = scrMgr.getExtra(cfg.type, 0);
+		var imgGen = scrMgr.getExtra(cfg.type, 2);
 		var nvalid = 0;
 		var caseCnts = [];
 		for (var s = nsolv - 1; s >= nsolv - nrec; s--) {
@@ -576,7 +582,7 @@ var caseStat = execMain(function() {
 		table.empty().append(tableTh.unbind('click').click(procHeaderClick));
 
 		var maxSubt = 0;
-		for (var i = ident[2]; i < ident[3]; i++) {
+		for (var i = cfg.start; i < cfg.end; i++) {
 			if (!caseCnts[i]) {
 				continue;
 			}
@@ -584,15 +590,14 @@ var caseStat = execMain(function() {
 		}
 
 		var trdata = [];
-		for (var i = ident[2]; i < ident[3]; i++) {
+		for (var i = cfg.start; i < cfg.end; i++) {
 			if (!caseCnts[i]) {
 				continue;
 			}
 			var caseCnt = caseCnts[i];
-			var param = ident[1](i);
 			trdata.push([
 				i,
-				param[2],
+				names[i],
 				caseCnt[0],
 				caseCnt[1] / caseCnt[0] / maxSubt * 100,
 				caseCnt[2] / caseCnt[0] / maxSubt * 100,
@@ -618,16 +623,16 @@ var caseStat = execMain(function() {
 				'height': '2em',
 				'display': 'block'
 			});
-			ident[1](row[0], img);
+			imgGen(row[0], img);
 			row.push(img.attr('src'));
 			table.append(curTr);
 		}
 		methodStepSelect.unbind('change').change(procMethodChange);
 		if (nvalid == 0) {
 			tableTh.after('<tr><td colspan=7>' + TOOLS_RECONS_NODATA + '</td></tr>');
-			return [step, []];
+			return [cfg.step, []];
 		}
-		return [step, trdata];
+		return [cfg.step, trdata];
 	}
 
 	function procMethodChange(e) {
@@ -661,20 +666,20 @@ var caseStat = execMain(function() {
 
 	var c;
 
-	function calcCaseExtra(method, step, time, idx) {
-		var rec = stats.getExtraInfo('recons_' + method, idx);
+	function calcCaseExtra(cfg, time, idx) {
+		var rec = stats.getExtraInfo('recons_' + cfg.method, idx);
 		if (!rec) {
 			return;
 		}
-		var ident = cubeutil.getIdentData(step);
 		var data = rec.data;
-		var sdata = data[ident[4]];
+		var sdata = data[cfg.stage];
 		if (!sdata) {
 			return;
 		}
 		c = c || new mathlib.CubieCube();
 		c.invFrom(sdata[4]);
-		var cur = ident[0](c.toFaceCube());
+		var facelet = c.toFaceCube();
+		var cur = scrMgr.identCase(cfg.type, facelet, { input: 'facelet' });
 		return [cur, sdata[1] - sdata[0], sdata[2] - sdata[1], sdata[3]];
 	}
 
@@ -683,10 +688,10 @@ var caseStat = execMain(function() {
 			tools.regTool('casestat', TOOLS_RECONS + '>' + TOOLS_RECONS_SUB.split('|')[1], execFunc);
 		}
 		stats.regUtil('casestat', update);
-		var steps = [['cf4op', 'PLL'], ['cf4op', 'OLL'], ['cf3zb', 'ZBLL']];
-		steps.forEach((step) => {
-			methodStepSelect.append(`<option value="${step[0]}_${step[1]}">${step[1]}</option>`);
-			stats.regExtraInfo(`recons_${step[0]}_${step[1]}`, calcCaseExtra.bind(null, step[0], step[1]));
+		Object.keys(steps).forEach((methodStep) => {
+			var cfg = steps[methodStep];
+			methodStepSelect.append(`<option value="${methodStep}">${cfg.step}</option>`);
+			stats.regExtraInfo(`recons_${methodStep}`, calcCaseExtra.bind(null, cfg));
 		});
 	});
 
