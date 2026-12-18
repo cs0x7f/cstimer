@@ -146,7 +146,7 @@ var tools = (function() {
 		var funcData = [];
 
 		for (var i = 0; i < 4; i++) {
-			fdivs[i] = $('<div />');
+			fdivs[i] = $('<div class="noScrollBar" />');
 			funcSpan[i] = $('<span />');
 			funcMenu[i] = new kernel.TwoLvMenu(funcData, onFuncSelected.bind(null, i), $('<select />'), $('<select />'));
 			divs[i] = $('<div />').css('display', 'inline-block');

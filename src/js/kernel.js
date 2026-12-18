@@ -487,9 +487,13 @@ var kernel = execMain(function() {
 		// callback: when popped up
 		// callback(Ok|Cancel|Gray): undefined => no such button (keep dialog open), $.noop => empty callback (hide the dialog)
 		// extraButton: [text, callbackWhenClicked]
-		function showDialog(values, diagclass, titlestr, callback) {
+		function showDialog(values, diagclass, titlestr, callback, valueclass) {
 			isPopup = true;
 			dialog.removeClass().addClass('dialog').addClass('dialog' + diagclass);
+			value.removeClass().addClass('value');
+			if (valueclass) {
+				value.addClass(valueclass);
+			}
 			title.html(titlestr);
 			if (diagclass == 'option') {
 				title.prepend(fullButton.reclk(toggleFullScreen));

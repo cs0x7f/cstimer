@@ -218,7 +218,7 @@ execMain(function() {
 	var updateTable = updateFunc.bind(undefined, false);
 	var updateHeat = updateFunc.bind(undefined, true);
 
-	var toolDiv = $('<div style="text-align:center;font-size:0.7em;max-height:20em;overflow-y:auto"></div>');
+	var toolDiv = $('<div style="text-align:center;font-size:0.7em;"></div>');
 
 	var heatEnabled = false;
 	var heatTag = 0;
