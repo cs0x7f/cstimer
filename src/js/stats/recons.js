@@ -565,20 +565,6 @@ var caseStat = execMain(function() {
 			}
 		}
 
-		var trTpl =
-			'<tr><td rowspan=2 style="padding-bottom:0;padding-top:0;">{1}</td>' +
-			'<td rowspan=2 style="padding:0;width:2em;"><img/></td>' +
-			'<td rowspan=2 style="padding-bottom:0;padding-top:0;">{2}</td>' +
-			'<td colspan=4 style="padding:0;">' +
-			'<span class="cntbar sty2" style="height:0.25em;float:left;border:none;width:{3}%;">&nbsp;</span>' +
-			'<span class="cntbar" style="height:0.25em;float:left;border:none;width:{4}%;">&nbsp;</span></td></tr>' +
-			'<tr>' +
-			'<td style="padding-bottom:0;padding-top:0;">{5}</td>' +
-			'<td style="padding-bottom:0;padding-top:0;">{6}</td>' +
-			'<td style="padding-bottom:0;padding-top:0;">{7}</td>' +
-			'<td style="padding-bottom:0;padding-top:0;">{8}</td>' +
-			'</tr>';
-
 		table.empty().append(tableTh.unbind('click').click(procHeaderClick));
 
 		var maxSubt = 0;
@@ -615,17 +601,9 @@ var caseStat = execMain(function() {
 			return a[sortCol] - b[sortCol];
 		});
 
+		var barClasses = ['sty2', ''];
 		for (var row of trdata) {
-			var curTr = $($.format(trTpl, row));
-			var img = curTr.find('img');
-			img.css({
-				'width': '2em',
-				'height': '2em',
-				'display': 'block'
-			});
-			imgGen(row[0], img);
-			row.push(img.attr('src'));
-			table.append(curTr);
+			row.push(trainStat.renderCaseRow(table, row, imgGen, barClasses).attr('src'));
 		}
 		methodStepSelect.unbind('change').change(procMethodChange);
 		if (nvalid == 0) {

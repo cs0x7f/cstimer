@@ -826,7 +826,6 @@
 
 	var general333Solver = execMain(function() {
 		var isSolving = 0; //0 - idle, 1 - single, 2 - batch
-		var selectPre = $('<select style="font-size:0.75em;">');
 		var selectMode = $('<select style="font-size:0.75em;">');
 		var solveButton = $('<input type="button" value="Solve!" style="font-size:0.75em;">');
 		var resultText = $('<textarea wrap=off rows="8" cols="30" style="font-size:0.75em; display:none;">');
@@ -846,8 +845,6 @@
 			'EO&CO': 'XYXYUYXYX----R-------YFY---XYXYDYXYX----L-------YBY---',
 			'Corner': 'U-U---U-UR-R---R-RF-F---F-FD-D---D-DL-L---L-LB-B---B-B'
 		};
-		var canvas, ctx;
-		var solvedState = mathlib.SOLVED_FACELET;
 		var colors = {
 			'U': '#fff',
 			'R': '#f00',
@@ -860,107 +857,13 @@
 			'Y': '#f0f',
 			'Z': '#000'
 		};
-		var selColor = '-';
-		var width = 30;
-		var offxs = [1, 2, 1, 1, 0, 3, 7.25];
-		var offys = [0, 1, 1, 2, 1, 1, 0.50];
-		var selXYs = [[-0.7, -0.7, 0.7, 0.7], [-0.7, 0.7, 0.7, -0.7]];
-		var offw = 3.3;
-		var stateRE = /^[URFDLBXYZ-]{54}$/;
+		var editor;
 
-		function procClick(e) {
-			clearSolve();
-			var rect = canvas[0].getBoundingClientRect();
-			var cordX = e.offsetX / width * canvas[0].width / rect.width;
-			var cordY = e.offsetY / width * canvas[0].height / rect.height;
-
-			for (var face = 0; face < 6; face++) {
-				if (cordX >= offxs[face] * offw &&
-					cordX <= offxs[face] * offw + 3 &&
-					cordY >= offys[face] * offw &&
-					cordY <= offys[face] * offw + 3) {
-					var i = ~~(cordX - offxs[face] * offw);
-					var j = ~~(cordY - offys[face] * offw);
-					var tmp = solvedState.split('');
-					tmp[face * 9 + 3 * j + i] = selColor;
-					setState(tmp.join(''));
-					drawFacelet(ctx, face, i, j, solvedState);
-				}
-			}
-			if (cordX >= offxs[6] &&
-				cordX <= offxs[6] + 5 &&
-				cordY >= offys[6] &&
-				cordY <= offys[6] + 2) {
-				var i = ~~(cordX - offxs[6]);
-				var j = ~~(cordY - offys[6]);
-				selColor = 'URFDLB-XYZ'.charAt(i * 2 + j);
-				$.ctxDrawPolygon(ctx, colors[selColor], selXYs, [width, 1.5, 1.5]);
-			}
-		}
-
-		function drawFacelet(ctx, face, i, j, state) {
-			$.ctxDrawPolygon(ctx, colors[state[face * 9 + j * 3 + i]], [
-				[i, i, i + 1, i + 1],
-				[j, j + 1, j + 1, j]
-			], [width, offxs[face] * offw + 0.1, offys[face] * offw + 0.1]);
-		}
-
-		function drawCube(ctx, state) {
-			var imgSize = kernel.getProp('imgSize') / 48;
-			canvas.width(39 * imgSize + 'em');
-			canvas.height(29 * imgSize + 'em');
-
-			canvas.attr('width', 39 * 3 / 9 * width + 1);
-			canvas.attr('height', 29 * 3 / 9 * width + 1);
-
-			for (var face = 0; face < 6; face++) {
-				for (var i = 0; i < 3; i++) {
-					for (var j = 0; j < 3; j++) {
-						drawFacelet(ctx, face, i, j, state);
-					}
-				}
-			}
-			for (var i = 0; i < 5; i++) {
-				for (var j = 0; j < 2; j++) {
-					$.ctxDrawPolygon(ctx, colors['URFDLB-XYZ'.charAt(i * 2 + j)], [
-						[i, i, i + 1, i + 1],
-						[j, j + 1, j + 1, j]
-					], [width, 7.25, 0.5]);
-				}
-			}
-			$.ctxDrawPolygon(ctx, colors[selColor], selXYs, [width, 1.5, 1.5]);
-		}
-
-		function selectChange(e) {
-			var state = selectPre.val();
-			selectPre.val('');
-			kernel.blur();
-			if (state == 'input') {
-				state = prompt('U1U2...U9R1..R9F1..D1..L1..B1..B9', solvedState);
-				if (state == null) {
-					return;
-				}
-				if (!stateRE.exec(state)) {
-					logohint.push(LGHINT_INVALID);
-					return;
-				}
-				setState(state);
-			} else if (state != '') {
-				setState(state);
-			}
-		}
-
-		function setState(state) {
-			if (solvedState == state) {
-				return;
-			}
-			solvedState = state;
-			drawCube(ctx, solvedState);
-			params = pat3x3.calcPattern(solvedState, solvedState);
+		function onChange(state) {
+			params = pat3x3.calcPattern(state, state);
 			var sizeH = params[0][0] * params[1][0] + params[0][1] * params[1][1];
 			var indexH = 43252003274489856000 / sizeH;
 			subsetInfo.html(
-				// '|H|=' + (sizeH > 1e8 ? sizeH.toExponential(3) : sizeH) + '<br>' +
 				'|G:H|=' + (indexH > 1e8 ? indexH.toExponential(3) : indexH)
 			);
 			clearSolve();
@@ -1001,6 +904,7 @@
 		}
 
 		function startSolve() {
+			var solvedState = editor.getState();
 			if (curSolver[0] != solvedState) {
 				curSolver[0] = solvedState;
 				curSolver[1] = new mathlib.gSolver([solvedState], rubiksCube.move, appendSuffix({
@@ -1013,12 +917,12 @@
 				}));
 			}
 			if (isSolving == 2) {
-				canvas.hide();
+				editor.canvas.hide();
 				subsetInfo.addClass('click');
 				resultSpan.hide();
 				resultText.show();
 			} else {
-				canvas.show();
+				editor.canvas.show();
 				subsetInfo.removeClass('click');
 				resultSpan.html('Searching...').show();
 				resultText.hide();
@@ -1056,7 +960,7 @@
 			span.empty().append($('<table class="table">').append(
 				$('<tr>').append(
 					$('<td style="padding:0;">').append(
-						selectPre.unbind('change').change(selectChange),
+						editor.selectPre,
 						selectMode,
 						solveButton.unbind('click').click(toggleSolve)),
 				),
@@ -1065,9 +969,9 @@
 				),
 				$('<tr>').append(
 					$('<td style="padding:0;">').append(
-						canvas.unbind('mousedown').bind('mousedown', procClick), subsetInfo.unbind('click').click(function() {
+						editor.canvas, subsetInfo.unbind('click').click(function() {
 							clearSolve();
-							canvas.show();
+							editor.canvas.show();
 							subsetInfo.removeClass('click');
 						})
 					)
@@ -1084,19 +988,20 @@
 		}
 
 		$(function() {
-			canvas = $('<canvas>');
-			if (!canvas[0].getContext) {
+			editor = pat3x3.createFaceletEditor({
+				presets: presets,
+				colors: colors,
+				selColor: '-',
+				palette: 'URFDLB-XYZ',
+				stateRE: /^[URFDLBXYZ-]{54}$/,
+				onChange: onChange
+			});
+			if (!editor) {
 				return;
 			}
-			ctx = canvas[0].getContext('2d');
-			selectPre.append($('<option>').val('').html('Edit subset'));
-			for (var subset in presets) {
-				selectPre.append($('<option>').val(presets[subset]).html(subset));
-			}
-			selectPre.append($('<option>').val('input').html('...'));
 			selectMode.append($('<option>').val('single').html('Single'));
 			selectMode.append($('<option>').val('batch').html('Batch'));
-			setState(presets['Cross']);
+			editor.setState(presets['Cross']);
 		});
 
 		return execFunc;

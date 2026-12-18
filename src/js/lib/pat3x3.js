@@ -140,9 +140,135 @@ var pat3x3 = (function() {
 		return sgs;
 	}
 
-	return {
+	function createFaceletEditor(options) {
+		var width = 30;
+		var offxs = [1, 2, 1, 1, 0, 3, 7.25];
+		var offys = [0, 1, 1, 2, 1, 1, 0.50];
+		var selXYs = [[-0.7, -0.7, 0.7, 0.7], [-0.7, 0.7, 0.7, -0.7]];
+		var offw = 3.3;
+		var canvas = $('<canvas>');
+		if (!canvas[0].getContext) {
+			return;
+		}
+		var ctx = canvas[0].getContext('2d');
+		var selectPre = $('<select style="font-size:0.75em;">');
+		var solvedState = mathlib.SOLVED_FACELET;
+		var selColor = options.selColor;
+		var colors = options.colors;
+		var palette = options.palette;
+		var stateRE = options.stateRE;
+		var onChange = options.onChange || $.noop;
+
+		function procClick(e) {
+			var rect = canvas[0].getBoundingClientRect();
+			var cordX = e.offsetX / width * canvas[0].width / rect.width;
+			var cordY = e.offsetY / width * canvas[0].height / rect.height;
+
+			for (var face = 0; face < 6; face++) {
+				var i = Math.floor(cordX - offxs[face] * offw);
+				var j = Math.floor(cordY - offys[face] * offw);
+				if (i >= 0 && i < 3 && j >= 0 && j < 3) {
+					if (options.noCenter && i == 1 && j == 1) {
+						return;
+					}
+					var tmp = solvedState.split('');
+					tmp[face * 9 + 3 * j + i] = selColor;
+					setState(tmp.join(''));
+				}
+			}
+			var i = cordX - offxs[6];
+			var j = cordY - offys[6];
+			if (i >= 0 && i < 5 && j >= 0 && j < 2) {
+				selColor = palette[~~i * 2 + ~~j];
+				$.ctxDrawPolygon(ctx, colors[selColor], selXYs, [width, 1.5, 1.5]);
+			}
+		}
+
+		function drawFacelet(face, i, j) {
+			$.ctxDrawPolygon(ctx, colors[solvedState[face * 9 + j * 3 + i]], [
+				[i, i, i + 1, i + 1],
+				[j, j + 1, j + 1, j]
+			], [width, offxs[face] * offw + 0.1, offys[face] * offw + 0.1]);
+		}
+
+		function drawCube() {
+			var imgSize = kernel.getProp('imgSize') / 48;
+			canvas.width(39 * imgSize + 'em');
+			canvas.height(29 * imgSize + 'em');
+			canvas.attr('width', 39 * 3 / 9 * width + 1);
+			canvas.attr('height', 29 * 3 / 9 * width + 1);
+			for (var face = 0; face < 6; face++) {
+				for (var i = 0; i < 3; i++) {
+					for (var j = 0; j < 3; j++) {
+						drawFacelet(face, i, j);
+					}
+				}
+			}
+			for (var i = 0; i < 5; i++) {
+				for (var j = 0; j < 2; j++) {
+					$.ctxDrawPolygon(ctx, colors[palette.charAt(i * 2 + j)], [
+						[i, i, i + 1, i + 1],
+						[j, j + 1, j + 1, j]
+					], [width, 7.25, 0.5]);
+				}
+			}
+			$.ctxDrawPolygon(ctx, colors[selColor], selXYs, [width, 1.5, 1.5]);
+		}
+
+		function selectChange() {
+			var state = selectPre.val();
+			selectPre.val('');
+			kernel.blur();
+			if (state == '') {
+				return;
+			}
+			if (state == 'input') {
+				state = prompt('U1U2...U9R1..R9F1..D1..L1..B1..B9', solvedState);
+				if (state == null) {
+					return;
+				}
+				if (!stateRE.exec(state)) {
+					logohint.push(LGHINT_INVALID);
+					return;
+				}
+			}
+			setState(state);
+		}
+
+		function setState(state) {
+			if (solvedState == state) {
+				return;
+			}
+			solvedState = state;
+			drawCube();
+			onChange(solvedState);
+		}
+
+		selectPre.append($('<option>').val('').html('Edit subset'));
+		for (var subset in options.presets) {
+			selectPre.append($('<option>').val(options.presets[subset]).html(subset));
+		}
+		selectPre.append($('<option>').val('input').html('...'));
+		selectPre.change(selectChange);
+		canvas.bind('mousedown', procClick);
+
+		return {
+			selectPre: selectPre,
+			canvas: canvas,
+			setState: setState,
+			getState: function() {
+				return solvedState;
+			}
+		};
+	}
+
+	var ret = {
 		calcPattern: calcPattern,
 		genPattern: genPattern,
 		genPatternGroup: genPatternGroup
+	};
+	if (ISCSTIMER) {
+		ret.createFaceletEditor = createFaceletEditor;
 	}
+	return ret;
 })();
