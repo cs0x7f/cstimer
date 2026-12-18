@@ -234,15 +234,15 @@ var giikerutil = execMain(function(CubieCube) {
 		statusDiv.append($('<tr>').append($('<td colspan=2>').append(connectClick, debugClick)));
 		if (GiikerCube.isConnected() && deviceName) {
 			statusDiv.append($('<tr>').append(batteryTd, slopeTd))
-				.append($('<tr>').append($('<td colspan=2>').append(resetClick.unbind('click').click(markSolved))))
+				.append($('<tr>').append($('<td colspan=2>').append(resetClick.reclk(markSolved))))
 				.append($('<tr>').append($('<td>').append(algCubingClick),$('<td>').append(lastSolveClick)))
 				.append(canvasTd);
-			connectClick.html(deviceName).unbind('click').click(disconnect);
+			connectClick.html(deviceName).reclk(disconnect);
 			drawState();
 		} else {
-			connectClick.html(TOOLS_GIIKER + '<br>' + GIIKER_CONNECT).unbind('click').click(init);
+			connectClick.html(TOOLS_GIIKER + '<br>' + GIIKER_CONNECT).reclk(init);
 		}
-		debugClick.unbind('click').click(debugInfo.showDialog);
+		debugClick.reclk(debugInfo.showDialog);
 	}
 
 	function execFunc(fdiv) {

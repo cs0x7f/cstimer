@@ -244,7 +244,7 @@ var thistlethwaite = (function() {
 					stepTd.append('<br>', $('<span class="click" data="sol' + step + '_' + j + '">' + toPrettyStyle(stepSols[j]) + '</span>').click(procClick));
 				}
 			}
-			nisschk.unbind('click').click(procClick);
+			nisschk.reclk(procClick);
 		}
 
 		function procScramble(_scramble) {

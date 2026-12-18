@@ -99,6 +99,12 @@ var stackmatutil = execMain(function(CubieCube) {
 		isShown = true;
 		fdiv.empty().append(statusSpan, '<br>', STACKMAT_DBG.split('|')[2] + ':&nbsp;&nbsp;', deviceSelect, debugClick);
 		debugClick.reclk(showDebugDialog);
+		deviceSelect.rechg(function() {
+			stackmat.stop();
+			console.log('select device ', deviceSelect.val());
+			stackmat.init(undefined, deviceSelect.val(), true);
+			kernel.blur();
+		});
 	}
 
 	function updateDevices() {
@@ -107,12 +113,6 @@ var stackmatutil = execMain(function(CubieCube) {
 			for (var i = 0; i < devices.length; i++) {
 				deviceSelect.append($('<option>').val(devices[i][0]).text(devices[i][1]));
 			}
-			deviceSelect.unbind('change').change(function() {
-				stackmat.stop();
-				console.log('select device ', deviceSelect.val());
-				stackmat.init(undefined, deviceSelect.val(), true);
-				kernel.blur();
-			});
 		});
 	}
 

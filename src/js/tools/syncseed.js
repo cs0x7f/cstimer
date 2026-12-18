@@ -30,7 +30,7 @@ execMain(function() {
 		rawSeed = rawSeed || mathlib.getSeed();
 		mathlib.setSeed(256, 'syncseed' + seed);
 		scramble.setCacheEnable(false);
-		seedSpan.html(seed).addClass('click');
+		seedSpan.html(seed).addClass('click').reclk(clearSeedClick);
 		kernel.pushSignal('ctrl', ['scramble', 'next']);
 	}
 
@@ -65,9 +65,9 @@ execMain(function() {
 		if (!fdiv) {
 			return;
 		}
-		fdiv.empty().append(TOOLS_SYNCSEED_SEED, helpSpan.unbind('click').click(clickHelp), ': ', seedSpan.unbind('click').click(clearSeedClick))
-			.append('<br><br>', seedInput.unbind('click').click(inputSeed))
-			.append('<br>', seedButton.unbind('click').click(timeSeedClick));
+		fdiv.empty().append(TOOLS_SYNCSEED_SEED, helpSpan.reclk(clickHelp), ': ', seedSpan.reclk(clearSeedClick))
+			.append('<br><br>', seedInput.reclk(inputSeed))
+			.append('<br>', seedButton.reclk(timeSeedClick));
 	}
 
 	$(function() {

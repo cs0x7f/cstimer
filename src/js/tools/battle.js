@@ -414,7 +414,7 @@ var battle = execMain(function() {
 		}
 		var compid = exportFunc.getDataId('locData', 'compid');
 		uidSpan.append((compid || 'N/A') + ' (' + OLCOMP_ANONYM + ')');
-		accountDiv.append(uidSpan.unbind('click').click(setCompId), ' | ', wcaSpan);
+		accountDiv.append(uidSpan.reclk(setCompId), ' | ', wcaSpan);
 	}
 
 	function setCompId() {

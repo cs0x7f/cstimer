@@ -297,7 +297,7 @@ var replay = execMain(function() {
 			setStatus(0);
 		}], 'share', VRCREPLAY_TITLE, function() {
 			puzzleFactory.init(options, $.noop, puzzleDiv, function(ret, isInit) {
-				div.unbind('click').click(procClick);
+				div.reclk(procClick);
 				rangeTime.unbind('input click').bind('input', procClick);
 				puzzleObj = ret;
 				if (!puzzleObj) {
@@ -315,7 +315,7 @@ var replay = execMain(function() {
 		if (!elem.hasClass('click')) {
 			elem.addClass('click');
 		}
-		elem.unbind('click').click(popupReplay.bind(null, scramble, recons, puzzle));
+		elem.reclk(popupReplay.bind(null, scramble, recons, puzzle));
 	}
 
 	$(function() {

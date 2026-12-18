@@ -146,8 +146,8 @@ var crossSessionStats = execMain(function(kpretty, round, kpround) {
 		}
 		updateSelector();
 		fdiv.empty().append(toolDiv);
-		calcSpan.unbind('click').click(updateInfo);
-		infoDiv.unbind('click').click(function(e) {
+		calcSpan.reclk(updateInfo);
+		infoDiv.reclk(function(e) {
 			stats.infoClick(hugeStats, hugeTimesAt, e);
 		});
 	}

@@ -1125,11 +1125,11 @@ var image = (function() {
 				recons[1][i] = recons[1][i] + '@' + (i + 1) * 1000;
 			}
 			recons[1] = recons[1].join(' ');
-			img.click(function(recons) {
+			img.reclk(function(recons) {
 				replay.popupReplay.apply(null, recons);
 			}.bind(null, recons));
 		} else {
-			img.click(function(svg, scale) {
+			img.reclk(function(svg, scale) {
 				var popImg = $('<img style="display:block;">');
 				popImg.attr('src', 'data:image/svg+xml;base64,' + btoa(svg.render()));
 				popImg.css('object-fit', 'contain');

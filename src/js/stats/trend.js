@@ -192,7 +192,7 @@ var trend = execMain(function(kpretty) {
 			spanTpl(['m', '&gt;']),
 			spanTpl(['l', '\ue80f']),
 			spanTpl(['s', '\ue810'])
-		].join('')).unbind('click').click(procClick));
+		].join('')).reclk(procClick));
 		updateTrend();
 	}
 

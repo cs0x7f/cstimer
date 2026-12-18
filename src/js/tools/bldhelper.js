@@ -752,8 +752,8 @@ var bldhelper = execMain(function() {
 		if (kernel.getProp('scrType') != 'nocache_333bldspec') {
 			setDiv.find('#scr').addClass('click');
 		}
-		setDiv.find('input,select').css({'padding':0}).unbind('change').change(procBLDSetEvent);
-		setDiv.find('span.click').unbind('click').click(procBLDSetEvent);
+		setDiv.find('input,select').css({'padding':0}).rechg(procBLDSetEvent);
+		setDiv.find('span.click').reclk(procBLDSetEvent);
 		setDiv.find('td,th').css({'padding':0});
 		updateSchemeSelect();
 		return setDiv;
