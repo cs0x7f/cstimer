@@ -1,17 +1,18 @@
 <?php
+	foreach ($_POST as $v) if (!is_string($v)) { http_response_code(400); exit; }
 	define('CSTIMER_USERDATA_LOGFILE', 'logfile');
 
 	if (!isset($_POST['id']) || empty($_POST['id']) || strlen($_POST['id']) >= 250) {
 		echo '{"retcode":400,"reason":"invalid uid"}';
 		exit(0);
 	}
-	if (!preg_match("/^[a-zA-Z0-9]+$/", $_POST['id'])) {
+	if (!preg_match("/^[a-zA-Z0-9]+$/D", $_POST['id'])) {
 		echo '{"retcode":400,"reason":"invalid uid"}';
 		exit(0);
 	}
 	if (!isset($_POST['offset']) || empty($_POST['offset'])) {
 		$offset = '0';
-	} else if (!preg_match("/^[0-9]+$/", $_POST['offset']) || strlen($_POST['offset']) > 5) {
+	} else if (!preg_match("/^[0-9]+$/D", $_POST['offset']) || strlen($_POST['offset']) > 5) {
 		echo '{"retcode":400,"reason":"invalid offset"}';
 		exit(0);
 	} else {
@@ -33,7 +34,7 @@
 	}
 
 	if (isset($_POST['data'])) {//SET
-		if (!preg_match("/^[a-zA-Z0-9+\-]+$/", $_POST['data'])) {
+		if (!preg_match("/^[a-zA-Z0-9+\-]+$/D", $_POST['data'])) {
 			echo '{"retcode":400,"reason":"invalid data"}';
 			exit(0);
 		}

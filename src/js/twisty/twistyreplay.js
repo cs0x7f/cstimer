@@ -319,7 +319,7 @@ var replay = execMain(function() {
 	}
 
 	$(function() {
-		div = $('<table style="height:98%">');
+		div = $('<table>');
 		puzzleDiv = $('<td style="height:80%">');
 		var spanTpl = $.format.bind(null, '<span class="click playbutton" data="{0}">{1}</span>');
 		rangeTime = $('<input type="range" style="width:50%;" data="r">');
