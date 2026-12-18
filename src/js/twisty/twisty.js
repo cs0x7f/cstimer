@@ -141,7 +141,7 @@ window.twistyjs = (function() {
 
 			renderer = new THREE.CanvasRenderer();
 			twistyCanvas = renderer.domElement;
-
+			twistyCanvas.className = 'virtualcube';
 			twistyContainer.appendChild(twistyCanvas);
 			touchCube = $('<table class="touchcube">').appendTo(twistyContainer);
 			var trs = '';

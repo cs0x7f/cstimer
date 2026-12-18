@@ -981,14 +981,18 @@ input[type="color"].mulcolor {
 	width: 1.5em;
 }
 
-.touchcube {
-	display: table;
+.virtualcube, .touchcube {
 	position: absolute;
 	left: 0;
 	right: 0;
 	top: 0;
+	bottom: 0;
 	margin: auto;
 	user-select: none;
+}
+
+.touchcube {
+	display: table;
 	font-family: Arial;
 	border-collapse: collapse;
 	color: transparent;

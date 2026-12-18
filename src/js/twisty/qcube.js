@@ -15,8 +15,8 @@ window.twistyjs.qcube = (function() {
 
 		var twisty;
 
-		var twistyContainer = $('<div style="width:100%; height:100%;"/>');
-		var twistyCanvas = $('<canvas>').appendTo(twistyContainer);
+		var twistyContainer = $('<div style="position:relative; width:100%; height:100%;"/>');
+		var twistyCanvas = $('<canvas class="virtualcube">').appendTo(twistyContainer);
 
 		this.fixSize = function(w, h) {
 			var min = Math.min($(twistyContainer).width() / w, $(twistyContainer).height() / h);

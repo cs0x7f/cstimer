@@ -2411,8 +2411,7 @@ THREE.CanvasRenderer = function(parameters) {
 		faces: 0
 	};
 	this.setSize = function(width, height) {
-		_canvasWidth =
-			width;
+		_canvasWidth = width;
 		_canvasHeight = height;
 		_canvasWidthHalf = _canvasWidth / 2;
 		_canvasHeightHalf = _canvasHeight / 2;

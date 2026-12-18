@@ -532,7 +532,7 @@ var stats = execMain(function(kpretty, round, kpround) {
 					kernel.pushSignal('reqrec', [timesAt(cfmIdx), cfmIdx]);
 				}]);
 			}
-			kernel.showDialog(params, 'cfm', STATS_SOLVEHEAD.split('|')[0].replace('%d', cfmIdx + 1));
+			kernel.showDialog(params, 'cfm', STATS_SOLVEHEAD.split('|')[0].replace('%d', cfmIdx + 1), undefined, 'noScrollBar');
 		}
 
 		function setPenalty(value, idx) {
