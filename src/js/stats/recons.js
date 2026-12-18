@@ -393,7 +393,7 @@ var recons = execMain(function() {
 		var onCloseDialog = function () {
 			caseStat.execFunc();
 		}
-		kernel.showDialog([casesDialog, onCloseDialog, undefined, onCloseDialog, [EXPORT_TOFILE, exportCaseStatsData]], 'casestats', TOOLS_RECONS_CASESSTAT);
+		kernel.showDialog([casesDialog, onCloseDialog, undefined, onCloseDialog, [EXPORT_TOFILE, exportCaseStatsData]], 'casestats', TOOLS_RECONS_CASESSTAT, undefined, 'noScrollBar');
 	}
 
 	function procClick(e) {

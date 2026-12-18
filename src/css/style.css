@@ -543,6 +543,7 @@ html:not(.m) .mywindow:hover, html:not(.m) #leftbar:hover {
 	margin-right: -21px;
 	margin-right: -1.5rem;
 	scrollbar-width: none;
+	-ms-overflow-style: none;
 }
 
 .noScrollBar::-webkit-scrollbar {
@@ -821,8 +822,6 @@ div.helptable ul {
 	max-height: 30vh;
 	overflow-x: hidden;
 	overflow-y: auto;
-	padding-right: 2em;
-	margin-right: -2em;
 }
 
 #toolsDiv > div {

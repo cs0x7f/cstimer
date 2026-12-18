@@ -740,7 +740,7 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 				}
 			}
 		}
-		kernel.showDialog([scrOptDiv, procDialog, null, procDialog], 'scropt', SCROPT_TITLE);
+		kernel.showDialog([scrOptDiv, procDialog, null, procDialog], 'scropt', SCROPT_TITLE, undefined, 'noScrollBar');
 	}
 
 	var isEn = false;
