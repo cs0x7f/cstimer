@@ -10,6 +10,33 @@ var trainStat = execMain(function() {
 		return stats.timeAt(idxMap[idx]);
 	}
 
+	function bar(width, cls) {
+		return '<span class="cntbar' + (cls ? ' ' + cls : '') + '" style="height:0.25em;float:left;border:none;width:' + width + '%;">&nbsp;</span>';
+	}
+
+	function renderCaseRow(table, row, imgGen, barClasses) {
+		var cells = '';
+		for (var i = 5; i < row.length; i++) {
+			cells += '<td style="padding-bottom:0;padding-top:0;">' + row[i] + '</td>';
+		}
+		var tr = $('<tr>' +
+			'<td rowspan=2 style="padding-bottom:0;padding-top:0;">' + row[1] + '</td>' +
+			'<td rowspan=2 style="padding:0;width:2em;"><img/></td>' +
+			'<td rowspan=2 style="padding-bottom:0;padding-top:0;">' + row[2] + '</td>' +
+			'<td colspan=4 style="padding:0;">' +
+			bar(row[3], barClasses[0]) + bar(row[4], barClasses[1]) +
+			'</td></tr><tr>' + cells + '</tr>');
+		var img = tr.find('img');
+		img.css({
+			'width': '2em',
+			'height': '2em',
+			'display': 'block'
+		});
+		imgGen(row[0], img);
+		table.append(tr);
+		return img;
+	}
+
 	function update() {
 		if (!isEnable) {
 			return;
@@ -41,18 +68,6 @@ var trainStat = execMain(function() {
 			caseCnts[cur].push(s);
 		}
 
-		var trTpl =
-			'<tr><td rowspan=2 style="padding-bottom:0;padding-top:0;">$0</td>' +
-			'<td rowspan=2 style="padding:0"><img/></td>' +
-			'<td rowspan=2 style="padding-bottom:0;padding-top:0;">$1</td>' +
-			'<td colspan=4 style="padding:0;">' +
-			'<span class="cntbar" style="height:0.25em;float:left;border:none;width:$2%;">&nbsp;</span>' +
-			'<span class="cntbar sty2" style="height:0.25em;float:left;border:none;width:$3%;">&nbsp;</span></td></tr>' +
-			'<tr>' +
-			'<td style="padding-bottom:0;padding-top:0;">$4</td>' +
-			'<td style="padding-bottom:0;padding-top:0;">$5</td>' +
-			'</tr>';
-
 		table.empty().append(tableTh);
 
 		var maxSubt = 0;
@@ -73,34 +88,21 @@ var trainStat = execMain(function() {
 			maxSubt = Math.max(maxSubt, mean);
 		}
 
+		var barClasses = ['', 'sty2'];
 		for (var i = cfg.start; i < cfg.end; i++) {
 			if (!caseCnts[i]) {
 				continue;
 			}
 			var caseCnt = caseCnts[i];
-			var tr = $('<tr>');
-
-			var trdata = [
+			renderCaseRow(table, [
+				i,
 				names[i],
 				caseCnt[2] + '/' + caseCnt[3],
 				caseCnt[0] / maxSubt * 100,
 				(caseCnt[1] - caseCnt[0]) / maxSubt * 100,
 				kernel.pretty(caseCnt[0]),
 				kernel.pround(caseCnt[1])
-			];
-			var curTr = trTpl;
-			for (var j = 0; j < 6; j++) {
-				curTr = curTr.replace(new RegExp('\\$' + j, 'g'), trdata[j]);
-			}
-			curTr = $(curTr);
-			var img = curTr.find('img');
-			img.css({
-				'width': '2em',
-				'height': '2em',
-				'display': 'block'
-			});
-			imgGen(i, img);
-			table.append(curTr);
+			], imgGen, barClasses);
 			nvalid++;
 		}
 		methodSelect.unbind('change').change(procClick);
@@ -164,4 +166,7 @@ var trainStat = execMain(function() {
 			stats.regExtraInfo('scramcase_' + methods[i], calcCaseExtra.bind(null, methods[i]));
 		}
 	});
+	return {
+		renderCaseRow: renderCaseRow
+	};
 });
