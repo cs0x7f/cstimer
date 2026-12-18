@@ -23,24 +23,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup java
-        uses: actions/setup-java@v4.0.0
+        uses: actions/setup-java@v6
         with: 
           distribution: 'temurin'
           java-version: '11'
       - name: Setup php
-        uses: shivammathur/setup-php@2.37.1
+        uses: shivammathur/setup-php@2.41.0
         with:
           php-version: '8.0'
       - name: Build cstimer
         run: mkdir dist/local dist/local/js dist/local/css && make local
       - name: Setup Pages
-        uses: actions/configure-pages@v4
+        uses: actions/configure-pages@v6
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: 'dist/local'
+      - name: Wait for artifact propagation
+        run: sleep 15
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
