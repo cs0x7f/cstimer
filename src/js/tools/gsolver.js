@@ -489,7 +489,7 @@
 			for (var i = 0; i < curScramble.length; i++) {
 				curScramble[i] = moveMap.charAt(curScramble[i][0]) + " 2'".charAt(curScramble[i][2] - 1);
 			}
-			span.append('Orientation:', oriSelect.unbind('change').change(oriChange), '<br>');
+			span.append('Orientation:', oriSelect.rechg(oriChange), '<br>');
 			if (type == 'cf') {
 				solveStepByStep(cfmeta, span);
 			}
@@ -917,12 +917,12 @@
 				}));
 			}
 			if (isSolving == 2) {
-				editor.canvas.hide();
+				editor.getCanvas().hide();
 				subsetInfo.addClass('click');
 				resultSpan.hide();
 				resultText.show();
 			} else {
-				editor.canvas.show();
+				editor.getCanvas().show();
 				subsetInfo.removeClass('click');
 				resultSpan.html('Searching...').show();
 				resultText.hide();
@@ -960,18 +960,18 @@
 			span.empty().append($('<table class="table">').append(
 				$('<tr>').append(
 					$('<td style="padding:0;">').append(
-						editor.selectPre,
+						editor.getSelectPre(),
 						selectMode,
-						solveButton.unbind('click').click(toggleSolve)),
+						solveButton.reclk(toggleSolve)),
 				),
 				$('<tr>').append(
 					$('<td>').append(resultText.empty(), resultSpan)
 				),
 				$('<tr>').append(
 					$('<td style="padding:0;">').append(
-						editor.canvas, subsetInfo.unbind('click').click(function() {
+						editor.getCanvas(), subsetInfo.reclk(function() {
 							clearSolve();
-							editor.canvas.show();
+							editor.getCanvas().show();
 							subsetInfo.removeClass('click');
 						})
 					)
@@ -1087,7 +1087,7 @@
 				$('<tr>').append(
 					$('<td style="padding:0;">').append(
 						selectMode,
-						solveButton.unbind('click').click(toggleSolve)),
+						solveButton.reclk(toggleSolve)),
 				),
 				$('<tr>').append(
 					$('<td>').append(resultText.empty())

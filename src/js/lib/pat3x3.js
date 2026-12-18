@@ -249,12 +249,14 @@ var pat3x3 = (function() {
 			selectPre.append($('<option>').val(options.presets[subset]).html(subset));
 		}
 		selectPre.append($('<option>').val('input').html('...'));
-		selectPre.change(selectChange);
-		canvas.bind('mousedown', procClick);
 
 		return {
-			selectPre: selectPre,
-			canvas: canvas,
+			getSelectPre: function() {
+				return selectPre.rechg(selectChange);
+			},
+			getCanvas: function() {
+				return canvas.unbind('mousedown').bind('mousedown', procClick);
+			},
 			setState: setState,
 			getState: function() {
 				return solvedState;

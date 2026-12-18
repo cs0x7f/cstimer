@@ -50,7 +50,7 @@ var trainStat = execMain(function() {
 		if (!method) {
 			table.empty().append(tableTh);
 			tableTh.after('<tr><td colspan=5>' + TOOLS_TRAINSTAT_UNSUPPORTED + '</td></tr>');
-			methodSelect.unbind('change').change(procClick);
+			methodSelect.rechg(procClick);
 			return;
 		}
 		var cfg = methodCfgs[method];
@@ -105,7 +105,7 @@ var trainStat = execMain(function() {
 			], imgGen, barClasses);
 			nvalid++;
 		}
-		methodSelect.unbind('change').change(procClick);
+		methodSelect.rechg(procClick);
 		if (nvalid == 0) {
 			tableTh.after('<tr><td colspan=5>' + TOOLS_RECONS_NODATA + '</td></tr>');
 			return;

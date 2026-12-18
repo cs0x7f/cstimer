@@ -241,12 +241,12 @@ var stats = execMain(function(kpretty, round, kpround) {
 			if (hheadIdx < 0) {
 				showAllRow.unbind('click').hide();
 			} else {
-				showAllRow.unbind('click').click(table_ctrl.showAll).show();
+				showAllRow.reclk(table_ctrl.showAll).show();
 			}
-			filterTh.unbind('click').click(changePattern);
-			timeTh.unbind('click').click(changeRank.bind(null, 0));
-			len1Th.unbind('click').click(changeRank.bind(null, 1));
-			len2Th.unbind('click').click(changeRank.bind(null, 2));
+			filterTh.reclk(changePattern);
+			timeTh.reclk(changeRank.bind(null, 0));
+			len1Th.reclk(changeRank.bind(null, 1));
+			len2Th.reclk(changeRank.bind(null, 2));
 			updateAvgRow(curDim);
 			allUpdate && updateUtil(['table']);
 			scrollDiv.scrollTop(kernel.getProp('statinv') ? table[0].scrollHeight : 0);
@@ -337,7 +337,7 @@ var stats = execMain(function(kpretty, round, kpround) {
 				hheadIdx = shownIdxs.pop();
 			}
 			if (nextIdx(hheadIdx) >= 0) {
-				showAllRow.unbind('click').click(showAll).show();
+				showAllRow.reclk(showAll).show();
 			}
 		}
 
@@ -492,11 +492,11 @@ var stats = execMain(function(kpretty, round, kpround) {
 					$('<tr>').append(`<td><span class="click" data="s">${SCRAMBLE_SCRAMBLE}</span></td>`, $('<td>').append(cfmScrR)),
 					$('<tr>').append(`<td>${STATS_DATE}</td>`, $('<td>').append(cfmDate)),
 					reviewElem
-				)).unbind('click').click(procClk);
+				)).reclk(procClk);
 			cfmTime.html(pretty(time[0], true));
 			cfmScrR.val(time[1]);
 			cfmDate.val(mathlib.time2str(time[3]))
-			cfmTxtR.val(time[2]).unbind('change').change(procTxt);
+			cfmTxtR.val(time[2]).rechg(procTxt);
 			cfmExt.val(time[4] ? JSON.stringify(time[4]) : "");
 		}
 
@@ -684,7 +684,7 @@ var stats = execMain(function(kpretty, round, kpround) {
 	}
 
 	function updateAvgRow(dim) {
-		avgRow.empty().unbind("click").click(procAvgClick);
+		avgRow.empty().reclk(procAvgClick);
 		var len = times.length;
 		var data = times_stats_table.getAllStats();
 		var prettyFunc = times_stats_table.prettyFunc || [kpretty, kpround];
@@ -704,7 +704,7 @@ var stats = execMain(function(kpretty, round, kpround) {
 		if (!statSrcSelect) {
 			statSrcSelect = $('<select style="max-width:4em;">');
 		}
-		statSrcSelect.unbind('change').change(function(e) {
+		statSrcSelect.rechg(function(e) {
 			kernel.setProp('statsrc', $(e.target).val());
 		});
 		var statSrc = kernel.getProp('statsrc', 't');
@@ -1488,7 +1488,7 @@ var stats = execMain(function(kpretty, round, kpround) {
 					}
 				}
 			}
-			ssmgrTable.unbind('click').click(mgrClick).unbind('change').change(mgrClick);
+			ssmgrTable.reclk(mgrClick).rechg(mgrClick);
 		}
 
 		function showMgrTable() {
@@ -1538,9 +1538,9 @@ var stats = execMain(function(kpretty, round, kpround) {
 					}
 				} else if (value[0] == 'statclr') {
 					if (value[1]) {
-						funcButton.val('X').unbind('click').click(clearSession);
+						funcButton.val('X').reclk(clearSession);
 					} else {
-						funcButton.val('+').unbind('click').click(createSession);
+						funcButton.val('+').reclk(createSession);
 					}
 				}
 			} else if (signal == 'ctrl' && value[0] == 'stats') {

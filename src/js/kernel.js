@@ -492,9 +492,9 @@ var kernel = execMain(function() {
 			dialog.removeClass().addClass('dialog').addClass('dialog' + diagclass);
 			title.html(titlestr);
 			if (diagclass == 'option') {
-				title.prepend(fullButton.unbind('click').click(toggleFullScreen));
+				title.prepend(fullButton.reclk(toggleFullScreen));
 			} else if (diagclass == 'logo') {
-				title.prepend(refreshButton.unbind('click').click(function() {
+				title.prepend(refreshButton.reclk(function() {
 					location.reload(true);
 				}));
 			}
@@ -502,14 +502,14 @@ var kernel = execMain(function() {
 			values[0].appendTo(value.empty());
 			buttons.empty();
 			if (values[1] != undefined) {
-				buttons.append(OK.unbind("click").click(function() {
+				buttons.append(OK.reclk(function() {
 					$.waitUser.call();
 					values[1] && values[1]();
 					hideDialog();
 				}));
 			}
 			if (values[2] != undefined) {
-				buttons.append(CAN.unbind("click").click(function() {
+				buttons.append(CAN.reclk(function() {
 					$.waitUser.call();
 					values[2] && values[2]();
 					hideDialog();
@@ -524,7 +524,7 @@ var kernel = execMain(function() {
 				});
 			}
 			for (var i=4; i<values.length; i++) {
-				buttons.append($('<input type="button" class="buttonOK">').val(values[i][0]).unbind("click").click((function(func) {
+				buttons.append($('<input type="button" class="buttonOK">').val(values[i][0]).reclk((function(func) {
 					return function() {
 						$.waitUser.call();
 						if (func()) {
@@ -980,8 +980,8 @@ var kernel = execMain(function() {
 					$.isArray(this.data[i][1]) ? i : this.data[i][1]
 				).attr('disabled', /===/.exec(this.data[i][0]) ? true : false));
 			}
-			this.select1.unbind('change').change(this.onSelect1Change.bind(this));
-			this.select2.unbind('change').change(this.onSelect2Change.bind(this));
+			this.select1.rechg(this.onSelect1Change.bind(this));
+			this.select2.rechg(this.onSelect2Change.bind(this));
 			if (val) {
 				this.loadVal(val);
 			}
@@ -1065,7 +1065,7 @@ var kernel = execMain(function() {
 						}
 					});
 					if (value[2] == 'modify') {
-						uploadImageFile.unbind('change').change(function() {
+						uploadImageFile.rechg(function() {
 							if (!uploadImageFile[0].files.length) {
 								return;
 							}

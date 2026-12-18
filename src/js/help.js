@@ -214,7 +214,7 @@ var help = execMain(function(regProp, setProp, getProp) {
 			select.append($('<option />').val(name).html(name));
 		}
 		select.append($('<option />').val('other').html('...'));
-		select.unbind('change').change(procClick);
+		select.rechg(procClick);
 		table.append(selectTr.append($('<th colspan="10">').append(VRC_KEYLAYOUT.split('|')[1] + ': ', select)));
 		table.append(ret.join(''));
 		genCodeMap(layout);

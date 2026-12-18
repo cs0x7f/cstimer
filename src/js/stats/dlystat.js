@@ -120,15 +120,15 @@ execMain(function() {
 		var table = $('<table class="table">');
 		var dlyStr = TOOLS_DLYSTAT1.split('|');
 		toolDiv.empty().append(
-			dlyStr[0], dateSelect.unbind('change').change(updateTable),
-			' ' + dlyStr[1], sodSelect.unbind('change').change(updateTable),
-			' ' + dlyStr[2], sowSelect.unbind('change').change(updateTable),
+			dlyStr[0], dateSelect.rechg(updateTable),
+			' ' + dlyStr[1], sodSelect.rechg(updateTable),
+			' ' + dlyStr[2], sowSelect.rechg(updateTable),
 			'<br>', table);
 		var sessionData = JSON.parse(kernel.getProp('sessionData'));
 		var rankIdx = getSessionIdxList();
 
-		var tr0 = $('<tr>').append(prevTd.unbind('click').click(procClick), nextTd.unbind('click').click(procClick));
-		var tr1 = $('<tr>').append(incTd.unbind('click').click(procClick), decTd.unbind('click').click(procClick));
+		var tr0 = $('<tr>').append(prevTd.reclk(procClick), nextTd.reclk(procClick));
+		var tr1 = $('<tr>').append(incTd.reclk(procClick), decTd.reclk(procClick));
 		for (var i = 0; i < n_col; i++) {
 			tr0.append($('<td rowspan=2>').html(pidx2str(curPidx - i + idxPrev, period, offset, sow).replace(' ', '<br>')));
 		}
@@ -227,7 +227,7 @@ execMain(function() {
 	var heatColors = ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39'];
 	var heatMonths = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 	var heatDays = 'Sun Mon Tue Wed Thu Fri Sat'.split(' ');
-	var heatSelect = $('<select>').change(updateHeat);
+	var heatSelect = $('<select>');
 	var heatInfo = $('<div style="display:inline-block;vertical-align:middle;margin-left:0.5rem;font-size:0.75rem;line-height:1rem;white-space:nowrap;"></div>');
 	var heatWeeks = [];
 	var heatMonthTotals = {};
@@ -264,13 +264,7 @@ execMain(function() {
 		}
 	}
 
-	var heatGrid = $('<div style="overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none"></div>').on('wheel', function(e) {
-		var oe = e.originalEvent || e;
-		if (!oe.ctrlKey && Math.abs(oe.deltaY) > Math.abs(oe.deltaX)) {
-			this.scrollLeft += oe.deltaY;
-			e.preventDefault();
-		}
-	});
+	var heatGrid = $('<div style="overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none"></div>');
 	var heatDiv = toolDiv.clone().append(
 		heatSelect, heatInfo, '<br>',
 		$('<div style="overflow:hidden;max-width:min(30em, 80vw);height:7.275rem"></div>').append(heatGrid));
@@ -455,6 +449,14 @@ execMain(function() {
 		}
 		if (isHeat) {
 			fdiv.empty().append(heatDiv);
+			heatSelect.rechg(updateHeat);
+			heatGrid.unbind('wheel').on('wheel', function(e) {
+				var oe = e.originalEvent || e;
+				if (!oe.ctrlKey && Math.abs(oe.deltaY) > Math.abs(oe.deltaX)) {
+					this.scrollLeft += oe.deltaY;
+					e.preventDefault();
+				}
+			});
 			updateHeatSelect();
 			updateHeat();
 		} else {

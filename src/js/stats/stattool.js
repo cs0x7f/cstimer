@@ -52,7 +52,7 @@ var stattool = execMain(function(kpretty, round, kpround) {
 		if (/^scr/.exec(signal)) {
 			return;
 		}
-		fdiv.empty().append(infoDiv.unbind('click').click(function(e) {
+		fdiv.empty().append(infoDiv.reclk(function(e) {
 			stats.infoClick(stats.getTimesStatsTable(), stats.timesAt, e);
 		}));
 		updateInfo();

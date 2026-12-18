@@ -238,9 +238,9 @@ var recons = execMain(function() {
 			'<td>' + (totMov > 0 && totIns + totExec > 0 ? Math.round(totMov / (totIns + totExec) * 10000 ) / 10 : 'N/A') + '</td>');
 		table.empty().append(tableTh);
 		tableTh.after(str.join(''), endTr);
-		rangeSelect.unbind('change').change(procClick);
-		methodSelect.unbind('change').change(procClick);
-		table.unbind('click').click(procClick);
+		rangeSelect.rechg(procClick);
+		methodSelect.rechg(procClick);
+		table.reclk(procClick);
 		requestBack.text('No.' + tidx);
 		if (scramble || solve) {
 			reconsClick.children('a').attr('href', cubeutil.getAlgCubingUrl(solve, scramble, tools.getCurPuzzle())).text(Math.round(totMov * 10) / 10);
@@ -254,9 +254,9 @@ var recons = execMain(function() {
 				isRequest ? $('<td>').append(requestBack) : $('<td style="padding:0;">').append(rangeSelect),
 				'<td colspan=4>' + TOOLS_RECONS_NODATA + '</td>')
 		);
-		rangeSelect.unbind('change').change(procClick);
-		methodSelect.unbind('change').change(procClick);
-		table.unbind('click').click(procClick);
+		rangeSelect.rechg(procClick);
+		methodSelect.rechg(procClick);
+		table.reclk(procClick);
 		requestBack.text('---');
 	}
 
@@ -565,7 +565,7 @@ var caseStat = execMain(function() {
 			}
 		}
 
-		table.empty().append(tableTh.unbind('click').click(procHeaderClick));
+		table.empty().append(tableTh.reclk(procHeaderClick));
 
 		var maxSubt = 0;
 		for (var i = cfg.start; i < cfg.end; i++) {
@@ -605,7 +605,7 @@ var caseStat = execMain(function() {
 		for (var row of trdata) {
 			row.push(trainStat.renderCaseRow(table, row, imgGen, barClasses).attr('src'));
 		}
-		methodStepSelect.unbind('change').change(procMethodChange);
+		methodStepSelect.rechg(procMethodChange);
 		if (nvalid == 0) {
 			tableTh.after('<tr><td colspan=7>' + TOOLS_RECONS_NODATA + '</td></tr>');
 			return [cfg.step, []];
@@ -699,7 +699,7 @@ var scatter = execMain(function() {
 
 	function renderEmpty() {
 		slowSpan.html(TOOLS_RECONS_NODATA);
-		methodSelect.unbind('change').change(procClick);
+		methodSelect.rechg(procClick);
 		scatterDiv.hide();
 	}
 
@@ -872,8 +872,8 @@ var scatter = execMain(function() {
 			span.replace('$', '\ue80f').replace('%', 'l'),
 			span.replace('$', '\ue810').replace('%', 's')
 		].join('')
-*/		).unbind('click').click(procClick));
-		methodSelect.unbind('change').change(procClick);
+*/		).reclk(procClick));
+		methodSelect.rechg(procClick);
 		updateScatter();
 	}
 

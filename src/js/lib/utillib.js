@@ -299,6 +299,10 @@ ISCSTIMER && execMain(function() {
 		return this.unbind('click').click(handler);
 	};
 
+	$.fn.rechg = function(handler) {
+		return this.unbind('change').change(handler);
+	};
+
 	if ('serviceWorker' in navigator) {
 		$(function() {
 			navigator.serviceWorker.register('sw.js');

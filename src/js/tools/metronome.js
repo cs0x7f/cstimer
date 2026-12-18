@@ -47,7 +47,7 @@ var metronome = execMain(function() {
 			vol.gain.value = volInput.val() / 100.0;
 		});
 		button.html(isEnable ? TOOLS_MTRNM_BTN.split('|')[1] : TOOLS_MTRNM_BTN.split('|')[0]);
-		button.unbind().click(function() {
+		button.reclk(function() {
 			$.waitUser.call();
 			isEnable = !isEnable;
 			button.html(isEnable ? TOOLS_MTRNM_BTN.split('|')[1] : TOOLS_MTRNM_BTN.split('|')[0]);
@@ -58,8 +58,8 @@ var metronome = execMain(function() {
 	}
 
 	function initBeep() {
-		beepButton.unbind('change').change(beepChange).prop('checked', kernel.getProp('beepEn'));
-		beepInput.unbind('change').change(beepChange).val(kernel.getProp('beepAt'));
+		beepButton.rechg(beepChange).prop('checked', kernel.getProp('beepEn'));
+		beepInput.rechg(beepChange).val(kernel.getProp('beepAt'));
 		beepChange();
 	}
 

@@ -83,7 +83,7 @@ execMain(function(timer) {
 		if (enable) {
 			timer.setFobj(input);
 			input[0].select();
-			input.unbind("click").click(function() {
+			input.reclk(function() {
 				input[0].select();
 			});
 		} else {

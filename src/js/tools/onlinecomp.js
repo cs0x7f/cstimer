@@ -4,7 +4,7 @@ var onlinecomp = execMain(function() {
 	var accountDiv = $('<div>');
 	var wcaSpan = $('<span class="click">');
 	var uidSpan = $('<span class="click">');
-	var refreshButton = $('<input type="button">').val(OLCOMP_UPDATELIST).click(updateCompList);
+	var refreshButton = $('<input type="button">').val(OLCOMP_UPDATELIST);
 	var compSelectDiv = $('<div>');
 	var compProgressDiv = $('<div class="noScrollBar" style="max-height: 8em; overflow-y: auto;">');
 	var compMainButton = $('<input type="button">');
@@ -165,7 +165,7 @@ var onlinecomp = execMain(function() {
 		} else {
 			uidSpan.append('N/A (' + OLCOMP_ANONYM + ')');
 		}
-		accountDiv.append(uidSpan.unbind('click').click(setCompId), ' | ', wcaSpan);
+		accountDiv.append(uidSpan.reclk(setCompId), ' | ', wcaSpan);
 	}
 
 	var isInit = false;
@@ -180,6 +180,7 @@ var onlinecomp = execMain(function() {
 			.append(compProgressDiv)
 			.append(compMainButton, ' ', viewResultButton, ' ')
 			.append($('<label>').append(anonymInput, OLCOMP_WITHANONYM), ' ', viewMyResultButton));
+		refreshButton.reclk(updateCompList);
 		updatePathSelect('', 0);
 		updateAccountDiv();
 		resetProgress();
@@ -201,7 +202,7 @@ var onlinecomp = execMain(function() {
 	function updateProgress() {
 		compMainButton.unbind('click');
 		viewResultButton.unbind('click');
-		viewMyResultButton.unbind('click').click(viewMyResult);
+		viewMyResultButton.reclk(viewMyResult);
 		if (pathSelect.length < 2) {
 			compMainButton.attr('disabled', true).val(OLCOMP_START);
 			viewResultButton.attr('disabled', true);

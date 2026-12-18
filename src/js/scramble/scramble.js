@@ -241,7 +241,7 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 		}
 		isDisplayLast = false;
 		if (lastscramble) {
-			lastClick.addClass('click').unbind('click').click(procLastClick);
+			lastClick.addClass('click').reclk(procLastClick);
 		}
 
 		type = menu.getSelected() || '333';
@@ -275,7 +275,7 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 		if (isDisplayLast) {
 			isDisplayLast = false;
 			sdiv.html(scrStd(type, scramble, len, true));
-			lastClick.addClass('click').unbind('click').click(procLastClick);
+			lastClick.addClass('click').reclk(procLastClick);
 			kernel.pushSignal('scrambleX', scrStd(type, scramble, len));
 		} else {
 			genScramble();
@@ -291,7 +291,7 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 		isDisplayLast = false;
 		scramble = _scramble;
 		sdiv.html(scrStd(type, scramble, len, true));
-		lastClick.addClass('click').unbind('click').click(procLastClick);
+		lastClick.addClass('click').reclk(procLastClick);
 		kernel.pushSignal('scrambleX', scrStd(type, scramble, len));
 	}
 
@@ -695,7 +695,7 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 				);
 			}
 
-			scrFltSelAll.unbind('click').click(function() {
+			scrFltSelAll.reclk(function() {
 				for (var i = 0; i < chkBoxList.length; i++) {
 					if (!chkBoxList[i][0].checked) {
 						chkBoxList[i][0].checked = true;
@@ -703,7 +703,7 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 					chkBoxList[i].change();
 				}
 			});
-			scrFltSelNon.unbind('click').click(function() {
+			scrFltSelNon.reclk(function() {
 				for (var i = 0; i < chkBoxList.length; i++) {
 					if (chkBoxList[i][0].checked) {
 						chkBoxList[i][0].checked = false;
@@ -900,9 +900,9 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 				return;
 			}
 			fdiv.empty().append(tdiv.width(div.width() / 2));
-			prefix.unbind("change").change(kernel.blur);
-			button.unbind("click").click(generate);
-			downclk.unbind("click").click(downClk);
+			prefix.rechg(kernel.blur);
+			button.reclk(generate);
+			downclk.reclk(downClk);
 		}
 	})();
 

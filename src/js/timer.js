@@ -300,7 +300,7 @@ var timer = execMain(function(regListener, regProp, getProp, pretty, ui, pushSig
 					if (moveCnt > 0) {
 						txt = moveCnt + " turns<br>" + ~~(100000 * moveCnt / value[0][1]) / 100.0 + " tps";
 					}
-					reconsSpan.html(txt).unbind('click').click(function() {
+					reconsSpan.html(txt).reclk(function() {
 						replay.popupReplay(value[1], value[4][0], puzzle);
 					});
 				} else {

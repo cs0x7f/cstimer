@@ -65,11 +65,11 @@ execMain(function() {
 		}
 		fdiv.empty().append($('<table>').append(
 			$('<tr>').append(
-				$('<td>').append(editor.selectPre),
+				$('<td>').append(editor.getSelectPre()),
 				$('<td>').append(resultSpan)
 			),
 			$('<tr>').append(
-				$('<td colspan=2>').append(editor.canvas)
+				$('<td colspan=2>').append(editor.getCanvas())
 			)
 		));
 		calcParams();
