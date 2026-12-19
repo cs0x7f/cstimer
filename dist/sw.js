@@ -1,7 +1,7 @@
 var urlsToCache = [
 	'.',
 	'js/cstimer.js',
-	'js/twisty.js',
+	'js/cstimer_ext.js',
 	'js/jquery.min.js',
 	'css/style.css'
 ];

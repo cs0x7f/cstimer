@@ -30,8 +30,8 @@ var timer = execMain(function(regListener, regProp, getProp, pretty, ui, pushSig
 		var type = getProp('input');
 		setStatus(-1);
 
-		timer.virtual.setEnable(type == 'v' || type == 'q');
-		timer.virtual.reset();
+		timer.virtual && timer.virtual.setEnable(type == 'v' || type == 'q');
+		timer.virtual && timer.virtual.reset();
 		lcd.setEnable(type != 'i');
 		lcd.reset(/^[ilvq]$/.exec(type) || type == 'g' && getProp('giiVRC') != 'n', type == 'i');
 		keyboardTimer.reset(type);
@@ -586,8 +586,8 @@ var timer = execMain(function(regListener, regProp, getProp, pretty, ui, pushSig
 
 	function updateTimerOffset(clear) {
 		DEBUG && console.log('[timer] update timer offset');
-		timer.virtual.setSize(getProp('timerSize'));
-		timer.giiker.setSize(getProp('timerSize'));
+		timer.virtual && timer.virtual.setSize(getProp('timerSize'));
+		timer.giiker && timer.giiker.setSize(getProp('timerSize'));
 		if ($('html').hasClass('m') && !clear) {
 			var isToolTop = $('html').hasClass('toolt');
 			var winHeight = $('html').height();
@@ -660,20 +660,20 @@ var timer = execMain(function(regListener, regProp, getProp, pretty, ui, pushSig
 				keyboardTimer.onkeydown(keyCode, e);
 				break;
 			case 's':
-				timer.stackmat.onkeydown(keyCode, e);
+				timer.stackmat && timer.stackmat.onkeydown(keyCode, e);
 				break;
 			case 'b':
-				timer.bttimer.onkeydown(keyCode, e);
+				timer.bttimer && timer.bttimer.onkeydown(keyCode, e);
 				break;
 			case 'i':
 				timer.input.onkeydown(keyCode, e);
 				break;
 			case 'v':
 			case 'q':
-				timer.virtual.onkeydown(keyCode, e);
+				timer.virtual && timer.virtual.onkeydown(keyCode, e);
 				break;
 			case 'g':
-				timer.giiker.onkeydown(keyCode, e);
+				timer.giiker && timer.giiker.onkeydown(keyCode, e);
 				break;
 		}
 	}
@@ -701,16 +701,16 @@ var timer = execMain(function(regListener, regProp, getProp, pretty, ui, pushSig
 				keyboardTimer.onkeyup(keyCode, e);
 				break;
 			case 's':
-				timer.stackmat.onkeyup(keyCode, e);
+				timer.stackmat && timer.stackmat.onkeyup(keyCode, e);
 				break;
 			case 'b':
-				timer.bttimer.onkeyup(keyCode, e);
+				timer.bttimer && timer.bttimer.onkeyup(keyCode, e);
 				break;
 			case 'i':
 				timer.input.onkeyup(keyCode, e);
 				break;
 			case 'g':
-				timer.giiker.onkeyup(keyCode, e);
+				timer.giiker && timer.giiker.onkeyup(keyCode, e);
 				break;
 		}
 	}
@@ -722,35 +722,63 @@ var timer = execMain(function(regListener, regProp, getProp, pretty, ui, pushSig
 		}
 	}
 
+	function isExtInput(input) {
+		return input == 's' || input == 'm' || input == 'g' || input == 'b' || input == 'v' || input == 'q';
+	}
+
+	function applyInput(input) {
+		timer.stackmat && timer.stackmat.setEnable(input);
+		if (timer.giiker) {
+			timer.giiker.setEnable(input);
+			timer.giiker.setSize(getProp('timerSize'));
+			timer.giiker.setEventCallback && timer.giiker.setEventCallback(giikerEvtCallback);
+		}
+		timer.bttimer && timer.bttimer.setEnable(input);
+		if (timer.virtual) {
+			timer.virtual.setEnable(input == 'v' || input == 'q');
+			timer.virtual.reset();
+		}
+	}
+
 	var resetCondition = "input|phases|preScrT?|isTrainScr|giiOri|useMilli|showDiff|smallADP|giiVRC|col-timer".split('|');
 
 	$(function() {
+		var loadPromise;
 		container = $('#container');
 		bluetoothInstructDiv = $('.instruction').appendTo(kernel.temp);
 		regListener('timer', 'property', function(signal, value) {
 			if (value[0] == 'timerSize') {
 				container.css('font-size', value[1] + 'em');
-				timer.virtual.setSize(value[1]);
-				timer.giiker.setSize(value[1]);
+				timer.virtual && timer.virtual.setSize(value[1]);
+				timer.giiker && timer.giiker.setSize(value[1]);
 			}
 			if (value[0] == 'timerSize' || value[0] == 'phases') {
 				$('#multiphase').css('font-size', getProp('timerSize') / Math.max(getProp('phases'), 4) + 'em')
 			}
 			if (value[0] == 'input') {
-				timer.stackmat.setEnable(value[1]);
-				timer.giiker.setEnable(value[1]);
-				timer.bttimer.setEnable(value[1]);
-				giikerutil.setEventCallback(giikerEvtCallback);
+				if (isExtInput(value[1]) && !extLoader.isLoaded()) {
+					loadPromise = loadPromise || extLoader.load().then(function() {
+						applyInput(getProp('input'));
+					}, function(err) {
+						loadPromise = null;
+						DEBUG && console.log('[timer] failed to load twisty', err);
+						if (isExtInput(getProp('input'))) {
+							kernel.setProp('input', 't');
+						}
+					});
+				} else {
+					applyInput(value[1]);
+				}
 			}
 			if (value[0] == 'showAvg') {
 				avgDiv.showAvgDiv(value[1]);
 			}
 			if (value[0] == 'giiVRC' && value[2] != 'set') {
-				timer.giiker.setVRC(getProp('input') == 'g' && value[1] != 'n');
+				timer.giiker && timer.giiker.setVRC(getProp('input') == 'g' && value[1] != 'n');
 			}
 			if (value[0] == 'vrcOri' && value[2] != 'set') {
-				timer.virtual.setSize(getProp('timerSize'));
-				timer.giiker.setSize(getProp('timerSize'));
+				timer.virtual && timer.virtual.setSize(getProp('timerSize'));
+				timer.giiker && timer.giiker.setSize(getProp('timerSize'));
 			}
 			if (['toolPos', 'scrHide', 'toolHide', 'statHide'].indexOf(value[0]) >= 0) {
 				updateTimerOffsetAsync(false);
