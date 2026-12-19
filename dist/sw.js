@@ -32,9 +32,10 @@ self.addEventListener('fetch', function(event) {
 		}
 		return fetch(req).then(function(response) {
 			if (isMain && response.ok) {
+				var cachedResponse = response.clone();
 				event.waitUntil(caches.open(CACHE_NAME + cacheSuffix).then(function(cache) {
-					return cache.put(mainUrl, response.clone());
-				}));
+					return cache.put(mainUrl, cachedResponse);
+				}).catch(function() {}));
 			}
 			return response;
 		}, function(err) {
