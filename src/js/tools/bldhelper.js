@@ -870,5 +870,6 @@ var bldhelper = execMain(function() {
 			ePreSel.append('<option value="' + pres[i][1] + '">' + pres[i][0].replace('$', 'Edge') + '</option>');
 		}
 		tools.regTool('bldhelper', TOOLS_BLDHELPER, execFunc);
+		tools.regTool('stackmatutil', 'stackmat');
 	});
 });

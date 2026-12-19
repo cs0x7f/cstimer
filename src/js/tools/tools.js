@@ -276,9 +276,7 @@ var tools = (function() {
 		 */
 		var toolBox = {};
 
-		function regTool(name, str, execFunc) {
-			DEBUG && console.log('[regtool]', name, str);
-			toolBox[name] = execFunc;
+		function addFuncData(name, str) {
 			str = str.split('>');
 			if (str.length == 2) {
 				var idx1 = -1;
@@ -301,6 +299,36 @@ var tools = (function() {
 					funcMenu[i].reset(funcs[i]);
 				}
 			}, 0);
+		}
+
+		function regTool(name, str, execFunc) {
+			DEBUG && console.log('[regtool]', name, str);
+			var exists = name in toolBox;
+			toolBox[name] = execFunc || function(fdiv) {
+				if (!fdiv) {
+					return;
+				}
+				fdiv.html('...');
+				extLoader.load().catch(function(err) {
+					DEBUG && console.log('[lazytool] load failed', name, err);
+					for (var i = 0; i < 4; i++) {
+						if (fdivs[i] == fdiv && funcs[i] == name) {
+							fdiv.empty();
+						}
+					}
+				});
+			};
+			if (exists) {
+				if (isEn) {
+					for (var i = 0; i < 4; i++) {
+						if (funcs[i] == name) {
+							toolBox[name](fdivs[i], 'property');
+						}
+					}
+				}
+				return;
+			}
+			addFuncData(name, str);
 		}
 
 		function getSolutionSpan(solution) {

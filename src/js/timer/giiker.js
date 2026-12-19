@@ -4,7 +4,7 @@ execMain(function(timer) {
 	var waitReadyTid = 0;
 	var moveReadyTid = 0;
 	var insTime = 0;
-	var div = $('<div />');
+	var div = $('<div />').hide();
 	var totPhases = 1;
 	var currentFacelet = mathlib.SOLVED_FACELET;
 	var rawMoves = [];
@@ -401,6 +401,9 @@ execMain(function(timer) {
 			if (enable && keyCode == 32 && !GiikerCube.isConnected()) {
 				startConnect();
 			}
+		},
+		setEventCallback: function(func) {
+			giikerutil.setEventCallback(func);
 		},
 		setVRC: setVRC,
 		setSize: giikerVRC.setSize

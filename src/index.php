@@ -23,16 +23,13 @@
   <script type="text/javascript" src="js/lib/lzstring.js"></script>
   <script type="text/javascript" src="js/lib/min2phase.js"></script>
   <script type="text/javascript" src="js/lib/cubeutil.js"></script>
+  <script type="text/javascript" src="js/lib/extloader.js"></script>
   <script type="text/javascript" src="js/lib/puzzlefactory.js"></script>
   <script type="text/javascript" src="js/kernel.js"></script>
   <script type="text/javascript" src="js/export.js"></script>
   <script type="text/javascript" src="js/logohint.js"></script>
   <script type="text/javascript" src="js/timer.js"></script>
   <script type="text/javascript" src="js/timer/input.js"></script>
-  <script type="text/javascript" src="js/timer/stackmat.js"></script>
-  <script type="text/javascript" src="js/timer/bttimer.js"></script>
-  <script type="text/javascript" src="js/timer/virtual.js"></script>
-  <script type="text/javascript" src="js/timer/giiker.js"></script>
   <script type="text/javascript" src="js/solver/ftocta.js"></script>
   <script type="text/javascript" src="js/solver/megaminx.js"></script>
   <script type="text/javascript" src="js/scramble/scramble.js"></script>
@@ -73,7 +70,6 @@
   <script type="text/javascript" src="js/tools/gsolver.js"></script>
   <script type="text/javascript" src="js/tools/thistlethwaite.js"></script>
   <script type="text/javascript" src="js/tools/pat3x3gen.js"></script>
-  <script type="text/javascript" src="js/tools/bluetoothutil.js"></script>
   <script type="text/javascript" src="js/tools/metronome.js"></script>
   <script type="text/javascript" src="js/tools/onlinecomp.js"></script>
   <script type="text/javascript" src="js/tools/battle.js"></script>
@@ -82,17 +78,6 @@
   <script type="text/javascript" src="js/twisty/twistyreplay.js"></script>
   <script type="text/javascript" src="js/shortcut.js"></script>
   <script type="text/javascript" src="js/help.js"></script>
-  <script type="text/javascript" src="js/hardware/stackmat.js"></script>
-  <script type="text/javascript" src="js/tools/stackmatutil.js"></script>
-  <script type="text/javascript" src="js/hardware/bluetooth.js"></script>
-  <script type="text/javascript" src="js/hardware/giikercube.js"></script>
-  <script type="text/javascript" src="js/hardware/gocube.js"></script>
-  <script type="text/javascript" src="js/hardware/gancube.js"></script>
-  <script type="text/javascript" src="js/hardware/moyucube.js"></script>
-  <script type="text/javascript" src="js/hardware/moyu32cube.js"></script>
-  <script type="text/javascript" src="js/hardware/qiyicube.js"></script>
-  <script type="text/javascript" src="js/hardware/gantimer.js"></script>
-  <script type="text/javascript" src="js/hardware/qiyitimer.js"></script>
   <script type="text/javascript" src="js/worker.js"></script>
   <script type="text/javascript" src="js/lib/threemin.js"></script>
   <script type="text/javascript" src="js/lib/pnltri.js"></script>
@@ -106,6 +91,22 @@
   <script type="text/javascript" src="js/twisty/qcubennn.js"></script>
   <script type="text/javascript" src="js/twisty/qcubeminx.js"></script>
   <script type="text/javascript" src="js/twisty/qcubeclk.js"></script>
+  <script type="text/javascript" src="js/hardware/stackmat.js"></script>
+  <script type="text/javascript" src="js/tools/stackmatutil.js"></script>
+  <script type="text/javascript" src="js/timer/stackmat.js"></script>
+  <script type="text/javascript" src="js/hardware/bluetooth.js"></script>
+  <script type="text/javascript" src="js/hardware/giikercube.js"></script>
+  <script type="text/javascript" src="js/hardware/gocube.js"></script>
+  <script type="text/javascript" src="js/hardware/gancube.js"></script>
+  <script type="text/javascript" src="js/hardware/moyucube.js"></script>
+  <script type="text/javascript" src="js/hardware/moyu32cube.js"></script>
+  <script type="text/javascript" src="js/hardware/qiyicube.js"></script>
+  <script type="text/javascript" src="js/hardware/gantimer.js"></script>
+  <script type="text/javascript" src="js/hardware/qiyitimer.js"></script>
+  <script type="text/javascript" src="js/tools/bluetoothutil.js"></script>
+  <script type="text/javascript" src="js/timer/giiker.js"></script>
+  <script type="text/javascript" src="js/timer/bttimer.js"></script>
+  <script type="text/javascript" src="js/timer/virtual.js"></script>
 </head>
 <body>
 <div id="leftbar">

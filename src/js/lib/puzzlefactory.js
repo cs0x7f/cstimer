@@ -67,7 +67,7 @@ var puzzleFactory = execMain(function() {
 	var prevParents = [];
 
 	function init(options, moveListener, parent, callback) {
-		if (window.twistyjs == undefined) {
+		if (!extLoader.isLoaded()) {
 			if (!isLoading && document.createElement('canvas').getContext) {
 				isLoading = 1;
 				toInitCalls.push(init.bind(null, options, moveListener, parent, callback));
@@ -79,7 +79,10 @@ var puzzleFactory = execMain(function() {
 						calls[i]();
 					}
 				};
-				$.getScript("js/twisty.js", onLoadEnd).error(onLoadEnd);
+				extLoader.load().then(onLoadEnd, function() {
+					onLoadEnd();
+					isLoading = 0;
+				});
 			} else if (isLoading == 1) {
 				toInitCalls.push(init.bind(null, options, moveListener, parent, callback));
 			} else {

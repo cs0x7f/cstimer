@@ -149,6 +149,7 @@ var metronome = execMain(function() {
 	}
 
 	$(function() {
+		tools.regTool('giikerutil', TOOLS_GIIKER);
 		kernel.regProp('tools', 'beepEn', ~5, 'Beep Enable', [false]);
 		kernel.regProp('tools', 'beepAt', ~5, 'Beep At', ['5,10,15,20']);
 		var AudioContext = (window["AudioContext"] || window["webkitAudioContext"]);

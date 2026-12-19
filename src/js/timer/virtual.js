@@ -235,7 +235,7 @@ execMain(function(timer) {
 		}
 	}
 
-	var div = $('<div />');
+	var div = $('<div />').hide();
 	var isEnable = false;
 
 	function setEnable(enable) {

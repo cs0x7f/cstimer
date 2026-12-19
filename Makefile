@@ -12,6 +12,7 @@ advanced = -O ADVANCED
 debugoff = --define='DEBUGM=false' --define='DEBUGWK=false'
 timerSrc = $(addprefix $(src)/js/, \
 lib/utillib.js \
+lib/extloader.js \
 lib/sha256.js \
 lib/isaac.js \
 lib/mathlib.js \
@@ -30,10 +31,6 @@ export.js \
 logohint.js \
 timer.js \
 timer/input.js \
-timer/stackmat.js \
-timer/bttimer.js \
-timer/virtual.js \
-timer/giiker.js \
 solver/ftocta.js \
 solver/megaminx.js \
 scramble/scramble.js \
@@ -74,7 +71,6 @@ tools/roux1.js \
 tools/gsolver.js \
 tools/thistlethwaite.js \
 tools/pat3x3gen.js \
-tools/bluetoothutil.js \
 tools/metronome.js \
 tools/onlinecomp.js \
 tools/battle.js \
@@ -83,26 +79,15 @@ tools/bldhelper.js \
 twisty/twistyreplay.js \
 shortcut.js \
 help.js \
-hardware/stackmat.js \
-tools/stackmatutil.js \
-hardware/bluetooth.js \
-hardware/giikercube.js \
-hardware/gocube.js \
-hardware/gancube.js \
-hardware/moyucube.js \
-hardware/moyu32cube.js \
-hardware/qiyicube.js \
-hardware/gantimer.js \
-hardware/qiyitimer.js \
 worker.js)
 
 cache = $(addprefix $(dest)/, \
 timer.php \
 js/cstimer.js \
-js/twisty.js \
+js/cstimer_ext.js \
 css/style.css) $(langJS) $(langPHP)
 
-twistySrc = $(addprefix $(src)/js/, \
+timerExtSrc = $(addprefix $(src)/js/, \
 lib/threemin.js \
 lib/pnltri.js \
 twisty/twisty.js \
@@ -114,7 +99,23 @@ twisty/twistypoly.js \
 twisty/qcube.js \
 twisty/qcubennn.js \
 twisty/qcubeminx.js \
-twisty/qcubeclk.js)
+twisty/qcubeclk.js \
+hardware/stackmat.js \
+tools/stackmatutil.js \
+timer/stackmat.js \
+hardware/bluetooth.js \
+hardware/giikercube.js \
+hardware/gocube.js \
+hardware/gancube.js \
+hardware/moyucube.js \
+hardware/moyu32cube.js \
+hardware/qiyicube.js \
+hardware/gantimer.js \
+hardware/qiyitimer.js \
+tools/bluetoothutil.js \
+timer/giiker.js \
+timer/bttimer.js \
+timer/virtual.js)
 
 moduleSrc = $(addprefix $(src)/js/, \
 lib/utillib.js \
@@ -152,15 +153,16 @@ tools/cross.js \
 worker.js)
 
 cstimer = $(dest)/js/cstimer.js
-twisty = $(dest)/js/twisty.js
+cstimer_ext = $(dest)/js/cstimer_ext.js
 cstimer_module = $(destnpm)/cstimer_module.js
+compileChunks = $(compile) $(debugoff) --chunk cstimer:$(words $(timerSrc)) --chunk cstimer_ext:$(words $(timerExtSrc)):cstimer --chunk_output_path_prefix $(dest)/js/ --chunk_output_type GLOBAL_NAMESPACE $(timerSrc) $(timerExtSrc)
 css = $(addprefix $(dest)/css/, $(shell ls $(src)/css))
 langJS = $(addprefix $(dest)/lang/, $(shell ls $(src)/lang/ | grep .*\.js))
 langPHP = $(addprefix $(dest)/lang/, $(shell ls $(src)/lang/ | grep .*\.php))
 
 version := $(shell git describe --tags --always 2>/dev/null || echo Unspecified)
 
-all: $(cstimer) $(twisty) $(css) $(langJS) $(langPHP) version $(dest)/cache.manifest $(dest)/sw.js
+all: $(cstimer) $(cstimer_ext) $(css) $(langJS) $(langPHP) version $(dest)/cache.manifest $(dest)/sw.js
 
 module: $(cstimer_module)
 
@@ -169,26 +171,26 @@ version: $(langPHP)
 	@sed -i 's/\$$version = "[^"]*"/\$$version = "$(version)"/g' $(dest)/lang/langDet.php
 
 clean:
-	rm -f $(cstimer) $(twisty) $(css) $(langJS) $(langPHP)
+	rm -f $(cstimer) $(cstimer_ext) $(css) $(langJS) $(langPHP)
 
 local: all
 	mkdir -p $(dest)/local/js $(dest)/local/css
 	php -d include_path=$(dest) $(dest)/timer.php | sed "s/.*manifest.*//g" > $(dest)/local/index.html
 	cp $(dest)/js/jquery.min.js $(dest)/local/js/jquery.min.js
 	cp $(dest)/js/cstimer.js $(dest)/local/js/cstimer.js
-	cp $(dest)/js/twisty.js $(dest)/local/js/twisty.js
+	cp $(dest)/js/cstimer_ext.js $(dest)/local/js/cstimer_ext.js
 	cp $(dest)/css/style.css $(dest)/local/css/style.css
 
-check: $(twistySrc) $(timerSrc)
-	@$(compile) --externs experiment/checkwrap.js $(src)/lang/en-us.js $(timerSrc) $(twistySrc) -O ADVANCED --checks-only --jscomp_off checkTypes
+check: $(timerExtSrc) $(timerSrc)
+	@$(compile) --externs experiment/checkwrap.js $(src)/lang/en-us.js $(timerSrc) $(timerExtSrc) -O ADVANCED --checks-only --jscomp_off checkTypes
 
-$(cstimer): $(twisty) $(timerSrc)
-	@echo $@
-	@$(compile) $(debugoff) $(timerSrc) --js_output_file $(cstimer)
+$(cstimer): $(timerSrc) $(timerExtSrc)
+	@echo $@ $(cstimer_ext)
+	@$(compileChunks)
+	@touch $(cstimer) $(cstimer_ext)
 
-$(twisty): $(twistySrc)
-	@echo $@
-	@$(compile) $(twistySrc) --js_output_file $(twisty)
+$(cstimer_ext): $(cstimer)
+	@test -f $@ || ($(compileChunks) && touch $(cstimer) $(cstimer_ext))
 
 $(cstimer_module): $(moduleSrc)
 	@echo $@
