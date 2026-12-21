@@ -286,7 +286,7 @@ var stackmat = execMain(function() {
 		new_state.leftHand = head == 'L' || head == 'A' || head == 'C';
 		new_state.rightHand = head == 'R' || head == 'A' || head == 'C';
 		new_state.running = (head != 'S' || stackmat_state.signalHeader == 'S') &&
-			(head == ' ' || is_time_inc);
+			(head == ' ' || (stackmat_state.on && is_time_inc));
 		new_state.signalHeader = head;
 		new_state.unknownRunning = !stackmat_state.on;
 		new_state.noise = Math.min(1, distortionStat) || 0;
