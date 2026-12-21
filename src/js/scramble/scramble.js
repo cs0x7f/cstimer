@@ -500,6 +500,7 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 	var inputScrambleGen = (function() {
 
 		var inputScramble = [];
+		var restored = false;
 		var inputDiv;
 		var inputText;
 		var puzzleSelect;
@@ -519,11 +520,34 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 			puzzleSelect.val('333');
 		}
 
+		// keep the queue and the scramble on screen across page reloads
+		function save(cur) {
+			if (cur || inputScramble.length != 0) {
+				localStorage['inputScr'] = JSON.stringify([cur].concat(inputScramble));
+			} else {
+				delete localStorage['inputScr'];
+			}
+		}
+
+		function restore() {
+			restored = true;
+			try {
+				var saved = JSON.parse(localStorage['inputScr'] || '[]');
+				if ($.isArray(saved) && inputScramble.length == 0) {
+					inputScramble = saved;
+				}
+			} catch (e) {}
+		}
+
 		function next() {
+			if (!restored) {
+				restore();
+			}
 			var ret = null;
 			while (!ret && inputScramble.length != 0) {
 				ret = inputScramble.shift();
 			}
+			save(ret);
 			if (ret) {
 				return ret;
 			}
@@ -537,6 +561,11 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 
 		function clear() {
 			inputScramble = [];
+			// clear() also runs during page start-up, before the saved scramble type applies:
+			// only forget the saved queue once input mode has been in use on this page
+			if (restored) {
+				save(null);
+			}
 		}
 
 		function inputOK() {
