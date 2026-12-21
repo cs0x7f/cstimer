@@ -534,9 +534,9 @@ var caseStat = execMain(function() {
 		$('<th>').addClass('click').attr('data-sort-column', 8).append(titleStr[3])
 	);
 	var steps = {
-		cf4op_PLL: { method: 'cf4op', step: 'PLL', type: 'pll', stage: 0, start: 0, end: 21 },
-		cf4op_OLL: { method: 'cf4op', step: 'OLL', type: 'oll', stage: 1, start: 1, end: 58 },
-		cf3zb_ZBLL: { method: 'cf3zb', step: 'ZBLL', type: 'zbll', stage: 0, start: 0, end: 493 }
+		cf4op_PLL: { method: 'cf4op', step: 'PLL', type: 'pll', stage: 0 },
+		cf4op_OLL: { method: 'cf4op', step: 'OLL', type: 'oll', stage: 1 },
+		cf3zb_ZBLL: { method: 'cf3zb', step: 'ZBLL', type: 'zbll', stage: 0 }
 	};
 
 	function update() {
@@ -568,7 +568,7 @@ var caseStat = execMain(function() {
 		table.empty().append(tableTh.reclk(procHeaderClick));
 
 		var maxSubt = 0;
-		for (var i = cfg.start; i < cfg.end; i++) {
+		for (var i = 0; i < names.length; i++) {
 			if (!caseCnts[i]) {
 				continue;
 			}
@@ -576,7 +576,7 @@ var caseStat = execMain(function() {
 		}
 
 		var trdata = [];
-		for (var i = cfg.start; i < cfg.end; i++) {
+		for (var i = 0; i < names.length; i++) {
 			if (!caseCnts[i]) {
 				continue;
 			}

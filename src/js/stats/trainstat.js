@@ -71,7 +71,7 @@ var trainStat = execMain(function() {
 		table.empty().append(tableTh);
 
 		var maxSubt = 0;
-		for (var i = cfg.start; i < cfg.end; i++) {
+		for (var i = 0; i < names.length; i++) {
 			if (!caseCnts[i]) {
 				continue;
 			}
@@ -89,7 +89,7 @@ var trainStat = execMain(function() {
 		}
 
 		var barClasses = ['', 'sty2'];
-		for (var i = cfg.start; i < cfg.end; i++) {
+		for (var i = 0; i < names.length; i++) {
 			if (!caseCnts[i]) {
 				continue;
 			}
@@ -138,11 +138,12 @@ var trainStat = execMain(function() {
 	}
 
 	var methodCfgs = {
-		PLL: { type: 'pll', start: 0, end: 21 },
-		OLL: { type: 'oll', start: 1, end: 58 },
-		COLL: { type: 'coll', start: 0, end: 40 },
-		ZBLL: { type: 'zbll', start: 0, end: 493 },
-		CLL: { type: '222eg0', start: 0, end: 40 }
+		PLL: { type: 'pll' },
+		OLL: { type: 'oll' },
+		COLL: { type: 'coll' },
+		ZBLL: { type: 'zbll' },
+		EG0: { type: '222eg0' },
+		CLL: { type: 'cll' }
 	};
 	var methodByType = {};
 	for (var key in methodCfgs) {
@@ -160,7 +161,7 @@ var trainStat = execMain(function() {
 		stats.regUtil('trainstat', update);
 		kernel.regListener('trainstat', 'property', procSignal, /^scrType$/);
 		methodSelect.append('<option value="AUTO">' + TOOLS_TRAINSTAT_AUTO + '</option>');
-		var methods = ['PLL', 'OLL', 'COLL', 'ZBLL', 'CLL'];
+		var methods = ['PLL', 'OLL', 'COLL', 'ZBLL', 'EG0', 'CLL'];
 		for (var i = 0; i < methods.length; i++) {
 			methodSelect.append('<option value="' + methods[i] + '">' + methods[i] + '</option>');
 			stats.regExtraInfo('scramcase_' + methods[i], calcCaseExtra.bind(null, methods[i]));
