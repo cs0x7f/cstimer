@@ -285,8 +285,11 @@ var stackmat = execMain(function() {
 		new_state.greenLight = head == 'A';
 		new_state.leftHand = head == 'L' || head == 'A' || head == 'C';
 		new_state.rightHand = head == 'R' || head == 'A' || head == 'C';
+		// a rising time only means "running" if the previous packet was real: right after
+		// connecting (e.g. a page reload) the previous time is a placeholder 0, so a timer still
+		// showing its last result would otherwise look like it started, then log that result again
 		new_state.running = (head != 'S' || stackmat_state.signalHeader == 'S') &&
-			(head == ' ' || is_time_inc);
+			(head == ' ' || (stackmat_state.on && is_time_inc));
 		new_state.signalHeader = head;
 		new_state.unknownRunning = !stackmat_state.on;
 		new_state.noise = Math.min(1, distortionStat) || 0;
