@@ -2770,7 +2770,7 @@ var scramble_444 = (function(Cnk, circle) {
 
 
 	var ppllprobs = mathlib.idxArray(ppll_map, 2);
-	var ppllfilter = mathlib.idxArray(ppll_map, 3);
+	var ppllnames = mathlib.idxArray(ppll_map, 3);
 
 	function getPPLLScramble(type, length, cases, neut) {
 		var c = ppll_map[scrMgr.fixCase(cases, ppllprobs)];
@@ -2873,7 +2873,7 @@ var scramble_444 = (function(Cnk, circle) {
 
 		var llParam = [uFace + side4, arrows4];
 		if (!canvas) {
-			return llParam.concat([ppllfilter[cases]]);
+			return llParam.concat([ppllnames[cases]]);
 		}
 		image.llImage.drawImage(llParam[0], llParam[1], canvas);
 	}
@@ -2964,7 +2964,7 @@ var scramble_444 = (function(Cnk, circle) {
 	];
 
 	var pollprobs = mathlib.idxArray(poll_map, 3);
-	var pollfilter = mathlib.idxArray(poll_map, 4);
+	var pollnames = mathlib.idxArray(poll_map, 4);
 
 	function getPOLLScramble(type, length, cases, neut) {
 		var c = poll_map[scrMgr.fixCase(cases, pollprobs)];
@@ -3055,7 +3055,7 @@ var scramble_444 = (function(Cnk, circle) {
 
 		var llParam = [face.join(''), null];
 		if (!canvas) {
-			return llParam.concat([pollfilter[cases]]);
+			return llParam.concat([pollnames[cases]]);
 		}
 		image.llImage.drawImage(llParam[0], llParam[1], canvas);
 	}
@@ -3072,8 +3072,8 @@ var scramble_444 = (function(Cnk, circle) {
 		('444ud3c', getYauUD3CScramble)
 		('444rlda', getHoyaRLDAScramble)
 		('444rlca', getHoyaRLCAScramble)
-		('444ppll', getPPLLScramble, [ppllfilter, ppllprobs, getPPLLImage])
-		('444poll', getPOLLScramble, [pollfilter, pollprobs, getPOLLImage])
+		('444ppll', getPPLLScramble, [ppllnames, ppllprobs, getPPLLImage])
+		('444poll', getPOLLScramble, [pollnames, pollprobs, getPOLLImage])
 	;
 
 	return {

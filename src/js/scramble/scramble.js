@@ -40,14 +40,14 @@ var scrMgr = (function(rn, rndEl) {
 	};
 
 	/**
-	 *  {type: func(idx) {return [filter, probs, imgGen, ident][idx])
+	 *  {type: func(idx) {return [names, probs, imgGen, ident][idx])
 	 */
 	var extra = {};
 
 	/**
-	 *	filter_and_probs: [[str1, ..., strN], [prob1, ..., probN], imgGen, ident]
+	 *	names_and_probs: [[str1, ..., strN], [prob1, ..., probN], imgGen, ident]
 	 */
-	function regScrambler(type, callback, filter_and_probs) {
+	function regScrambler(type, callback, names_and_probs) {
 		DEBUG && console.log('[regscr]', type);
 		if ($.isArray(type)) {
 			for (var i = 0; i < type.length; i++) {
@@ -55,10 +55,10 @@ var scrMgr = (function(rn, rndEl) {
 			}
 		} else {
 			scramblers[type] = callback;
-			if ($.isArray(filter_and_probs)) {
-				extra[type] = function(ret, idx) { return ret[idx]; }.bind(null, filter_and_probs);
-			} else if (filter_and_probs) {
-				extra[type] = filter_and_probs;
+			if ($.isArray(names_and_probs)) {
+				extra[type] = function(ret, idx) { return ret[idx]; }.bind(null, names_and_probs);
+			} else if (names_and_probs) {
+				extra[type] = names_and_probs;
 			}
 		}
 		if (type == '333') {
@@ -68,7 +68,7 @@ var scrMgr = (function(rn, rndEl) {
 	}
 
 	/**
-	 *	return extra info for specific type, idx: 0 => filter, 1 => probs, 2 => imgGen, 3 => ident
+	 *	return extra info for specific type, idx: 0 => names, 1 => probs, 2 => imgGen, 3 => ident
 	 */
 	function getExtra(type, idx) {
 		if (!(type in extra)) {
@@ -120,7 +120,7 @@ var scrMgr = (function(rn, rndEl) {
 			return filter.slice();
 		}
 		var valids = [];
-		for (var i = 0; i < filter.length; i++) {
+		for (var i = 0; i < probs.length; i++) {
 			valids.push(i);
 			if (!filter[i]) {
 				ret[i] = 0;
@@ -592,10 +592,12 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 		} else {
 			scrHelp.hide();
 		}
-		scrFlt = JSON.parse(kernel.getProp('scrFlt', JSON.stringify([curType, getExtra(curType, 0)])));
+		var curProbs = getExtra(curType, 1);
+		var defaultFlt = getExtra(curType, 0) && curProbs && mathlib.valuedArray(curProbs.length, 1);
+		scrFlt = JSON.parse(kernel.getProp('scrFlt', JSON.stringify([curType, defaultFlt])));
 		scrOpt[0].disabled = scrLen[0].disabled && !getExtra(curType, 0);
 		if (scrFlt[0] != curType) {
-			scrFlt = [curType, getExtra(curType, 0) && mathlib.valuedArray(getExtra(curType, 0).length, 1)];
+			scrFlt = [curType, defaultFlt];
 			kernel.setProp('scrFlt', JSON.stringify(scrFlt), 'session');
 		}
 	}
@@ -611,6 +613,10 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 		var chkLabelList = [];
 		var modified = false;
 		var data = getExtra(type, 0);
+		var probs = getExtra(type, 1);
+		if (data && probs && data.length > probs.length) {
+			data = data.slice(0, probs.length);
+		}
 		if (data) {
 			var imgGen = getExtra(type, 2);
 			var curData = data;
@@ -716,7 +722,7 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 		function procDialog() {
 			var data = getExtra(type, 0);
 			if (data) {
-				data = mathlib.valuedArray(data.length, 1);
+				data = mathlib.valuedArray(chkBoxList.length, 1);
 				var hasVal = false;
 				for (var i = 0; i < chkBoxList.length; i++) {
 					if (!chkBoxList[i][0].checked) {

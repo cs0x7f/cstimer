@@ -53,7 +53,7 @@ var scramble_222 = (function(rn) {
 
 	var egprobs = [1, 2, 4, 4, 4, 4, 4, 4, 1, 2, 4, 4, 4, 4, 4, 4, 1, 2, 4, 4, 4, 4, 4, 4, 1, 2, 4, 4, 4, 4, 4, 4, 1, 2, 4, 4, 4, 4, 4, 4, 1, 2, 4, 4, 4, 4, 4, 4];
 	var egmap = [0, 17, 5, 14, 8, 1, 2, 4];
-	var egfilter = ['EG0-O', 'EG0-H', 'EG0-L', 'EG0-Pi', 'EG0-S', 'EG0-T', 'EG0-U', 'EG0-aS', 'EG1B-O', 'EG1B-H', 'EG1B-L', 'EG1B-Pi', 'EG1B-S', 'EG1B-T', 'EG1B-U', 'EG1B-aS', 'EG1L-O', 'EG1L-H', 'EG1L-L', 'EG1L-Pi', 'EG1L-S', 'EG1L-T', 'EG1L-U', 'EG1L-aS', 'EG1F-O', 'EG1F-H', 'EG1F-L', 'EG1F-Pi', 'EG1F-S', 'EG1F-T', 'EG1F-U', 'EG1F-aS', 'EG1R-O', 'EG1R-H', 'EG1R-L', 'EG1R-Pi', 'EG1R-S', 'EG1R-T', 'EG1R-U', 'EG1R-aS', 'EG2-O', 'EG2-H', 'EG2-L', 'EG2-Pi', 'EG2-S', 'EG2-T', 'EG2-U', 'EG2-aS'];
+	var egnames = ['EG0-O', 'EG0-H', 'EG0-L', 'EG0-Pi', 'EG0-S', 'EG0-T', 'EG0-U', 'EG0-aS', 'EG1B-O', 'EG1B-H', 'EG1B-L', 'EG1B-Pi', 'EG1B-S', 'EG1B-T', 'EG1B-U', 'EG1B-aS', 'EG1L-O', 'EG1L-H', 'EG1L-L', 'EG1L-Pi', 'EG1L-S', 'EG1L-T', 'EG1L-U', 'EG1L-aS', 'EG1F-O', 'EG1F-H', 'EG1F-L', 'EG1F-Pi', 'EG1F-S', 'EG1F-T', 'EG1F-U', 'EG1F-aS', 'EG1R-O', 'EG1R-H', 'EG1R-L', 'EG1R-Pi', 'EG1R-S', 'EG1R-T', 'EG1R-U', 'EG1R-aS', 'EG2-O', 'EG2-H', 'EG2-L', 'EG2-Pi', 'EG2-S', 'EG2-T', 'EG2-U', 'EG2-aS'];
 	var egperms = [
 		[4, 5, 6],
 		[4, 6, 5],
@@ -103,7 +103,10 @@ var scramble_222 = (function(rn) {
 		[0x0312, 0x1011, 4, 'aS-3'],
 		[0x3012, 0x1011, 4, 'aS-4'],
 		[0x2310, 0x1011, 4, 'aS-5'],
-		[0x2013, 0x1011, 4, 'aS-6']
+		[0x2013, 0x1011, 4, 'aS-6'],
+		[0x0312, 0x0000, 4, 'O-Adj'],
+		[0x1032, 0x0000, 1, 'O-Diag'],
+		[0x3210, 0x0000, 1, 'O-AUF']
 	];
 
 	var tcllp_map = [
@@ -301,16 +304,16 @@ var scramble_222 = (function(rn) {
 		[0x21222, 'LS9-Pinwheel Poser']
 	];
 
-	var egllprobs = mathlib.idxArray(egll_map, 2);
-	var egllfilter = mathlib.idxArray(egll_map, 3);
+	var egllprobs = mathlib.idxArray(egll_map, 2).slice(0, -1);
+	var egllnames = mathlib.idxArray(egll_map, 3);
 	var tcllpprobs = mathlib.idxArray(tcllp_map, 2);
-	var tcllpfilter = mathlib.idxArray(tcllp_map, 3);
+	var tcllpnames = mathlib.idxArray(tcllp_map, 3);
 	var tcllnprobs = mathlib.idxArray(tclln_map, 2);
-	var tcllnfilter = mathlib.idxArray(tclln_map, 3);
+	var tcllnnames = mathlib.idxArray(tclln_map, 3);
 	var tcllprobs = mathlib.idxArray(tcll_map, 2);
-	var tcllfilter = mathlib.idxArray(tcll_map, 3);
+	var tcllnames = mathlib.idxArray(tcll_map, 3);
 	var lsallprobs = mathlib.valuedArray(lsall_map.length, 1);
-	var lsallfilter = mathlib.idxArray(lsall_map, 1);
+	var lsallnames = mathlib.idxArray(lsall_map, 1);
 
 	function getLLScramble(type, length, cases) {
 		var llcase = 0;
@@ -374,7 +377,7 @@ var scramble_222 = (function(rn) {
 		return solv.toStr(solv.search([perm, ori], 9).reverse(), "URF", "'2 ");
 	}
 
-	function getLLImage(type, ll_map, llfilter, cases, canvas) {
+	function getLLImage(type, ll_map, llnames, cases, canvas) {
 		var llcase = ll_map[cases];
 		var llface = [];
 		for (var i = 0; i < 4; i++) {
@@ -396,7 +399,7 @@ var scramble_222 = (function(rn) {
 		}
 		llface = llface.join('');
 		if (!canvas) {
-			return [llface, null, llfilter[cases]];
+			return [llface, null, llnames[cases]];
 		}
 		image.llImage.drawImage(llface, null, canvas);
 	}
@@ -413,8 +416,8 @@ var scramble_222 = (function(rn) {
 		if (!c2LLMask) {
 			c2LLMask = cubeutil.toEqus("---------------R-R------F-FD-D---D-D------L-L------B-B");
 		}
-		cubeutil.buildCasePatterns(c2LLPattern, 40, function(i) {
-			return getLLImage('all', egll_map, egllfilter, i)[0];
+		cubeutil.buildCasePatterns(c2LLPattern, egll_map.length, function(i) {
+			return getLLImage('all', egll_map, egllnames, i)[0];
 		}, cllPattern);
 		return cubeutil.searchCaseByPattern(facelet, c2LLMask, cllPattern);
 	}
@@ -459,16 +462,16 @@ var scramble_222 = (function(rn) {
 	}
 
 	scrMgr.reg(['222o', '222so', '222nb', '222easy'], getScramble)
-		('222eg0', getLLScramble, [egllfilter, egllprobs, getLLImage.bind(null, 'all', egll_map, egllfilter), identC2CLL])
-		('222eg1', getLLScramble, [egllfilter, egllprobs, getLLImage.bind(null, 'all', egll_map, egllfilter)])
-		('222eg2', getLLScramble, [egllfilter, egllprobs, getLLImage.bind(null, 'all', egll_map, egllfilter)])
-		('222tcp', getLLScramble, [tcllpfilter, tcllpprobs, getLLImage.bind(null, 'all', tcllp_map, tcllpfilter)])
-		('222tcn', getLLScramble, [tcllnfilter, tcllnprobs, getLLImage.bind(null, 'all', tclln_map, tcllnfilter)])
-		('222tc', getLLScramble, [tcllfilter, tcllprobs, getLLImage.bind(null, 'ori', tcll_map, tcllfilter)])
-		('222lsall', getLLScramble, [lsallfilter, lsallprobs, getLLImage.bind(null, 'ls', lsall_map, lsallfilter)])
-		('222eg', getScramble, [egfilter, egprobs]);
+		('222eg0', getLLScramble, [egllnames, egllprobs, getLLImage.bind(null, 'all', egll_map, egllnames), identC2CLL])
+		('222eg1', getLLScramble, [egllnames, egllprobs, getLLImage.bind(null, 'all', egll_map, egllnames)])
+		('222eg2', getLLScramble, [egllnames, egllprobs, getLLImage.bind(null, 'all', egll_map, egllnames)])
+		('222tcp', getLLScramble, [tcllpnames, tcllpprobs, getLLImage.bind(null, 'all', tcllp_map, tcllpnames)])
+		('222tcn', getLLScramble, [tcllnnames, tcllnprobs, getLLImage.bind(null, 'all', tclln_map, tcllnnames)])
+		('222tc', getLLScramble, [tcllnames, tcllprobs, getLLImage.bind(null, 'ori', tcll_map, tcllnames)])
+		('222lsall', getLLScramble, [lsallnames, lsallprobs, getLLImage.bind(null, 'ls', lsall_map, lsallnames)])
+		('222eg', getScramble, [egnames, egprobs]);
 
 	return {
-		getEGLLImage: getLLImage.bind(null, false, egll_map, egllfilter)
+		getEGLLImage: getLLImage.bind(null, false, egll_map, egllnames)
 	}
 })(mathlib.rn);

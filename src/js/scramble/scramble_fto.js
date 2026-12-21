@@ -170,7 +170,7 @@
 
 	var l3t_map = genL3TMap();
 	var l3tprobs = mathlib.idxArray(l3t_map, 3);
-	var l3tfilter = mathlib.idxArray(l3t_map, 4);
+	var l3tnames = mathlib.idxArray(l3t_map, 4);
 
 	function genTCPMap() {
 		var ret = [];
@@ -193,7 +193,7 @@
 
 	var tcp_map = genTCPMap();
 	var tcpprobs = mathlib.idxArray(tcp_map, 2);
-	var tcpfilter = mathlib.idxArray(tcp_map, 3);
+	var tcpnames = mathlib.idxArray(tcp_map, 3);
 	var tcp_l3t = mathlib.idxArray(tcp_map, 4);
 
 	function getAnyState(_ep, _cp, _co, _uf, _rl, auf) {
@@ -258,9 +258,9 @@
 
 
 	scrMgr.reg('ftoso', getAnyScramble.bind(null, epf, cpf, cof, uff, rlf, false))
-		('ftol3t', getL3TScramble, [l3tfilter, l3tprobs, getL3TImage])
+		('ftol3t', getL3TScramble, [l3tnames, l3tprobs, getL3TImage])
 		('ftol4t', getL4TScramble)
-		('ftotcp', getTCPScramble, [tcpfilter, tcpprobs, getTCPImage])
+		('ftotcp', getTCPScramble, [tcpnames, tcpprobs, getTCPImage])
 		('ftoedge', getAnyScramble.bind(null, epf, cp0, co0, uf0, rl0, false))
 		('ftocent', getAnyScramble.bind(null, ep0, cp0, co0, uff, rlf, false))
 		('ftocorn', getAnyScramble.bind(null, ep0, cpf, cof, uf0, rl0, false));

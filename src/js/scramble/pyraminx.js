@@ -142,12 +142,8 @@
 		[58, 1, 'DFlip-4', 'GRRGLLGFFGGD']
 	];
 
-	var l4eprobs = [];
-	var l4efilter = [];
-	for (var i = 0; i < l4e_map.length; i++) {
-		l4eprobs.push(l4e_map[i][1]);
-		l4efilter.push(l4e_map[i][2]);
-	}
+	var l4eprobs = mathlib.idxArray(l4e_map, 1);
+	var l4enames = mathlib.idxArray(l4e_map, 2);
 
 	// scramble to [perm, ori] with random AUFs on both sides and random tips
 	function getAUFScramble(perm, ori) {
@@ -182,12 +178,8 @@
 		[0, 0, 'WO',      'FFFRRRLLL'],
 		[1, 0, 'Nutella', 'FFFLRRLLR']
 	];
-	var topprobs = [];
-	var topfilter = [];
-	for (var i = 0; i < top_map.length; i++) {
-		topprobs.push(1);
-		topfilter.push(top_map[i][2]);
-	}
+	var topprobs = mathlib.valuedArray(top_map.length, 1);
+	var topnames = mathlib.idxArray(top_map, 2);
 	var bottom_idx = [2, 4, 5];
 
 	function getTopScramble(type, length, cases) {
@@ -247,8 +239,8 @@
 		return sol;
 	}
 	scrMgr.reg(['pyro', 'pyrso', 'pyrnb', 'pyr4c'], getScramble)
-		('pyrl4e', getL4EScramble, [l4efilter, l4eprobs, getL4EImage])
-		('pyrtop', getTopScramble, [topfilter, topprobs, getTopImage]);
+		('pyrl4e', getL4EScramble, [l4enames, l4eprobs, getL4EImage])
+		('pyrtop', getTopScramble, [topnames, topprobs, getTopImage]);
 })();
 
 var mpyr = (function() {
