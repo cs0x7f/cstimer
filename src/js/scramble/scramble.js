@@ -753,7 +753,11 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 
 	function procSignal(signal, value) {
 		if (signal == 'time') {
-			if (isEn) {
+			if (isEn && isDisplayLast && scramble) {
+				// the solve used the previous scramble (via "last"), so go back to the
+				// current one instead of generating a new scramble over it
+				procNextClick();
+			} else if (isEn) {
 				genScramble();
 			} else {
 				sdiv.empty();
