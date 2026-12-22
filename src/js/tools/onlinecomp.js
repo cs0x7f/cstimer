@@ -134,7 +134,7 @@ var onlinecomp = execMain(function() {
 			alert(EXPORT_INVID);
 			return false;
 		}
-		localStorage['locData'] = JSON.stringify({ id: exportFunc.getDataId('locData', 'id'), compid: compid });
+		$.setStorage('locData', { id: exportFunc.getDataId('locData', 'id'), compid: compid });
 		updateAccountDiv();
 		return compid;
 	}

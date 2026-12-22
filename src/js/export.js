@@ -45,7 +45,7 @@ var exportFunc = execMain(function() {
 
 	function updateExpString() {
 		return storage.exportAll().then(function(exportObj) {
-			exportObj['properties'] = mathlib.str2obj(localStorage['properties']);
+			exportObj['properties'] = $.getStorage('properties');
 			expString = JSON.stringify(exportObj);
 		});
 	}
@@ -86,16 +86,16 @@ var exportFunc = execMain(function() {
 			}
 		}).then(function() {
 			if ('properties' in data) {
-				var devData = localStorage['devData'] || '{}';
-				var wcaData = localStorage['wcaData'] || '{}';
-				var gglData = localStorage['gglData'] || '{}';
-				var locData = localStorage['locData'] || '{}';
+				var devData = $.getStorage('devData', '{}', true);
+				var wcaData = $.getStorage('wcaData', '{}', true);
+				var gglData = $.getStorage('gglData', '{}', true);
+				var locData = $.getStorage('locData', '{}', true);
 				localStorage.clear();
-				localStorage['devData'] = devData;
-				localStorage['wcaData'] = wcaData;
-				localStorage['gglData'] = gglData;
-				localStorage['locData'] = locData;
-				localStorage['properties'] = mathlib.obj2str(data['properties']);
+				$.setStorage('devData', devData, true);
+				$.setStorage('wcaData', wcaData, true);
+				$.setStorage('gglData', gglData, true);
+				$.setStorage('locData', locData, true);
+				$.setStorage('properties', mathlib.obj2str(data['properties']), true);
 				kernel.loadProp();
 			}
 			storage.importAll(data).then(function() {
@@ -116,11 +116,7 @@ var exportFunc = execMain(function() {
 	}
 
 	function getDataId(key1, key2) {
-		try {
-			return JSON.parse(localStorage[key1])[key2] || '';
-		} catch (err) {
-			return '';
-		}
+		return ($.getStorage(key1, {}) || {})[key2] || '';
 	}
 
 	function getId(e) {
@@ -132,7 +128,7 @@ var exportFunc = execMain(function() {
 			if (id == null) {
 				return;
 			}
-			localStorage['locData'] = JSON.stringify({ id: id, compid: getDataId('locData', 'compid') });
+			$.setStorage('locData', { id: id, compid: getDataId('locData', 'compid') });
 			kernel.pushSignal('export', ['account', 'locData']);
 		}
 		if (!isValidId(id)) {
@@ -148,7 +144,7 @@ var exportFunc = execMain(function() {
 		return storage.exportAll().then(function(exportObj) {
 			var slices = {};
 			var baseObj = {};
-			baseObj['properties'] = mathlib.str2obj(localStorage['properties']);
+			baseObj['properties'] = $.getStorage('properties');
 			var keys = [];
 			for (var key in exportObj) {
 				keys.push(key);
@@ -536,7 +532,7 @@ var exportFunc = execMain(function() {
 	}
 
 	function exportProperties() {
-		var data = JSON.parse(localStorage['properties']);
+		var data = $.getStorage('properties', {});
 		var expOpt = {};
 		for (var key in data) {
 			if (!key.startsWith('session')) {
@@ -547,22 +543,22 @@ var exportFunc = execMain(function() {
 		if (!newOpt) {
 			return false;
 		}
-		data = JSON.parse(localStorage['properties']);
+		data = $.getStorage('properties', {});
 		for (var key in data) {
 			if (key.startsWith('session')) {
 				newOpt[key] = data[key];
 			}
 		}
-		localStorage['properties'] = mathlib.obj2str(newOpt);
+		$.setStorage('properties', newOpt);
 		location.reload();
 		return false;
 	}
 
 	function exportAccounts() {
 		var expOpt = {
-			'wcaData': localStorage['wcaData'],
-			'gglData': localStorage['gglData'],
-			'locData': localStorage['locData']
+			'wcaData': $.getStorage('wcaData', undefined, true),
+			'gglData': $.getStorage('gglData', undefined, true),
+			'locData': $.getStorage('locData', undefined, true)
 		};
 		var newOpt = exportByPrompt(expOpt);
 		if (!newOpt) {
@@ -570,7 +566,7 @@ var exportFunc = execMain(function() {
 		}
 		for (var key in expOpt) {
 			if (newOpt[key]) {
-				localStorage[key] = newOpt[key];
+				$.setStorage(key, newOpt[key], true);
 				kernel.pushSignal('export', ['account', key]);
 			}
 		}
@@ -579,7 +575,7 @@ var exportFunc = execMain(function() {
 	}
 
 	function updateUserInfoFromWCA() {
-		var wcaData = JSON.parse(localStorage['wcaData'] || '{}');
+		var wcaData = $.getStorage('wcaData', {}) || {};
 		wcaDataTr.unbind('click');
 		inServWCA.unbind('click').removeClass('click');
 		outServWCA.unbind('click').removeClass('click');
@@ -598,7 +594,7 @@ var exportFunc = execMain(function() {
 	}
 
 	function updateUserInfoFromGGL() {
-		var gglData = JSON.parse(localStorage['gglData'] || '{}');
+		var gglData = $.getStorage('gglData', {}) || {};
 		gglDataTr.unbind('click');
 		inServGGL.unbind('click').removeClass('click').html(EXPORT_FROMSERV + ' (Google)');
 		outServGGL.unbind('click').removeClass('click').html(EXPORT_TOSERV + ' (Google)');
@@ -626,7 +622,7 @@ var exportFunc = execMain(function() {
 		if (cfm && !$.confirm(EXPORT_LOGOUTCFM)) {
 			return;
 		}
-		delete localStorage['wcaData'];
+		$.setStorage('wcaData', undefined);
 		kernel.pushSignal('export', ['account', 'wcaData']);
 	}
 
@@ -634,7 +630,7 @@ var exportFunc = execMain(function() {
 		if (cfm && !$.confirm(EXPORT_LOGOUTCFM)) {
 			return;
 		}
-		delete localStorage['gglData'];
+		$.setStorage('gglData', undefined);
 		kernel.pushSignal('export', ['account', 'gglData']);
 	}
 
@@ -651,7 +647,7 @@ var exportFunc = execMain(function() {
 						kernel.setProp('atexpa', 'a');
 						return;
 					}
-					localStorage['locData'] = JSON.stringify({ id: id, compid: getDataId('locData', 'compid') });
+					$.setStorage('locData', { id: id, compid: getDataId('locData', 'compid') });
 					kernel.pushSignal('export', ['account', 'locData']);
 				}
 			} else if (value[1] == 'wca') {
@@ -803,7 +799,7 @@ var exportFunc = execMain(function() {
 				'code': $.urlParam('code')
 			}, function(val) {
 				if ('access_token' in val) {
-					localStorage['wcaData'] = JSON.stringify(val);
+					$.setStorage('wcaData', val);
 					kernel.pushSignal('export', ['account', 'wcaData']);
 				} else {
 					$.alert(EXPORT_ERROR);
@@ -829,7 +825,7 @@ var exportFunc = execMain(function() {
 				'access_token': access_token
 			}, function(val) {
 				if ('user' in val) {
-					localStorage['gglData'] = JSON.stringify({
+					$.setStorage('gglData', {
 						'access_token': access_token,
 						'ggl_me': val['user']
 					});

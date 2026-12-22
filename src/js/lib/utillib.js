@@ -339,6 +339,27 @@ const DEBUG = ISCSTIMER && (isInWorker ? DEBUGWK : (DEBUGM && !!$.urlParam('debu
 var DEBUGBL = false; // for debugging bluetooth
 
 (function() {
+	$.getStorage = function(key, def, raw) {
+		try {
+			var val = localStorage[key];
+			return val == undefined ? def : raw ? val : JSON.parse(val);
+		} catch (err) {
+			return def;
+		}
+	};
+
+	$.setStorage = function(key, val, raw) {
+		try {
+			if (val === undefined) {
+				delete localStorage[key];
+			} else {
+				localStorage[key] = raw ? val : JSON.stringify(val);
+			}
+		} catch (err) {
+			console.warn('Failed to write localStorage key:', key, err);
+		}
+	};
+
 	$.svg = (function() {
 		function SVG(width, height) {
 			this.elems = [];

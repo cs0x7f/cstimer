@@ -367,12 +367,12 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 	}
 
 	function saveCachedScramble(detailType, scramble) {
-		var cachedScr = JSON.parse(localStorage['cachedScr'] || null) || {};
+		var cachedScr = $.getStorage('cachedScr', {}) || {};
 		if ($.isArray(cachedScr)) {
 			cachedScr = {};
 		}
 		cachedScr[detailType] = scramble;
-		localStorage['cachedScr'] = JSON.stringify(cachedScr);
+		$.setStorage('cachedScr', cachedScr);
 		cacheTid = 0;
 	}
 
@@ -381,7 +381,7 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 			return;
 		}
 		var forceCached = ['["444wca",40,null]'];
-		var cachedScr = JSON.parse(localStorage['cachedScr'] || null) || {};
+		var cachedScr = $.getStorage('cachedScr', {}) || {};
 		if ($.isArray(cachedScr)) {
 			cachedScr = {};
 		}
@@ -414,12 +414,12 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 		}
 
 		if (realType in scramblers) {
-			var cachedScr = JSON.parse(localStorage['cachedScr'] || null) || {};
+			var cachedScr = $.getStorage('cachedScr', {}) || {};
 			var detailType = JSON.stringify([realType, len, scrFlt[1], neutLevel]);
 			if (enableCache && detailType in cachedScr && !realType.startsWith('nocache_')) {
 				scramble = cachedScr[detailType];
 				delete cachedScr[detailType];
-				localStorage['cachedScr'] = JSON.stringify(cachedScr);
+				$.setStorage('cachedScr', cachedScr);
 			} else {
 				scramble = scramblers[realType](realType, len, rndState(scrFlt[1], getExtra(realType, 1)), neutLevel, scrFlt[1]);
 			}
@@ -499,7 +499,7 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 
 	var inputScrambleGen = (function() {
 
-		var inputScramble = [];
+		var inputScramble = null;
 		var inputDiv;
 		var inputText;
 		var puzzleSelect;
@@ -520,9 +520,20 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 		}
 
 		function next() {
+			if (inputScramble == null) {
+				inputScramble = $.getStorage('inputScr', []);
+				if (!$.isArray(inputScramble)) {
+					inputScramble = [];
+				}
+			}
 			var ret = null;
 			while (!ret && inputScramble.length != 0) {
 				ret = inputScramble.shift();
+			}
+			if (ret) {
+				$.setStorage('inputScr', [ret].concat(inputScramble));
+			} else {
+				$.setStorage('inputScr', undefined);
 			}
 			if (ret) {
 				return ret;
@@ -536,7 +547,10 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 		}
 
 		function clear() {
-			inputScramble = [];
+			if (inputScramble != null) {
+				inputScramble = [];
+				$.setStorage('inputScr', undefined);
+			}
 		}
 
 		function inputOK() {
