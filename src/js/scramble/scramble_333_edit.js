@@ -280,6 +280,7 @@ var scramble_333 = (function(getNPerm, setNPerm, getNParity, rn, rndEl) {
 		[0x2418, 1, 'ECP-41'],
 		[0x0408, 1, 'Solved-42']
 	];
+	var F2L_MASK = '----U--------RR-RR---FF-FF-DD-DDDDDD---LLLLLL---BBBBBB';
 	var f2lprobs = mathlib.idxArray(f2l_map, 1);
 	var f2lnames = mathlib.idxArray(f2l_map, 2);
 
@@ -312,24 +313,65 @@ var scramble_333 = (function(getNPerm, setNPerm, getNParity, rn, rndEl) {
 		return getAnyScramble(0xba9f7654ffff - 7 * ep, 0x000000000000, 0x765fffff - 0xb * cp, 0x000fffff - co * cp, neut, aufsuff);
 	}
 
-	function getF2LImage(piece0, stmap, stprobs, cases, canvas) {
-		var emap = [[5, 10], [7, 19], [3, -1], [1, -1], null, null, null, null, [23, 12]];
-		var cmap = [[8, 20, 9], [6, -1, 18], [0, -1, -1], [2, 11, -1], [-1, 15, 26]];
-		var caze = stmap[scrMgr.fixCase(cases, stprobs)][0];
-		var ep = emap[caze & 0xf];
-		var eo = caze >> 4 & 1;
-		var cp = cmap[caze >> 8 & 0xf];
+	function getF2LMask(piece0, caze) {
+		var cpIdx = caze >> 8 & 0xf;
 		var co = caze >> 12 & 3;
-		var pieces = piece0.split('');
-		for (var i1 = 0; i1 < 3; i1++) {
-			if (i1 < 2 && ep[i1] >= 0) {
-				pieces[ep[i1]] = 'BR'.charAt(eo ^ i1);
-			}
-			if (cp[i1] >= 0) {
-				pieces[cp[i1]] = 'URB'.charAt((co + 3 + i1) % 3);
+		var epIdx = caze & 0xf;
+		var eo = caze >> 4 & 1;
+		var mask = (piece0 + F2L_MASK.slice(27)).split('');
+		var cFacelet = mathlib.CubieCube.cFacelet;
+		var eFacelet = mathlib.CubieCube.eFacelet;
+		var colors = 'URFDLB';
+		for (var i = 0; i < 3; i++) {
+			mask[cFacelet[cpIdx][(i + co) % 3]] =
+				colors.charAt(~~(cFacelet[4][i] / 9));
+		}
+		for (var i = 0; i < 2; i++) {
+			mask[eFacelet[epIdx][(i + eo) % 2]] =
+				colors.charAt(~~(eFacelet[8][i] / 9));
+		}
+		return mask.join('');
+	}
+
+	function getF2LImage(piece0, stmap, stprobs, cases, canvas) {
+		var row = stmap[scrMgr.fixCase(cases, stprobs)];
+		var mask = getF2LMask(piece0, row[0]);
+		if (!canvas) {
+			return [mask, null, row[2]];
+		}
+		var visible = [];
+		for (var i = 0; i < 27; i++) {
+			var col = mask.charAt(i);
+			visible[i] = col == '-' ? 'G' : 'DRBULF'.charAt('URFDLB'.indexOf(col));
+		}
+		image.face3Image(visible.join(''), canvas);
+	}
+
+	var f2l3SlotsMask = cubeutil.toEqus(F2L_MASK);
+	var f2lPatterns = null;
+
+	function identF2L(type, input, opt) {
+		var facelet = cubeutil.getIdentFacelet(input, opt);
+		if (!facelet) {
+			return -2;
+		}
+		if (!f2lPatterns) {
+			f2lPatterns = [];
+			var uPerm = mathlib.CubieCube.moveCube[0].toPerm();
+			for (var i = 0; i < f2l_map.length; i++) {
+				var mask = getF2LMask(F2L_MASK.slice(0, 27), f2l_map[i][0]);
+				for (var k = 0; k < 4; k++) {
+					f2lPatterns.push(cubeutil.toEqus(mask));
+					var next = [];
+					for (var j = 0; j < 54; j++) {
+						next[j] = mask.charAt(uPerm[j]);
+					}
+					mask = next.join('');
+				}
 			}
 		}
-		image.face3Image(pieces.join(''), canvas);
+		var idx = cubeutil.searchCaseByPattern(facelet, f2l3SlotsMask, f2lPatterns);
+		return idx >> 2;
 	}
 
 	var wvls_map = [];
@@ -1144,14 +1186,14 @@ var scramble_333 = (function(getNPerm, setNPerm, getNParity, rn, rndEl) {
 		('corners', getCornerScramble)
 		('333custom', getCustomScramble, [customnames, customprobs])
 		('ll', getLLScramble)
-		('lsll2', getLSLLScramble, [f2lnames, f2lprobs, getF2LImage.bind(null, 'GGGGDGGGGGGGGRRGRRGGGBBGBBG', f2l_map, f2lprobs)])
+		('lsll2', getLSLLScramble, [f2lnames, f2lprobs, getF2LImage.bind(null, F2L_MASK.slice(0, 27), f2l_map, f2lprobs), identF2L])
 		('f2l', getF2LScramble)
 		('zbll', getZBLLScramble, [zbnames, zbprobs, getZBLLImage, identLL.bind(null, cubeutil.eollMask)])
 		('zbllx2', getZBLLx2Scramble, [zbnames, zbprobs, getZBLLImage])
 		('zzll', getZZLLScramble)
-		('zbls', getLSLLScramble, [f2lnames, f2lprobs, getF2LImage.bind(null, 'GGGGDGGGGGGGGRRGRRGGGBBGBBG', f2l_map, f2lprobs)])
+		('zbls', getLSLLScramble, [f2lnames, f2lprobs, getF2LImage.bind(null, F2L_MASK.slice(0, 27), f2l_map, f2lprobs)])
 		('ttll', getTTLLScramble, [ttllnames, ttllprobs, getTTLLImage])
-		('eols', getEOLSScramble, [eolsnames, eolsprobs, getF2LImage.bind(null, 'GDGDDDGDGGGGGRRGRRGGGBBDBBG', eols_map, eolsprobs)])
+		('eols', getEOLSScramble, [eolsnames, eolsprobs, getF2LImage.bind(null, '-U-UUU-U-----RR-RR---FFUFF-', eols_map, eolsprobs)])
 		('wvls', getWVLSScramble, [wvlsnames, wvlsprobs, getWVLSImage])
 		('vls', getVLSScramble, [vlsnames, vlsprobs, getVLSImage])
 		('lse', getLSEScramble)

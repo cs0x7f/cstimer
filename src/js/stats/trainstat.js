@@ -142,8 +142,11 @@ var trainStat = execMain(function() {
 		OLL: { type: 'oll' },
 		COLL: { type: 'coll' },
 		ZBLL: { type: 'zbll' },
-		EG0: { type: '222eg0' },
-		CLL: { type: 'cll' }
+		EG0: { type: '222eg0', label: 'EG0 (2x2)' },
+		CLL: { type: 'cll' },
+		L3T: { type: 'ftol3t', label: 'L3T (FTO)' },
+		TCP: { type: 'ftotcp', label: 'TCP (FTO)' },
+		F2L: { type: 'lsll2' }
 	};
 	var methodByType = {};
 	for (var key in methodCfgs) {
@@ -161,9 +164,9 @@ var trainStat = execMain(function() {
 		stats.regUtil('trainstat', update);
 		kernel.regListener('trainstat', 'property', procSignal, /^scrType$/);
 		methodSelect.append('<option value="AUTO">' + TOOLS_TRAINSTAT_AUTO + '</option>');
-		var methods = ['PLL', 'OLL', 'COLL', 'ZBLL', 'EG0', 'CLL'];
+		var methods = ['PLL', 'OLL', 'F2L', 'COLL', 'ZBLL', 'EG0', 'CLL', 'L3T', 'TCP'];
 		for (var i = 0; i < methods.length; i++) {
-			methodSelect.append('<option value="' + methods[i] + '">' + methods[i] + '</option>');
+			methodSelect.append('<option value="' + methods[i] + '">' + (methodCfgs[methods[i]].label || methods[i]) + '</option>');
 			stats.regExtraInfo('scramcase_' + methods[i], calcCaseExtra.bind(null, methods[i]));
 		}
 	});

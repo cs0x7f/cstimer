@@ -196,6 +196,14 @@
 	var tcpnames = mathlib.idxArray(tcp_map, 3);
 	var tcp_l3t = mathlib.idxArray(tcp_map, 4);
 
+	function applyAuf(fc, a, b) {
+		fc = ftosolver.FtoCubie.FtoMult(ftosolver.FtoCubie.symCube[a], fc, null);
+		for (var i = 0; i < b; i++) {
+			fc = ftosolver.FtoCubie.FtoMult(fc, ftosolver.FtoCubie.moveCube[0], null);
+		}
+		return ftosolver.FtoCubie.FtoMult(fc, ftosolver.FtoCubie.symCube[(3 - a) % 3], null);
+	}
+
 	function getAnyState(_ep, _cp, _co, _uf, _rl, auf) {
 		var ep = parseMask(_ep, 12);
 		var cp = parseMask(_cp, 6);
@@ -211,11 +219,7 @@
 		if (auf) {
 			var a = mathlib.rn(3);
 			var b = mathlib.rn(3);
-			cc = ftosolver.FtoCubie.FtoMult(ftosolver.FtoCubie.symCube[a], cc, null);
-			for (var i = 0; i < b; i++) {
-				cc = ftosolver.FtoCubie.FtoMult(cc, ftosolver.FtoCubie.moveCube[0], null);
-			}
-			cc = ftosolver.FtoCubie.FtoMult(cc, ftosolver.FtoCubie.symCube[(3 - a) % 3], null);
+			cc = applyAuf(cc, a, b);
 		}
 		return cc;
 	}
@@ -256,11 +260,85 @@
 		}
 	}
 
+	var ftoMoves = ['U', 'F', 'BR', 'BL', 'D', 'B', 'R', 'L'];
+	var l3tIdents = null;
+
+	function getFtoState(input, opt) {
+		var fc = new ftosolver.FtoCubie();
+		if (opt && opt.input == 'facelet') {
+			if (!input || input.length != 72 || fc.fromFacelet(input) == -1) {
+				return null;
+			}
+			return fc;
+		}
+		if (typeof input != 'string') {
+			return null;
+		}
+		var valid = true;
+		input.replaceAll(/(?:^|\s+)(?:(BR|BL|[UDFBRL])('?)|(\S+))(?=\s|$)/g, function(_, move, prime, bad) {
+			if (bad) {
+				valid = false;
+			} else {
+				fc = ftosolver.FtoCubie.FtoMult(fc, ftosolver.FtoCubie.moveCube[ftoMoves.indexOf(move) * 2 + (prime ? 1 : 0)], null);
+			}
+			return '';
+		});
+		return valid ? fc : null;
+	}
+
+	function isL3TStage(fc) {
+		for (var b = 0; b < 3; b++) {
+			var m = b ? ftosolver.FtoCubie.moveCube[b - 1] : ftosolver.FtoCubie.symCube[0];
+			var ok = true;
+			for (var i = 0; i < 12; i++) {
+				if (fc.ep[i] != m.ep[i] || ~~(fc.rl[i] / 3) != ~~(m.rl[i] / 3)) {
+					ok = false;
+					break;
+				}
+			}
+			if (ok) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	function identFTO(isTCP, type, input, opt) {
+		var fc = getFtoState(input, opt);
+		if (!fc) {
+			return -2;
+		}
+		if (!isL3TStage(fc)) {
+			return -1;
+		}
+		if (!l3tIdents) {
+			l3tIdents = {};
+			for (var i = 0; i < l3t_map.length; i++) {
+				var row = l3t_map[i];
+				var base = getAnyState(ep0, row[0], row[1], row[2], rl0, false);
+				for (var a = 0; a < 3; a++) {
+					for (var b = 0; b < 3; b++) {
+						var st = applyAuf(base, a, b);
+						l3tIdents[st.toFaceCube().join('')] = i;
+					}
+				}
+			}
+		}
+		var idx = l3tIdents[fc.toFaceCube().join('')];
+		if (idx === undefined) {
+			return -1;
+		}
+		if (isTCP) {
+			idx = tcp_l3t.indexOf(idx);
+		}
+		return idx;
+	}
+
 
 	scrMgr.reg('ftoso', getAnyScramble.bind(null, epf, cpf, cof, uff, rlf, false))
-		('ftol3t', getL3TScramble, [l3tnames, l3tprobs, getL3TImage])
+		('ftol3t', getL3TScramble, [l3tnames, l3tprobs, getL3TImage, identFTO.bind(null, false)])
 		('ftol4t', getL4TScramble)
-		('ftotcp', getTCPScramble, [tcpnames, tcpprobs, getTCPImage])
+		('ftotcp', getTCPScramble, [tcpnames, tcpprobs, getTCPImage, identFTO.bind(null, true)])
 		('ftoedge', getAnyScramble.bind(null, epf, cp0, co0, uf0, rl0, false))
 		('ftocent', getAnyScramble.bind(null, ep0, cp0, co0, uff, rlf, false))
 		('ftocorn', getAnyScramble.bind(null, ep0, cpf, cof, uf0, rl0, false));
