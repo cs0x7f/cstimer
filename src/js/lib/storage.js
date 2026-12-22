@@ -42,11 +42,8 @@ var storage = execMain(function() {
 			request.onerror = logerr;
 			//id: session_XX_XX, val: times
 			request.onupgradeneeded = function(event) {
-				DEBUG && console.log("Update Data From LocalStorage");
 				var curDB = event.target.result;
-				curDB.createObjectStore("sessions").transaction.oncomplete = function(event) {
-					importAll(localStorage, curDB);
-				};
+				curDB.createObjectStore("sessions");
 			};
 			request.onsuccess = function(event) {
 				DEBUG && console.log("Success opening DB");

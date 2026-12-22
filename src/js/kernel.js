@@ -1233,10 +1233,10 @@ var kernel = execMain(function() {
 
 		for (var i = 0; i < validKeys.length; i++) {
 			try {
-				var val = localStorage[validKeys[i]] || '{}';
+				var val = $.getStorage(validKeys[i], undefined, true) || '{}';
 				JSON.parse(val);
 			} catch (err) {
-				delete localStorage[validKeys[i]];
+				$.setStorage(validKeys[i], undefined);
 			}
 		}
 
@@ -1244,15 +1244,17 @@ var kernel = execMain(function() {
 		for (var i = 1; i <= ~~getProp('sessionN', 15); i++) {
 			validKeys.push('session' + i);
 		}
-		for (var i = 0; i<localStorage.length; i++) {
-			var key = localStorage.key(i);
-			if (validKeys.indexOf(key) == -1) {
-				removeItems.push(key);
+		try {
+			for (var i = 0; i<localStorage.length; i++) {
+				var key = localStorage.key(i);
+				if (validKeys.indexOf(key) == -1) {
+					removeItems.push(key);
+				}
 			}
-		}
-		for (var i = 0; i < removeItems.length; i++) {
-			delete localStorage[removeItems[i]];
-		}
+			for (var i = 0; i < removeItems.length; i++) {
+				$.setStorage(removeItems[i], undefined);
+			}
+		} catch (err) {}
 	}
 
 	$(cleanLocalStorage);

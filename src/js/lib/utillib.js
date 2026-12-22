@@ -40,6 +40,27 @@ execWorker(function() {
 });
 
 ISCSTIMER && execMain(function() {
+	$.getStorage = function(key, def, raw) {
+		try {
+			var val = localStorage[key];
+			return val == undefined ? def : raw ? val : JSON.parse(val);
+		} catch (err) {
+			return def;
+		}
+	};
+
+	$.setStorage = function(key, val, raw) {
+		try {
+			if (val === undefined) {
+				delete localStorage[key];
+			} else {
+				localStorage[key] = raw ? val : JSON.stringify(val);
+			}
+		} catch (err) {
+			console.warn('Failed to write localStorage key:', key, err);
+		}
+	};
+
 	$.beacon = function(obj, url) {
 		url = url || 'stat.php';
 		obj = typeof(obj) == 'string' ? obj : JSON.stringify(obj);
@@ -89,11 +110,13 @@ ISCSTIMER && execMain(function() {
 			};
 	})();
 
-	if (!window.localStorage) {
-		window.localStorage = {};
-	}
+	try {
+		if (!window.localStorage) {
+			window.localStorage = {};
+		}
+	} catch (err) {}
 
-	if (!('properties' in localStorage) && location.protocol != 'https:' && location.hostname != 'localhost' && location.protocol != 'file:') {
+	if (location.protocol != 'https:' && location.hostname != 'localhost' && location.protocol != 'file:' && $.getStorage('properties', undefined, true) === undefined) {
 		location.href = 'https:' + location.href.substring(location.protocol.length);
 	}
 
@@ -339,27 +362,6 @@ const DEBUG = ISCSTIMER && (isInWorker ? DEBUGWK : (DEBUGM && !!$.urlParam('debu
 var DEBUGBL = false; // for debugging bluetooth
 
 (function() {
-	$.getStorage = function(key, def, raw) {
-		try {
-			var val = localStorage[key];
-			return val == undefined ? def : raw ? val : JSON.parse(val);
-		} catch (err) {
-			return def;
-		}
-	};
-
-	$.setStorage = function(key, val, raw) {
-		try {
-			if (val === undefined) {
-				delete localStorage[key];
-			} else {
-				localStorage[key] = raw ? val : JSON.stringify(val);
-			}
-		} catch (err) {
-			console.warn('Failed to write localStorage key:', key, err);
-		}
-	};
-
 	$.svg = (function() {
 		function SVG(width, height) {
 			this.elems = [];
