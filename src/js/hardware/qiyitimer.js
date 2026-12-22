@@ -59,6 +59,9 @@ execMain(function () {
 	}
 
 	function sendHello(mac) {
+		if (!mac) {
+			return Promise.reject('empty mac');
+		}
 		// QY-Timer-V2 firmware only answers its own hello header, the rest of the protocol is unchanged
 		let content = /^QY-Timer-V2-/i.test(deviceName) ? [0, 0, 0, 0, 0, 36, 5, 0, 4, 77, 20] : [0, 0, 0, 0, 0, 33, 8, 0, 1, 5, 90];
 		for (var i = 5; i >= 0; i--) {
@@ -219,7 +222,7 @@ execMain(function () {
 			if (m) {
 				defaultMac = (deviceName.startsWith('QY-Adapter') ? 'CC:A8' : 'CC:A1') + ':00:00:' + m[1].slice(0, 2)  + ':' + m[1].slice(2, 4);
 			}
-			deviceMac = giikerutil.reqMacAddr(true, false, deviceMac, defaultMac);
+			deviceMac = giikerutil.reqMacAddr(true, false, deviceMac, defaultMac, deviceName);
 			return sendHello(deviceMac);
 		});
 	}

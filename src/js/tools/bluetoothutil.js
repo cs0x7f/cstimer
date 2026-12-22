@@ -768,7 +768,7 @@ var giikerutil = execMain(function(CubieCube) {
 		});
 	}
 
-	function reqMacAddr(forcePrompt, isWrongKey, deviceMac, defaultMac) {
+	function reqMacAddr(forcePrompt, isWrongKey, deviceMac, defaultMac, deviceName) {
 		var savedMacMap = JSON.parse(kernel.getProp('giiMacMap', '{}'));
 		var mac = savedMacMap[deviceName];
 		if (deviceMac) {
