@@ -591,6 +591,33 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 		};
 	})();
 
+	function getScrFltSel(curType, data) {
+		var curData = data;
+		if (scrFlt[0] == curType) {
+			curData = scrFlt[1] || data;
+		}
+		// console.log(scrFlt, curData);
+		return $.map(data, function(_, i) {
+			return curData[i] ? 1 : 0;
+		});
+	}
+
+	function updateScrOpt(curType) {
+		var data = getExtra(curType, 0);
+		if (!data) {
+			scrOpt.val('\ue994');
+			return;
+		}
+		var probs = getExtra(curType, 1);
+		data = data.slice(0, probs ? probs.length : data.length);
+		var sel = getScrFltSel(curType, data);
+		var cnt = 0;
+		for (var i = 0; i < sel.length; i++) {
+			cnt += sel[i];
+		}
+		scrOpt.val(cnt);
+	}
+
 	function loadScrOpts() {
 		kernel.blur();
 		var idx = menu.getSelIdx();
@@ -614,6 +641,7 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 			scrFlt = [curType, defaultFlt];
 			kernel.setProp('scrFlt', JSON.stringify(scrFlt), 'session');
 		}
+		updateScrOpt(curType);
 	}
 
 	function loadScrOptsAndGen() {
@@ -623,141 +651,176 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 
 	function showScrOpt() {
 		scrFltDiv.empty();
-		var chkBoxList = [];
-		var chkLabelList = [];
 		var modified = false;
 		var data = getExtra(type, 0);
 		var probs = getExtra(type, 1);
 		if (data && probs && data.length > probs.length) {
 			data = data.slice(0, probs.length);
 		}
+		var sel = null;
 		if (data) {
 			var imgGen = getExtra(type, 2);
-			var curData = data;
-			if (scrFlt[0] == type) {
-				curData = scrFlt[1] || data;
-			}
-			// console.log(scrFlt, curData);
-			scrFltDiv.append('<br>', scrFltSelAll, scrFltSelNon, '<br><br>');
-			var dataGroup = {};
+			sel = getScrFltSel(type, data);
+			scrFltDiv.append(scrFltSelAll, scrFltSelNon);
+			var cardDiv = $('<div>');
+			var openEnt = null;
+			scrFltDiv.append(cardDiv);
+
+			var entMap = {};
+			var entities = [];
 			for (var i = 0; i < data.length; i++) {
 				var spl = data[i].indexOf('-');
 				if (spl == -1) {
-					dataGroup[data[i]] = [i];
+					entities.push({name: data[i], idx: [i]});
 					continue;
 				}
 				var group = data[i].slice(0, spl);
-				dataGroup[group] = dataGroup[group] || [];
-				dataGroup[group].push(i);
-			}
-			for (var i = 0; i < data.length; i++) {
-				var chkBox = $('<input type="checkbox">').val(i);
-				if (curData[i]) {
-					chkBox[0].checked = true;
+				var ent = entMap[group];
+				if (!ent) {
+					ent = entMap[group] = {name: data[i], idx: []};
+					entities.push(ent);
+				} else if (ent.idx.length == 1) {
+					ent.name = group;
 				}
-				chkBoxList.push(chkBox);
-				var label = $('<label>').append(chkBox, data[i]);
-				if (imgGen) {
-					var img = $('<img style="display:block;">');
-					imgGen(i, img);
-					img.width('5em');
-					img.height('5em');
-					label.append('<br>', img);
-					label.addClass('bimg');
-				}
-				chkLabelList.push(label);
+				ent.idx.push(i);
 			}
 
-			var cntSel = function(g) {
+			function addThumb(label, idx) {
+				if (!imgGen) {
+					label.addClass('noimg');
+					return;
+				}
+				var img = $('<img>');
+				imgGen(idx, img);
+				img.width('5em');
+				img.height('5em');
+				label.append(img);
+			}
+
+			function updateEnt(ent) {
 				var cnt = 0;
-				$.each(dataGroup[g], function(idx, val) {
-					cnt += chkBoxList[val][0].checked ? 1 : 0;
+				for (var i = 0; i < ent.idx.length; i++) {
+					cnt += sel[ent.idx[i]] ? 1 : 0;
+				}
+				var total = ent.idx.length;
+				ent.chk[0].checked = cnt == total;
+				ent.chk[0].indeterminate = cnt > 0 && cnt < total;
+				if (ent.toggle) {
+					ent.toggle.text('[' + cnt + '/' + total + ']');
+				}
+				if (!ent.caseChks) {
+					return;
+				}
+				for (var i = 0; i < ent.caseChks.length; i++) {
+					ent.caseChks[i][0].checked = !!sel[ent.idx[i]];
+				}
+			}
+
+			function buildDetail(ent) {
+				if (ent.caseChks) {
+					return;
+				}
+				ent.caseChks = [];
+				$.each(ent.idx, function(_, idx) {
+					var label = $('<label>').attr('title', data[idx]).addClass('bimg');
+					var chk = $('<input type="checkbox">');
+					label.append(chk, ' ', $('<span>').text(data[idx].slice(data[idx].indexOf('-') + 1)));
+					addThumb(label, idx);
+					chk.change(function() {
+						sel[idx] = this.checked ? 1 : 0;
+						updateEnt(ent);
+					});
+					ent.caseChks.push(chk);
+					ent.detail.append($('<div>').append(label));
 				});
-				return cnt + '/' + dataGroup[g].length;
-			};
-
-			for (var g in dataGroup) {
-				if (dataGroup[g].length == 1) {
-					scrFltDiv.append(chkLabelList[dataGroup[g][0]]);
-				}
-			}
-			for (var g in dataGroup) {
-				if (dataGroup[g].length == 1) {
-					continue;
-				}
-				scrFltDiv.append($('<div>').attr('data', g).append(
-					$('<div class="sgrp">').append(
-						$('<span>').html(g + ' ' + cntSel(g)), ' | ',
-						$('<span class="click">').html(SCROPT_BTNALL).click(function() {
-							var g = $(this).parent().parent().attr('data');
-							$.each(dataGroup[g], function(idx, val) {
-								chkBoxList[val][0].checked = true;
-							});
-							$(this).parent().children().first().html(g + ' ' + cntSel(g));
-						}), ' | ',
-						$('<span class="click">').html(SCROPT_BTNNONE).click(function() {
-							var g = $(this).parent().parent().attr('data');
-							$.each(dataGroup[g], function(idx, val) {
-								chkBoxList[val][0].checked = false;
-							});
-							$(this).parent().children().first().html(g + ' ' + cntSel(g));
-						}), ' | ',
-						$('<span class="click">[+]</span>').click(function() {
-							$(this).parent().next().toggle();
-						})),
-					$('<div>').append($.map(dataGroup[g], function(val) {
-						chkBoxList[val].change(function() {
-							var g = $(this).parent().parent().parent().attr('data');
-							$(this).parent().parent().parent().find('span:first').html(g + ' ' + cntSel(g));
-						});
-						return chkLabelList[val];
-					})))
-				);
+				updateEnt(ent);
 			}
 
-			scrFltSelAll.reclk(function() {
-				for (var i = 0; i < chkBoxList.length; i++) {
-					if (!chkBoxList[i][0].checked) {
-						chkBoxList[i][0].checked = true;
-					}
-					chkBoxList[i].change();
+			function setOpen(ent) {
+				if (openEnt == ent) {
+					ent.detail.detach();
+					openEnt = null;
+					return;
 				}
-			});
-			scrFltSelNon.reclk(function() {
-				for (var i = 0; i < chkBoxList.length; i++) {
-					if (chkBoxList[i][0].checked) {
-						chkBoxList[i][0].checked = false;
-					}
-					chkBoxList[i].change();
+				if (openEnt) {
+					openEnt.detail.detach();
 				}
-			});
+				buildDetail(ent);
+				var top = ent.card[0].offsetTop;
+				var end = ent.card;
+				for (var i = entities.indexOf(ent) + 1; i < entities.length; i++) {
+					if (entities[i].card[0].offsetTop != top) {
+						break;
+					}
+					end = entities[i].card;
+				}
+				end.after(ent.detail);
+				openEnt = ent;
+			}
+
+			function addCard(ent) {
+				var card = $('<div>');
+				var label = $('<label>').attr('title', ent.name);
+				var chk = $('<input type="checkbox">');
+				label.append(chk, ' ', $('<span>').text(ent.name));
+				if (ent.idx.length > 1) {
+					ent.toggle = $('<span class="click">');
+					ent.toggle.click(function() {
+						setOpen(ent);
+					});
+					ent.detail = $('<div class="sdetail">');
+					card.append($('<div class="sgrp">').append(label, ent.toggle));
+				} else {
+					label.addClass('bimg');
+					card.append(label);
+				}
+				addThumb(label, ent.idx[0]);
+				ent.card = card;
+				ent.chk = chk;
+				chk.change(function() {
+					var val = this.checked ? 1 : 0;
+					for (var i = 0; i < ent.idx.length; i++) {
+						sel[ent.idx[i]] = val;
+					}
+					updateEnt(ent);
+				});
+				cardDiv.append(card);
+				updateEnt(ent);
+			}
+
+			for (var i = 0; i < entities.length; i++) {
+				addCard(entities[i]);
+			}
+
+			function setAll(val) {
+				for (var i = 0; i < sel.length; i++) {
+					sel[i] = val;
+				}
+				for (var i = 0; i < entities.length; i++) {
+					updateEnt(entities[i]);
+				}
+			}
+			scrFltSelAll.reclk(setAll.bind(null, 1));
+			scrFltSelNon.reclk(setAll.bind(null, 0));
 		}
 
 		function procDialog() {
-			var data = getExtra(type, 0);
-			if (data) {
-				data = mathlib.valuedArray(chkBoxList.length, 1);
-				var hasVal = false;
-				for (var i = 0; i < chkBoxList.length; i++) {
-					if (!chkBoxList[i][0].checked) {
-						data[i] = 0;
-					} else {
-						hasVal = true;
-					}
+			if (!sel) {
+				return;
+			}
+			if (sel.indexOf(1) == -1) {
+				alert(SCROPT_EMPTYALT);
+			} else {
+				scrFlt = [type, sel];
+				var scrFltStr = JSON.stringify(scrFlt);
+				if (kernel.getProp('scrFlt') != scrFltStr) {
+					modified = true;
+					kernel.setProp('scrFlt', scrFltStr);
 				}
-				if (!hasVal) {
-					alert(SCROPT_EMPTYALT);
-				} else {
-					scrFlt = [type, data];
-					var scrFltStr = JSON.stringify(scrFlt);
-					if (kernel.getProp('scrFlt') != scrFltStr) {
-						modified = true;
-						kernel.setProp('scrFlt', scrFltStr);
-					}
-				}
-				if (modified) {
-					genScramble();
-				}
+				updateScrOpt(type);
+			}
+			if (modified) {
+				genScramble();
 			}
 		}
 		kernel.showDialog([scrOptDiv, procDialog, null, procDialog], 'scropt', SCROPT_TITLE, undefined, 'noScrollBar');

@@ -894,22 +894,49 @@ div.helptable ul {
 }
 
 .sflt > div {
-	white-space: nowrap;
+	margin-top: 0.3em;
 }
 
-.sflt > div > div {
-	white-space: normal;
-}
-
-.dialogscropt .sflt label, .dialogscropt .sflt > div > div.sgrp > span:first-child {
+.sflt > div > div,
+.sflt > div > div.sdetail > div {
 	display: inline-block;
-	min-width: 45%;
-	text-align: left;
-	padding: 0.2em 0.2em 0.2em 5%;
+	width: 7em;
+	max-width: 100%;
+	margin: 0.1em;
+	vertical-align: top;
 }
 
-.dialogscropt .sflt label {
-	min-width: 24%;
+.sflt > div > div.sdetail {
+	display: block;
+	width: 100%;
+	margin: 0 0 0.4em 0;
+}
+
+.sflt .sgrp {
+	position: relative;
+}
+
+.sflt label {
+	display: block;
+	padding: 0.2em;
+}
+
+.sflt .sgrp > .click {
+	position: absolute;
+	right: 0.1em;
+	bottom: 0.1em;
+	padding: 0.1em 0.4em;
+	font-size: 1.25em;
+	opacity: 0.8;
+}
+
+.sflt img {
+	display: block;
+	margin: 0.1em auto;
+}
+
+.sflt .sgrp > label.noimg {
+	padding-bottom: 1.8em;
 }
 
 .dialogscropt .bimg {
