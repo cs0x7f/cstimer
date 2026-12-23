@@ -301,9 +301,18 @@ var tools = (function() {
 			}, 0);
 		}
 
+		var lazyTools = {
+			'pat3x3': [['giikerutil', TOOLS_GIIKER]],
+			'mtrnm': [['onlinecomp', OLCOMP_OLCOMP], ['battle', TOOLS_BATTLE]],
+			'bldhelper': [['stackmatutil', 'stackmat']]
+		};
+
 		function regTool(name, str, execFunc) {
 			DEBUG && console.log('[regtool]', name, str);
 			var exists = name in toolBox;
+			if (!execFunc && exists) {
+				return;
+			}
 			toolBox[name] = execFunc || function(fdiv) {
 				if (!fdiv) {
 					return;
@@ -329,6 +338,12 @@ var tools = (function() {
 				return;
 			}
 			addFuncData(name, str);
+			var lazy = lazyTools[name];
+			if (lazy) {
+				for (var i = 0; i < lazy.length; i++) {
+					regTool(lazy[i][0], lazy[i][1]);
+				}
+			}
 		}
 
 		function getSolutionSpan(solution) {

@@ -21,7 +21,6 @@ lib/poly3dlib.js \
 lib/pat3x3.js \
 lib/sbtree.js \
 lib/sqlfile.js \
-lib/tdconverter.js \
 lib/lzstring.js \
 lib/min2phase.js \
 lib/cubeutil.js \
@@ -72,8 +71,6 @@ tools/gsolver.js \
 tools/thistlethwaite.js \
 tools/pat3x3gen.js \
 tools/metronome.js \
-tools/onlinecomp.js \
-tools/battle.js \
 tools/syncseed.js \
 tools/bldhelper.js \
 twisty/twistyreplay.js \
@@ -115,7 +112,11 @@ hardware/qiyitimer.js \
 tools/bluetoothutil.js \
 timer/giiker.js \
 timer/bttimer.js \
-timer/virtual.js)
+timer/virtual.js \
+lib/tdconverter.js \
+export_ext.js \
+tools/onlinecomp.js \
+tools/battle.js)
 
 moduleSrc = $(addprefix $(src)/js/, \
 lib/utillib.js \

@@ -19,7 +19,6 @@
   <script type="text/javascript" src="js/lib/pat3x3.js"></script>
   <script type="text/javascript" src="js/lib/sbtree.js"></script>
   <script type="text/javascript" src="js/lib/sqlfile.js"></script>
-  <script type="text/javascript" src="js/lib/tdconverter.js"></script>
   <script type="text/javascript" src="js/lib/lzstring.js"></script>
   <script type="text/javascript" src="js/lib/min2phase.js"></script>
   <script type="text/javascript" src="js/lib/cubeutil.js"></script>
@@ -71,8 +70,6 @@
   <script type="text/javascript" src="js/tools/thistlethwaite.js"></script>
   <script type="text/javascript" src="js/tools/pat3x3gen.js"></script>
   <script type="text/javascript" src="js/tools/metronome.js"></script>
-  <script type="text/javascript" src="js/tools/onlinecomp.js"></script>
-  <script type="text/javascript" src="js/tools/battle.js"></script>
   <script type="text/javascript" src="js/tools/syncseed.js"></script>
   <script type="text/javascript" src="js/tools/bldhelper.js"></script>
   <script type="text/javascript" src="js/twisty/twistyreplay.js"></script>
@@ -107,6 +104,10 @@
   <script type="text/javascript" src="js/timer/giiker.js"></script>
   <script type="text/javascript" src="js/timer/bttimer.js"></script>
   <script type="text/javascript" src="js/timer/virtual.js"></script>
+  <script type="text/javascript" src="js/lib/tdconverter.js"></script>
+  <script type="text/javascript" src="js/export_ext.js"></script>
+  <script type="text/javascript" src="js/tools/onlinecomp.js"></script>
+  <script type="text/javascript" src="js/tools/battle.js"></script>
 </head>
 <body>
 <div id="leftbar">

@@ -1,29 +1,12 @@
 "use strict";
 
 var exportFunc = execMain(function() {
-	var wcaLoginUrl = 'https://www.worldcubeassociation.org/oauth/authorize?client_id=63a89d6694b1ea2d7b7cbbe174939a4d2adf8dd26e69acacd1280af7e7727554&response_type=code&scope=public&redirect_uri=' + encodeURI(location.href.split('?')[0]);
-	var gglLoginUrl = 'https://accounts.google.com/o/oauth2/v2/auth?client_id=738060786798-octf9tngnn8ibd6kau587k34au263485.apps.googleusercontent.com&response_type=token&scope=https://www.googleapis.com/auth/drive.appdata&redirect_uri=' + encodeURI(location.href.split('?')[0]);
-	var USER_CANCEL = '__CSTIMER_USER_CANCEL__';
-
 	var exportDiv = $('<div />');
+	var exportOauthDiv = $('<div />');
 	var exportTable = $('<table class="expOauth expUpDown">');
 
-	var wcaDataTd = $('<td></td>');
-	var wcaDataTr = $('<tr>').append('<td class="img"/>', wcaDataTd);
-	var inServWCA = $('<a class="click"/>').html(EXPORT_FROMSERV + ' (csTimer)').click(downloadData);
-	var outServWCA = $('<a class="click"/>').html(EXPORT_TOSERV + ' (csTimer)').click(uploadDataClk);
-
-	var gglDataTd = $('<td></td>');
-	var gglDataTr = $('<tr>').append('<td class="img"/>', gglDataTd);
-	var inServGGL = $('<a class="click"/>');
-	var outServGGL = $('<a class="click"/>');
-
 	var inFile = $('<input type="file" id="file" accept="text/*"/>');
-	var inOtherFile = $('<input type="file" id="file" accept="text/*"/>');
 	var outFile = $('<a class="click"/>').html(EXPORT_TOFILE);
-
-	var inServ = $('<a class="click"/>').html(EXPORT_FROMSERV + ' (csTimer)').click(downloadData);
-	var outServ = $('<a class="click"/>').html(EXPORT_TOSERV + ' (csTimer)').click(uploadDataClk);
 
 	var expString;
 
@@ -32,21 +15,14 @@ var exportFunc = execMain(function() {
 			$('<td>').append($('<a class="click"/>').html(EXPORT_FROMFILE).click(function() {
 				inFile.click();
 			})),
-			$('<td>').append(outFile)),
-		$('<tr>').append(
-			$('<td>').append(inServ),
-			$('<td>').append(outServ)),
-		$('<tr>').append(
-			$('<td colspan=2>').append($('<a class="click"/>').html(EXPORT_FROMOTHER).click(function() {
-				inOtherFile.click();
-			}))
-		)
+			$('<td>').append(outFile))
 	);
 
 	function updateExpString() {
 		return storage.exportAll().then(function(exportObj) {
 			exportObj['properties'] = $.getStorage('properties');
 			expString = JSON.stringify(exportObj);
+			return expString;
 		});
 	}
 
@@ -119,388 +95,16 @@ var exportFunc = execMain(function() {
 		return ($.getStorage(key1, {}) || {})[key2] || '';
 	}
 
-	function getId(e) {
-		var id = null;
-		if (e.target === outServWCA[0] || e.target === inServWCA[0]) {
-			id = getDataId('wcaData', 'cstimer_token');
-		} else {
-			id = $.prompt(EXPORT_USERID, getDataId('locData', 'id'));
-			if (id == null) {
-				return;
+	function withExportExt(key, arg1, arg2, arg3) {
+		var run = function() {
+			if (key) {
+				return window['exportExt'][key](arg1, arg2, arg3);
 			}
-			$.setStorage('locData', { id: id, compid: getDataId('locData', 'compid') });
-			kernel.pushSignal('export', ['account', 'locData']);
-		}
-		if (!isValidId(id)) {
-			$.alert(EXPORT_INVID);
-			return;
-		}
-		return id;
-	}
-
-	var sliceCache = {};
-
-	function getLocalDataSliced(id, gen) {
-		return storage.exportAll().then(function(exportObj) {
-			var slices = {};
-			var baseObj = {};
-			baseObj['properties'] = $.getStorage('properties');
-			var keys = [];
-			for (var key in exportObj) {
-				keys.push(key);
-			}
-			var ki = 0;
-			var si = 0;
-
-			function step() {
-				if (gen != undefined && gen != exportGen) {
-					return null;
-				}
-				var deadline = $.now() + 30;
-				while (ki < keys.length) {
-					var curKey = keys[ki];
-					var times = exportObj[curKey];
-					var cache = sliceCache[curKey] || (sliceCache[curKey] = []);
-					var n = Math.ceil(times.length / 1000);
-					baseObj[curKey] = baseObj[curKey] || [];
-					while (si < n) {
-						var timesJson = JSON.stringify(times.slice(si * 1000, si * 1000 + 1000));
-						var sig = $.strHash(timesJson);
-						var hit = cache[si];
-						if (!hit || hit.sig != sig) {
-							var timesSlice = LZString.compressToEncodedURIComponent(timesJson);
-							hit = cache[si] = {
-								sig: sig,
-								hash: $.sha256(timesSlice),
-								str: timesSlice
-							};
-						}
-						slices['slice' + hit.hash] = hit.str;
-						baseObj[curKey].push(hit.hash);
-						si++;
-						var wait = $.nextTick(deadline);
-						if (wait) {
-							return wait.then(step);
-						}
-					}
-					cache.length = n;
-					si = 0;
-					ki++;
-					wait = $.nextTick(deadline);
-					if (wait) {
-						return wait.then(step);
-					}
-				}
-				for (var key2 in sliceCache) {
-					if (!(key2 in exportObj)) {
-						delete sliceCache[key2];
-					}
-				}
-				if (id != undefined) {
-					slices[id] = LZString.compressToEncodedURIComponent(JSON.stringify(baseObj));
-				}
-				return slices;
-			}
-			return step();
-		}).catch(console.log);
-	}
-
-	function uploadData(id, gen) {
-		return getLocalDataSliced(id, gen).then(function(slices) {
-			if (gen != undefined && gen != exportGen) {
-				return;
-			}
-			if (!slices) {
-				return Promise.reject();
-			}
-			var ids = [];
-			for (var key in slices) {
-				if (key == id) {
-					continue;
-				}
-				ids.push(key);
-			}
-			var prepass;
-			if (ids.length == 0) {
-				prepass = Promise.resolve({'retcode': 0, 'datas': []});
-			} else {
-				prepass = $.ppost('https://cstimer.net/userdata2.php', {
-					'id': id,
-					'exists': ids.join(',')
-				}, 'json');
-			}
-			return prepass.then(function(val) {
-				if (val['retcode'] != 0) {
-					return Promise.reject();
-				}
-				var exists = val['datas'];
-				var ids = [];
-				var datas = [];
-				for (var key in slices) {
-					if (exists.indexOf(key) != -1 && key != id) {
-						continue;
-					}
-					ids.push(key);
-					datas.push(slices[key]);
-				}
-				return $.ppost('https://cstimer.net/userdata2.php', {
-					'id': id,
-					'ids': ids.join(','),
-					'datas': datas.join(',')
-				}, 'json');
-			}).then(function(val) {
-				return val['retcode'] == 0 ? Promise.resolve() : Promise.reject();
-			});
-		});
-	}
-
-	function uploadDataClk(e) {
-		var id = getId(e);
-		if (!id) {
-			return;
-		}
-		var gen = ++exportGen;
-		var target = $(e.target);
-		var rawText = target.html();
-		target.html('...');
-		uploadData(id, gen).then(function() {
-			gen == exportGen && $.alert(EXPORT_UPLOADED);
-		}, function() {
-			gen == exportGen && $.alert(EXPORT_ERROR);
-		}).then(function() {
-			target.html(rawText);
-		});
-	}
-
-	// files = [{nsolv: xx, size: xx, modifiedTime: xx}]
-	function promptWhichFile(files) {
-		var msg = EXPORT_WHICH.replace('%d', files.length);
-		var msgfmt = EXPORT_WHICH_ITEM;
-		var msgf = [msg];
-		for (var ff = 0; ff < files.length; ff++) {
-			var nsolv = Math.max(0, ~~files[ff].nsolv);
-			var size = ~~files[ff].size;
-			msgf.push((ff + 1) + '. ' + msgfmt.replace('%s', nsolv || (size ? Math.ceil(size / 1024) + ' KB' : 'N/A'))
-				.replace('%t', new Date(files[ff].modifiedTime).toLocaleString()));
-		}
-		return $.prompt(msgf.join('\n'), '1');
-	}
-
-	function downloadData(e) {
-		var id = getId(e);
-		if (!id) {
-			return;
-		}
-		var target = $(e.target);
-		var rawText = target.html();
-		target.html(EXPORT_BTN.split('|')[0]);
-
-		var cntCallback = function(val) {
-			var cnt = ~~val['data'];
-			if (cnt == 0) {
-				return Promise.reject(EXPORT_NODATA);
-			}
-			var idx = 1;
-			if (kernel.getProp('expp')) {
-				idx = promptWhichFile(val['files'] || mathlib.valuedArray(cnt, {}));
-				if (idx == null) {
-					return Promise.reject(USER_CANCEL);
-				}
-				idx = ~~idx;
-				if (idx <= 0 || idx > cnt) {
-					return Promise.reject(LGHINT_INVALID);
-				}
-			}
-			target.html(EXPORT_BTN.split('|')[1]);
-			return $.ppost('https://cstimer.net/userdata2.php', {
-				'id': id,
-				'offset': idx - 1
-			}, 'json').then(dataCallback);
 		};
-
-		var dataCallback = function(val) {
-			var retcode = val['retcode'];
-			if (retcode == 404) {
-				return Promise.reject(EXPORT_NODATA);
-			} else if (retcode != 0) {
-				return Promise.reject('');
-			}
-
-			var metaObj = {};
-			var baseObj = {};
-			var jobs = Promise.resolve(baseObj);
-			try {
-				metaObj = JSON.parse(LZString.decompressFromEncodedURIComponent(val['data']));
-			} catch (err) {
-				DEBUG && console.log('[export] error', err);
-				return Promise.reject('');
-			}
-			var keys = [];
-			var arrs = [];
-			for (var key in metaObj) {
-				if (!key.startsWith('session') || metaObj[key].length == 0 || $.isArray(metaObj[key][0])) {
-					baseObj[key] = metaObj[key];
-					continue;
-				}
-				var times = [];
-				baseObj[key] = times;
-				for (var i = 0; i < metaObj[key].length; i++) {
-					keys.push('slice' + metaObj[key][i]);
-					arrs.push(times);
-				}
-			}
-			if (keys.length > 0) {
-				var localSlices = {};
-				jobs = jobs.then(function() {
-					return getLocalDataSliced();
-				}).then(function(slices) {
-					localSlices = slices;
-					var reqKeys = keys.filter(function(elem) { return !(elem in localSlices); });
-					if (reqKeys.length == 0) {
-						return {'retcode':0,'datas':{}};
-					}
-					return $.ppost('https://cstimer.net/userdata2.php', {
-						'id': id,
-						'ids': reqKeys.join(',')
-					}, 'json');
-				}).then(function(val) {
-					if (val['retcode'] != 0) {
-						return Promise.reject('retcode=' + val['retcode']);
-					}
-					var datas = [];
-					for (var key in val['datas']) {
-						datas[keys.indexOf(key)] = val['datas'][key];
-					};
-					for (var i = 0; i < keys.length; i++) {
-						datas[i] = datas[i] || localSlices[keys[i]];
-						if (datas[i] == undefined) {
-							return Promise.reject('error, incorrect data');
-						}
-						Array.prototype.push.apply(arrs[i], JSON.parse(LZString.decompressFromEncodedURIComponent(datas[i])));
-					}
-					return baseObj;
-				});
-			}
-			return jobs.then(loadData);
-		};
-
-		var jobs = Promise.resolve({'data':1});
-		if (kernel.getProp('expp')) {
-			jobs = $.ppost('https://cstimer.net/userdata2.php', {
-				'id': id,
-				'cnt': 1
-			}, 'json');
+		if (window['exportExt']) {
+			return run();
 		}
-		return jobs.then(cntCallback).catch(function(msg) {
-			if (msg === USER_CANCEL) {
-				return;
-			}
-			$.alert(EXPORT_ERROR + (msg ? ': ' + msg : ''));
-		}).then(function() {
-			target.html(rawText);
-		});
-	}
-
-	function downloadDataGGL() {
-		var gglToken = getDataId('gglData', 'access_token');
-		if (!gglToken) {
-			return;
-		}
-		inServGGL.html(EXPORT_BTN.split('|')[0]);
-		$.ajax('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&orderBy=modifiedTime desc&q=name%3D%27cstimer.txt%27&fields=files%28id%2Csize%2CmodifiedTime%29', {
-			'type': 'GET',
-			'beforeSend': function(xhr) {
-				xhr.setRequestHeader("Authorization", "Bearer " + gglToken);
-			}
-		}).success(function(data, status, xhr) {
-			var files = data['files'];
-			if (files.length == 0) {
-				$.alert(EXPORT_NODATA);
-				return updateUserInfoFromGGL();
-			}
-			var idx = 1;
-			if (kernel.getProp('expp')) {
-				idx = ~~promptWhichFile(files);
-				if (idx <= 0 || idx > files.length) {
-					return updateUserInfoFromGGL();
-				}
-			}
-			inServGGL.html(EXPORT_BTN.split('|')[1]);
-			var fileId = files[idx - 1]['id'];
-			$.ajax('https://www.googleapis.com/drive/v3/files/' + fileId + '?alt=media', {
-				'type': 'GET',
-				'beforeSend': function(xhr) {
-					xhr.setRequestHeader("Authorization", "Bearer " + gglToken);
-				}
-			}).success(function(data) {
-				try {
-					data = JSON.parse(LZString.decompressFromEncodedURIComponent(data));
-				} catch (e) {
-					$.alert(EXPORT_ERROR);
-					return updateUserInfoFromGGL();
-				}
-				updateUserInfoFromGGL();
-				loadData(data);
-			}).error(function() {
-				$.alert(EXPORT_ERROR + '\n' + EXPORT_RELOGIN);
-				logoutFromGGL();
-			});
-
-			// removeRedundantGoogleFiles
-			for (var i = 10; i < files.length; i++) {
-				$.ajax('https://www.googleapis.com/drive/v3/files/' + files[i]['id'], {
-					'type': 'DELETE',
-					'beforeSend': function(xhr) {
-						xhr.setRequestHeader("Authorization", "Bearer " + gglToken);
-					}
-				});
-			}
-		}).error(function() {
-			$.alert(EXPORT_ERROR + '\n' + EXPORT_RELOGIN);
-			logoutFromGGL();
-		});
-	}
-
-	function uploadDataGGL(gglToken) {
-		gglToken = gglToken || getDataId('gglData', 'access_token');
-		if (!gglToken) {
-			return Promise.reject('Invalid Account');
-		}
-		outServGGL.html(EXPORT_BTN.split('|')[2]);
-		return new Promise(function(resolve, reject) {
-			$.ajax('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable', {
-				'type': 'POST',
-				'contentType': 'application/json',
-				'data': JSON.stringify({
-					'parents': ['appDataFolder'],
-					'name': 'cstimer.txt'
-				}),
-				'beforeSend': function(xhr) {
-					xhr.setRequestHeader("Authorization", "Bearer " + gglToken);
-				}
-			}).success(function(data, status, xhr) {
-				var uploadUrl = xhr.getResponseHeader('location');
-				outServGGL.html(EXPORT_BTN.split('|')[3]);
-				$.ajax(uploadUrl, {
-					'type': 'PUT',
-					'contentType': 'text/plain',
-					'data': LZString.compressToEncodedURIComponent(expString)
-				}).success(function(data, status, xhr) {
-					updateUserInfoFromGGL();
-					resolve();
-				}).error(function(data, status, xhr) {
-					logoutFromGGL();
-					reject(EXPORT_ERROR);
-				});
-			}).error(function(data, status, xhr) {
-				logoutFromGGL();
-				if (data.status == 401) {
-					reject(EXPORT_TIMEOUT + ', ' + EXPORT_RELOGIN);
-				} else {
-					reject(EXPORT_ERROR);
-				}
-			});
-		});
+		extLoader.load().then(run).catch($.noop);
 	}
 
 	function showExportDiv() {
@@ -512,6 +116,7 @@ var exportFunc = execMain(function() {
 				outFile.attr('href', URL.createObjectURL(blob));
 				outFile.attr('download', 'cstimer_' + mathlib.time2str(new Date() / 1000, '%Y%M%D_%h%m%s') + '.txt');
 			}
+			withExportExt('attachExportDiv', exportOauthDiv, exportTable, expString);
 			kernel.showDialog([exportDiv, 0, undefined, 0, [EXPORT_ONLYOPT, exportProperties], [EXPORT_ACCOUNT, exportAccounts]], 'export', EXPORT_DATAEXPORT, undefined, 'noScrollBar');
 		});
 		solvesAfterExport = 0;
@@ -574,66 +179,6 @@ var exportFunc = execMain(function() {
 		return false;
 	}
 
-	function updateUserInfoFromWCA() {
-		var wcaData = $.getStorage('wcaData', {}) || {};
-		wcaDataTr.unbind('click');
-		inServWCA.unbind('click').removeClass('click');
-		outServWCA.unbind('click').removeClass('click');
-		if (!wcaData['access_token']) {
-			wcaDataTd.html(EXPORT_LOGINWCA);
-			wcaDataTr.click(function() {
-				location.href = wcaLoginUrl;
-			}).addClass('click');
-		} else {
-			var me = wcaData['wca_me'];
-			wcaDataTd.html('WCAID: ' + me['wca_id'] + '<br>' + EXPORT_INFO.split('|')[0] + ': ' + me['name']);
-			wcaDataTr.click(logoutFromWCA.bind(undefined, true)).addClass('click');
-			inServWCA.addClass('click').click(downloadData);
-			outServWCA.addClass('click').click(uploadDataClk);
-		}
-	}
-
-	function updateUserInfoFromGGL() {
-		var gglData = $.getStorage('gglData', {}) || {};
-		gglDataTr.unbind('click');
-		inServGGL.unbind('click').removeClass('click').html(EXPORT_FROMSERV + ' (Google)');
-		outServGGL.unbind('click').removeClass('click').html(EXPORT_TOSERV + ' (Google)');
-		if (!gglData['access_token']) {
-			gglDataTd.html(EXPORT_LOGINGGL);
-			gglDataTr.click(function() {
-				location.href = gglLoginUrl;
-			}).addClass('click');
-		} else {
-			var me = gglData['ggl_me'];
-			gglDataTd.html(EXPORT_INFO.split('|')[0] + ': ' + me['displayName'] + '<br>' + EXPORT_INFO.split('|')[1] + ': ' + me['emailAddress']);
-			gglDataTr.click(logoutFromGGL.bind(undefined, true)).addClass('click');
-			inServGGL.addClass('click').click(downloadDataGGL);
-			outServGGL.addClass('click').click(function() {
-				uploadDataGGL().then(function() {
-					$.alert(EXPORT_UPLOADED);
-				}, function(errmsg) {
-					$.alert(errmsg);
-				});
-			});
-		}
-	}
-
-	function logoutFromWCA(cfm) {
-		if (cfm && !$.confirm(EXPORT_LOGOUTCFM)) {
-			return;
-		}
-		$.setStorage('wcaData', undefined);
-		kernel.pushSignal('export', ['account', 'wcaData']);
-	}
-
-	function logoutFromGGL(cfm) {
-		if (cfm && !$.confirm(EXPORT_LOGOUTCFM)) {
-			return;
-		}
-		$.setStorage('gglData', undefined);
-		kernel.pushSignal('export', ['account', 'gglData']);
-	}
-
 	function procSignal(signal, value) {
 		if (value[0] == 'atexpa') {
 			if (value[1] == 'id') {
@@ -664,12 +209,6 @@ var exportFunc = execMain(function() {
 				}
 
 			}
-		} else if (signal == 'export') {
-			if (value[1] == 'wcaData') {
-				updateUserInfoFromWCA();
-			} else if (value[1] == 'gglData') {
-				updateUserInfoFromGGL();
-			}
 		}
 	}
 
@@ -688,35 +227,12 @@ var exportFunc = execMain(function() {
 		if (atexpa == 'n' || atexpa == 'a') {
 			return;
 		}
-		var id, gglToken;
-		if (atexpa == 'id' || atexpa == 'wca') {
-			id = atexpa == 'id' ? getDataId('locData', 'id') : getDataId('wcaData', 'cstimer_token');
-			if (!isValidId(id)) {
-				logohint.push(LGHINT_AEXPABT);
-				kernel.setProp('atexpa', 'a');
-				return;
-			}
-		} else if (atexpa == 'ggl') {
-			gglToken = getDataId('gglData', 'access_token');
-			if (!gglToken) {
-				logohint.push(LGHINT_AEXPABT);
-				kernel.setProp('atexpa', 'a');
-				return;
-			}
-		}
-		var gen = ++exportGen;
-		var expReady = (atexpa == 'wca' || atexpa == 'id') ? Promise.resolve() : updateExpString();
-		expReady.then(function() {
-			if (gen != exportGen) {
-				return;
-			}
-			if (atexpa == 'id' || atexpa == 'wca') {
-				uploadData(id, gen).then(function() {
-					gen == exportGen && logohint.push(LGHINT_AEXPSUC);
-				}, function() {
-					gen == exportGen && logohint.push(LGHINT_AEXPFAL);
-				});
-			} else if (atexpa == 'f') {
+		if (atexpa == 'f') {
+			var gen = ++exportGen;
+			updateExpString().then(function() {
+				if (gen != exportGen) {
+					return;
+				}
 				if (window.Blob) {
 					var blob = new Blob([expString], {
 						'type': 'text/plain'
@@ -728,14 +244,10 @@ var exportFunc = execMain(function() {
 					tmpFile[0].click();
 					tmpFile.remove();
 				}
-			} else if (atexpa == 'ggl') {
-				uploadDataGGL(gglToken).then(function() {
-					gen == exportGen && logohint.push(LGHINT_AEXPSUC);
-				}, function() {
-					gen == exportGen && logohint.push(LGHINT_AEXPFAL);
-				});
-			}
-		});
+			});
+		} else {
+			withExportExt('doBackExport');
+		}
 		exportTid = 0;
 		solvesAfterExport = 0;
 	}
@@ -761,93 +273,20 @@ var exportFunc = execMain(function() {
 	$(function() {
 		kernel.regListener('export', 'time', newTimePushed);
 		kernel.regListener('export', 'property', procSignal, /^atexpa$/);
-		kernel.regListener('export', 'export', procSignal, /^account$/);
 		kernel.regProp('kernel', 'atexpa', 1, PROPERTY_AUTOEXP, ['a', ['n', 'f', 'id', 'wca', 'ggl', 'a'], PROPERTY_AUTOEXP_OPT.split('|')]);
 		kernel.regProp('kernel', 'atexpi', ~1, 'Auto Export Interval (Solves)', [100, [50, 100, 200, 500], ['50', '100', '200', '500']]);
 		kernel.regProp('kernel', 'expp', 0, PROPERTY_IMPPREV, [false]);
 
 		kernel.addButton('export', BUTTON_EXPORT, showExportDiv, 2);
-		exportDiv.append('<br>',
-			$('<div class="expOauth">').append(
-				$('<table id="wcaLogin">').append(wcaDataTr),
-				$('<table class="expUpDown">').append($('<tr>').append(
-					$('<td>').append(inServWCA),
-					$('<td>').append(outServWCA)))),
-			$('<div class="expOauth">').append(
-				$('<table id="gglLogin">').append(gglDataTr),
-				$('<table class="expUpDown">').append($('<tr>').append(
-					$('<td>').append(inServGGL),
-					$('<td>').append(outServGGL)))),
-			exportTable);
+		exportDiv.append('<br>', exportTable, exportOauthDiv);
 		if (window.FileReader && window.Blob) {
 			var reader = new FileReader();
 			reader.onload = importData;
-			var readerOther = new FileReader();
-			readerOther.onload = function() {
-				var n_import = stats.importSessions(TimerDataConverter(this.result));
-				if (!n_import) {
-					logohint.push(LGHINT_IMPORT0);
-				}
-			};
 			inFile.change(importFile.bind(inFile[0], reader));
-			inOtherFile.change(importFile.bind(inOtherFile[0], readerOther));
 		}
 
-		if ($.urlParam('code')) { //WCA oauth
-			wcaDataTd.html(EXPORT_LOGINAUTHED.split('|')[0] + '<br>' + EXPORT_LOGINAUTHED.split('|')[1]);
-			$.post('oauthwca.php', {
-				'code': $.urlParam('code')
-			}, function(val) {
-				if ('access_token' in val) {
-					$.setStorage('wcaData', val);
-					kernel.pushSignal('export', ['account', 'wcaData']);
-				} else {
-					$.alert(EXPORT_ERROR);
-					logoutFromWCA();
-				}
-			}, 'json').error(function() {
-				$.alert(EXPORT_ERROR);
-				logoutFromWCA();
-			}).always(function() {
-				updateUserInfoFromWCA();
-				$.clearUrl('code');
-			});
-			showExportDiv();
-		} else {
-			updateUserInfoFromWCA();
-		}
-
-		if ($.hashParam('access_token')) { //Google oauth
-			var access_token = $.hashParam('access_token');
-			gglDataTd.html(EXPORT_LOGINAUTHED.split('|')[0] + '<br>' + EXPORT_LOGINAUTHED.split('|')[1]);
-			$.get('https://www.googleapis.com/drive/v3/about', {
-				'fields': 'user',
-				'access_token': access_token
-			}, function(val) {
-				if ('user' in val) {
-					$.setStorage('gglData', {
-						'access_token': access_token,
-						'ggl_me': val['user']
-					});
-					kernel.pushSignal('export', ['account', 'gglData']);
-				} else {
-					$.alert(EXPORT_ERROR);
-					logoutFromGGL();
-				}
-			}, 'json').error(function(data, status, xhr) {
-				if (data.status == 401) {
-					$.alert(EXPORT_TIMEOUT + ', ' + EXPORT_RELOGIN);
-				} else {
-					$.alert(EXPORT_ERROR);
-				}
-				logoutFromGGL();
-			}).always(function() {
-				updateUserInfoFromGGL();
-				$.clearHash();
-			});
-			showExportDiv();
-		} else {
-			updateUserInfoFromGGL();
+		if ($.urlParam('code') || $.hashParam('access_token')) {
+			withExportExt();
 		}
 	});
 
@@ -855,7 +294,8 @@ var exportFunc = execMain(function() {
 		exportProperties: exportProperties,
 		isValidId: isValidId,
 		getDataId: getDataId,
-		logoutFromWCA: logoutFromWCA,
-		wcaLoginUrl: wcaLoginUrl
+		showExportDiv: showExportDiv,
+		loadData: loadData,
+		updateExpString: updateExpString
 	};
 });

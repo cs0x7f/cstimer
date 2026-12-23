@@ -401,7 +401,7 @@ var battle = execMain(function() {
 		if (wcauid) {
 			var wcaid = exportFunc.getDataId('wcaData', 'wca_me')['wca_id'];
 			wcaSpan.append(wcaid || 'WCA Account', ' (WCA)').click(function() {
-				exportFunc.logoutFromWCA(true);
+				exportExt.logoutFromWCA(true);
 				updateAccountDiv();
 			});
 			accountDiv.append(wcaSpan);
@@ -409,7 +409,7 @@ var battle = execMain(function() {
 		} else {
 			wcaSpan.append(EXPORT_LOGINWCA);
 			wcaSpan.click(function() {
-				location.href = exportFunc.wcaLoginUrl;
+				location.href = exportExt.wcaLoginUrl;
 			});
 		}
 		var compid = exportFunc.getDataId('locData', 'compid');

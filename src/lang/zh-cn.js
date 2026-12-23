@@ -353,7 +353,7 @@ var scrdata = [
 		['ftm', "sq1h", 40],
 		['ttm', "sq1t", 20]
 	]],
-	['FTO (Face-Turning Octahedron)', [
+	['FTO (转面八面体)', [
 		['随机状态', "ftoso", 0],
 		['随机转动', "fto", 30],
 		['L3T', "ftol3t", 0],
