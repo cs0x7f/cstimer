@@ -866,7 +866,7 @@ var kernel = execMain(function() {
 						lock.addEventListener('release', function () {
 							DEBUG && console.log('[ui]', 'Screen Wake Lock is released');
 						});
-					});
+					}).catch($.noop);
 				};
 				requestWakeLock();
 				document.addEventListener('visibilitychange', requestWakeLock);

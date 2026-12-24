@@ -87,6 +87,9 @@ ISCSTIMER && execMain(function() {
 			}
 			msg = (error.name ? error.name + ': ' : '') + (error.message || '') || undefined;
 		}
+		if (/-extension:\/\//i.test(error.stack || '')) {
+			return;
+		}
 		$.beacon({
 			'version': CSTIMER_VERSION, 'msg': msg, 'url': url,
 			'line': line, 'col': col, 'stack': error.stack, 'type': source
@@ -330,7 +333,7 @@ ISCSTIMER && execMain(function() {
 
 	if ('serviceWorker' in navigator) {
 		$(function() {
-			navigator.serviceWorker.register('sw.js');
+			navigator.serviceWorker.register('sw.js').catch($.noop);
 		});
 	} else if (window.applicationCache) {
 		$(function() {

@@ -1025,6 +1025,7 @@ var stats = execMain(function(kpretty, round, kpround) {
 		var sessionIdxMax = 15;
 		var sessionIdxMin = 1;
 		var sessionIdx = -1;
+		var sessionReady = false;
 
 		var ssmgrDiv = $('<div>');
 		var ssmgrTable = $('<table>').appendTo(ssmgrDiv).addClass('table ssmgr');
@@ -1050,6 +1051,7 @@ var stats = execMain(function(kpretty, round, kpround) {
 		});
 
 		function loadSession(ssidx) {
+			sessionReady = false;
 			sessionIdx = ssidx;
 			kernel.setProp('session', sessionIdx);
 			sessionData[sessionIdx] = sessionData[sessionIdx] || {
@@ -1120,6 +1122,7 @@ var stats = execMain(function(kpretty, round, kpround) {
 			if (!$.isNumeric(rank)) {
 				rank = (sessionData[sessionIdx] || {})['rank'] || sessionIdxMax;
 			}
+			sessionReady = false;
 			sessionIdx = ++sessionIdxMax;
 			var curDate = new Date();
 			var newName = (curDate.getMonth() + 1) + "." + curDate.getDate() + ' ' + curScrType;
@@ -1145,6 +1148,7 @@ var stats = execMain(function(kpretty, round, kpround) {
 		function createSession(rank, copy) {
 			initNewSession(rank, copy);
 			setTimes([]);
+			sessionReady = true;
 			save();
 			loadSession(sessionIdx);
 			kernel.blur();
@@ -1155,12 +1159,14 @@ var stats = execMain(function(kpretty, round, kpround) {
 		}
 
 		function doSessionDeletion(ssidx) {
+			if (!storage.del(ssidx, sessionIdxMax)) {
+				return false;
+			}
 			// if not the last session, then swap to last session
 			if (ssidx != sessionIdxMax) {
 				sessionData[ssidx] = sessionData[sessionIdxMax];
 			}
 			delete sessionData[sessionIdxMax];
-			storage.del(ssidx, sessionIdxMax);
 
 			sessionIdxMax--;
 			kernel.setProp('sessionN', sessionIdxMax);
@@ -1172,6 +1178,7 @@ var stats = execMain(function(kpretty, round, kpround) {
 			} else if (sessionIdx == sessionIdxMax + 1) {
 				loadSession(ssidx);
 			}
+			return true;
 		}
 
 		function deleteSession(ssidx) {
@@ -1179,8 +1186,7 @@ var stats = execMain(function(kpretty, round, kpround) {
 				!$.confirm(STATS_CFM_DELSS.replace('%s', sessionIdent(ssidx)))) {
 				return false;
 			}
-			doSessionDeletion(ssidx);
-			return true;
+			return doSessionDeletion(ssidx);
 		}
 
 		function clearSession() {
@@ -1226,10 +1232,24 @@ var stats = execMain(function(kpretty, round, kpround) {
 		}
 
 		function load() {
-			return storage.get(sessionIdx).then(sessionLoaded.bind(undefined, sessionIdx));
+			var idx = sessionIdx;
+			return storage.get(idx).then(function(timesNew) {
+				if (idx == sessionIdx) {
+					sessionReady = true;
+					sessionLoaded(idx, timesNew);
+				}
+			}, function() {
+				if (idx == sessionIdx) {
+					sessionReady = false;
+				}
+			});
 		}
 
 		function save(startIdx) {
+			if (!sessionReady) {
+				logohint.push('Database Error!!!');
+				return Promise.resolve(times);
+			}
 			sessionData[sessionIdx]['stat'] = [times.length].concat(times_stats_list.getAllStats());
 			sessionData[sessionIdx]['date'] = [(times[0] || [])[3], (times.at(-1) || [])[3]];
 			kernel.setProp('sessionData', JSON.stringify(sessionData));
@@ -1320,6 +1340,9 @@ var stats = execMain(function(kpretty, round, kpround) {
 		}
 
 		function splitSession() {
+			if (!sessionReady) {
+				return;
+			}
 			var n_split = $.prompt(STATS_PROMPTSPL.replace('%s', sessionIdent(sessionIdx)), ~~(times.length / 2));
 			if (n_split == null) {
 				return;
@@ -1335,13 +1358,14 @@ var stats = execMain(function(kpretty, round, kpround) {
 			storage.set(sessionIdx, targetTimes).then(function() {
 				sessionIdx = curSessionIdx;
 				setTimes(times.slice(0, -n_split));
+				sessionReady = true;
 				save();
 				sessionLoaded(sessionIdx, times);
 			});
 		}
 
 		function mergeSessionTo(idx, dedup) {
-			if (sessionIdx == idx || !$.confirm(STATS_ALERTMG.replace('%f', sessionIdent(sessionIdx)).replace('%t', sessionIdent(idx)))) {
+			if (!sessionReady || sessionIdx == idx || !$.confirm(STATS_ALERTMG.replace('%f', sessionIdent(sessionIdx)).replace('%t', sessionIdent(idx)))) {
 				return;
 			}
 			var prevSession = sessionIdx;
@@ -1573,6 +1597,7 @@ var stats = execMain(function(kpretty, round, kpround) {
 				};
 				kernel.setProp('sessionN', sessionIdxMax);
 				setTimes(sessionDetail['times']);
+				sessionReady = true;
 				save();
 			}
 			fixSessionSelect();

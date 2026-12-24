@@ -14,6 +14,8 @@ var storage = execMain(function() {
 	// var IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.OIDBTransaction || window.msIDBTransaction;
 
 	var db;
+	var dbRequest;
+	var dbFailed;
 
 	var keyre = /^session_\d(\d+)_\d(\d+)$/;
 
@@ -21,35 +23,82 @@ var storage = execMain(function() {
 		console.log('IndexedDB Error', event || 'undefined');
 	}
 
-	function getTrans(mode, obj_callback, suc_callback, curDB) {
+	function getTrans(mode, obj_callback, suc_callback, curDB, fail_callback, retried) {
 		curDB = curDB || db;
 		if (!curDB) { // wait for db ok
+			if (dbFailed) {
+				logohint.push('Database Error!!!');
+				fail_callback(new Error('Cannot open database'));
+				return;
+			}
+			openDB();
 			requestAnimFrame(function() {
-				getTrans(mode, obj_callback, suc_callback);
+				getTrans(mode, obj_callback, suc_callback, null, fail_callback, retried);
 			});
 			return;
 		}
-		var transaction = curDB.transaction(["sessions"], mode);
+		var transaction;
+		try {
+			transaction = curDB.transaction(["sessions"], mode);
+		} catch (e) {
+			if (!retried && e.name == 'InvalidStateError') {
+				db = null;
+				openDB();
+				setTimeout(function() {
+					getTrans(mode, obj_callback, suc_callback, null, fail_callback, true);
+				}, 0);
+				return;
+			}
+			logohint.push('Database Error!!!');
+			fail_callback(e);
+			return;
+		}
 		transaction.oncomplete = suc_callback || $.noop;
 		transaction.onerror = logerr;
+		transaction.onabort = function(e) {
+			logerr(e);
+			logohint.push('Database Error!!!');
+			fail_callback && fail_callback(e);
+		};
 		var objectStore = transaction.objectStore("sessions");
 		obj_callback(objectStore);
 	}
 
+	function openDB() {
+		if (dbRequest) {
+			return;
+		}
+		dbRequest = indexedDB.open("cstimer", 1);
+		dbRequest.onerror = function(event) {
+			dbFailed = true;
+			dbRequest = null;
+			logerr(event);
+		};
+		//id: session_XX_XX, val: times
+		dbRequest.onupgradeneeded = function() {
+			var curDB = this.result || (this.transaction && this.transaction.db);
+			curDB ? curDB.createObjectStore("sessions") : (this.transaction && this.transaction.abort());
+		};
+		dbRequest.onsuccess = function() {
+			dbRequest = null;
+			if (!this.result) {
+				dbFailed = true;
+				logerr();
+				return;
+			}
+			DEBUG && console.log("Success opening DB");
+			db = this.result;
+			db.onclose = db.onversionchange = function() {
+				this.close();
+				if (this == db) {
+					db = null;
+				}
+			};
+		};
+	}
+
 	if (indexedDB) {
-		$(function() {
-			var request = indexedDB.open("cstimer", 1);
-			request.onerror = logerr;
-			//id: session_XX_XX, val: times
-			request.onupgradeneeded = function(event) {
-				var curDB = event.target.result;
-				curDB.createObjectStore("sessions");
-			};
-			request.onsuccess = function(event) {
-				DEBUG && console.log("Success opening DB");
-				db = event.target.result;
-			};
-		});
+		$(openDB);
 	}
 
 	function set(sessionIdx, times, startIdx) {
@@ -64,7 +113,7 @@ var storage = execMain(function() {
 					}
 				}, function() {
 					resolve(times);
-				});
+				}, null, reject);
 			} else {
 				localStorage['session' + sessionIdx] = JSON.stringify(times);
 				resolve(times);
@@ -92,7 +141,7 @@ var storage = execMain(function() {
 						times = times.slice(startIdx, endIdx);
 					}
 					resolve(times);
-				});
+				}, null, reject);
 			} else {
 				var timeStr = localStorage['session' + sessionIdx];
 				if (timeStr != undefined && timeStr != '') {
@@ -109,6 +158,7 @@ var storage = execMain(function() {
 	//delete sessionIdx, and replace with sessionIdxMax
 	function del(sessionIdx, sessionIdxMax, callback) {
 		if (indexedDB) {
+			var failed = false;
 			getTrans("readwrite", function(objectStore) {
 				objectStore["delete"](IDBKeyRange.bound(getID(sessionIdx), getID(sessionIdx + 1), false, true));
 				var range = IDBKeyRange.bound(getID(sessionIdxMax), getID(sessionIdxMax + 1), false, true);
@@ -123,11 +173,16 @@ var storage = execMain(function() {
 						cursor["continue"]();
 					}
 				};
-			}, callback);
+			}, callback, null, function(e) {
+				failed = true;
+				logerr(e);
+			}, true);
+			return !failed;
 		} else {
 			localStorage['session' + sessionIdx] = localStorage['session' + sessionIdxMax];
 			delete localStorage['session' + sessionIdxMax];
 			callback && requestAnimFrame(callback);
+			return true;
 		}
 	}
 
@@ -150,7 +205,7 @@ var storage = execMain(function() {
 					};
 				}, function() {
 					resolve(exportObj);
-				});
+				}, null, reject);
 			} else {
 				for (var i = 1; i <= ~~kernel.getProp('sessionN'); i++) {
 					if (localStorage['session' + i] != undefined) {
@@ -174,7 +229,7 @@ var storage = execMain(function() {
 							objectStore.put(times.slice(i * 100, (i + 1) * 100), getID(sessionIdx, i));
 						}
 					}
-				}, resolve, curDB);
+				}, resolve, curDB, reject);
 			} else {
 				for (var sessionIdx = 1; sessionIdx <= ~~kernel.getProp('sessionN'); sessionIdx++) {
 					localStorage['session' + sessionIdx] = mathlib.obj2str(obj['session' + sessionIdx]);
@@ -191,7 +246,7 @@ var storage = execMain(function() {
 					objectStore.put(value, key);
 				}, function() {
 					resolve(true);
-				});
+				}, null, reject);
 			} else {
 				localStorage[key] = value;
 				resolve(true);
@@ -209,7 +264,7 @@ var storage = execMain(function() {
 					};
 				}, function() {
 					resolve(result);
-				});
+				}, null, reject);
 			} else {
 				resolve(localStorage[key]);
 			}

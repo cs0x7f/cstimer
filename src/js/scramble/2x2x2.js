@@ -404,22 +404,22 @@ var scramble_222 = (function(rn) {
 		image.llImage.drawImage(llface, null, canvas);
 	}
 
-	var c2LLPattern = "0-1---2-36-7---R-R4-5---F-FD-D---D-Da-b---L-L8-9---B-B";
-	var c2LLMask;
-	var cllPattern = [];
+	var c2EGPattern = "0-1---2-36-7------4-5---------------a-b------8-9------";
+	var c2EGMask;
+	var egPattern = [];
 
-	function identC2CLL(type, input, opt) {
+	function identC2EG(type, input, opt) {
 		var facelet = cubeutil.getIdentFacelet(input, opt);
 		if (!facelet) {
 			return -2;
 		}
-		if (!c2LLMask) {
-			c2LLMask = cubeutil.toEqus("---------------R-R------F-FD-D---D-D------L-L------B-B");
+		if (!c2EGMask) {
+			c2EGMask = cubeutil.toEqus("---------------------------D-D---D-D------------------");
 		}
-		cubeutil.buildCasePatterns(c2LLPattern, egll_map.length, function(i) {
+		cubeutil.buildCasePatterns(c2EGPattern, egll_map.length, function(i) {
 			return getLLImage('all', egll_map, egllnames, i)[0];
-		}, cllPattern);
-		return cubeutil.searchCaseByPattern(facelet, c2LLMask, cllPattern);
+		}, egPattern);
+		return cubeutil.searchCaseByPattern(facelet, c2EGMask, egPattern);
 	}
 
 	function getScramble(type, length, state) {
@@ -462,9 +462,9 @@ var scramble_222 = (function(rn) {
 	}
 
 	scrMgr.reg(['222o', '222so', '222nb', '222easy'], getScramble)
-		('222eg0', getLLScramble, [egllnames, egllprobs, getLLImage.bind(null, 'all', egll_map, egllnames), identC2CLL])
-		('222eg1', getLLScramble, [egllnames, egllprobs, getLLImage.bind(null, 'all', egll_map, egllnames)])
-		('222eg2', getLLScramble, [egllnames, egllprobs, getLLImage.bind(null, 'all', egll_map, egllnames)])
+		('222eg0', getLLScramble, [egllnames, egllprobs, getLLImage.bind(null, 'all', egll_map, egllnames), identC2EG])
+		('222eg1', getLLScramble, [egllnames, egllprobs, getLLImage.bind(null, 'all', egll_map, egllnames), identC2EG])
+		('222eg2', getLLScramble, [egllnames, egllprobs, getLLImage.bind(null, 'all', egll_map, egllnames), identC2EG])
 		('222tcp', getLLScramble, [tcllpnames, tcllpprobs, getLLImage.bind(null, 'all', tcllp_map, tcllpnames)])
 		('222tcn', getLLScramble, [tcllnnames, tcllnprobs, getLLImage.bind(null, 'all', tclln_map, tcllnnames)])
 		('222tc', getLLScramble, [tcllnames, tcllprobs, getLLImage.bind(null, 'ori', tcll_map, tcllnames)])
