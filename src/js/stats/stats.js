@@ -89,11 +89,12 @@ var stats = execMain(function(kpretty, round, kpround) {
 	function delIdx(index) {
 		var n_del;
 		if (kernel.getProp("delmul")) {
-			n_del = $.prompt(STATS_CFM_DELMUL, 1);
-			if (n_del == null || !/^\d+$/.exec(n_del) || ~~n_del == 0) {
+			var maxDel = times.length - index;
+			n_del = $.prompt(STATS_CFM_DELMUL + ' (1-' + maxDel + ')', 1);
+			if (n_del == null || !/^\d+$/.exec(n_del) || ~~n_del <= 0) {
 				return;
 			}
-			n_del = ~~n_del;
+			n_del = Math.min(~~n_del, maxDel);
 		} else {
 			if (!$.confirm(STATS_CFM_DELETE)) {
 				return;
