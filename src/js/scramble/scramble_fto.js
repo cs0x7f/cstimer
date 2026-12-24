@@ -3,65 +3,65 @@
 
 	var l3t_cp = [0x543210, 0x543102, 0x543021];
 	var l3t_base = [
-		[0x0, 0xba9876543210, 1, "O"],
-		[0x0, 0x7a98b6543120, 3, "Oc"],
+		[0x0, 0xba9876543210, 1, "Os"],
+		[0x0, 0x7a983654b210, 1, "Oc"],
 		[0x0, 0x3a98b6547210, 1, "Oa"],
-		[0x0, 0x7a983654b210, 1, "Ob"],
-		[0x110, 0xba9876543210, 3, "V"],
-		[0x110, 0x7a98b6543120, 9, "Vc"],
+		[0x0, 0x7a98b6543120, 3, "Ob"],
+		[0x110, 0xba9876543210, 3, "Vs"],
+		[0x110, 0x7a983654b210, 3, "Vc"],
 		[0x110, 0x3a98b6547210, 3, "Va"],
-		[0x110, 0x7a983654b210, 3, "Vb"],
-		[0x0, 0xba9876541320, 9, "Q"],
-		[0x0, 0x7a98b6542310, 9, "Qc"],
-		[0x0, 0xba9826547310, 9, "Qa"],
-		[0x0, 0x1a98b6547320, 9, "Qb"],
-		[0x0, 0x7a981654b320, 9, "Qr"],
-		[0x0, 0x2a987654b310, 9, "Ql"],
-		[0x110, 0xba9876541320, 9, "W"],
-		[0x110, 0x7a98b6542310, 9, "Wc"],
-		[0x110, 0xba9826547310, 9, "Wa"],
-		[0x110, 0x1a98b6547320, 9, "Wb"],
-		[0x110, 0x7a981654b320, 9, "Wr"],
-		[0x110, 0x2a987654b310, 9, "Wl"],
-		[0x110, 0xba9876542130, 9, "J"],
-		[0x110, 0x7a98b6541230, 9, "Jc"],
-		[0x110, 0xba9816547230, 9, "Ja"],
-		[0x110, 0x2a98b6547130, 9, "Jb"],
-		[0x110, 0x7a982654b130, 9, "Jr"],
-		[0x110, 0x1a987654b230, 9, "Jl"],
-		[0x110, 0xba9876541203, 9, "L"],
-		[0x110, 0x7a98b6542103, 9, "Lc"],
-		[0x110, 0xba9826547103, 9, "La"],
-		[0x110, 0x1a98b6547203, 9, "Lb"],
-		[0x110, 0x7a981654b203, 9, "Lr"],
-		[0x110, 0x2a987654b103, 9, "Ll"],
-		[0x0, 0xba9826541730, 9, "B"],
-		[0x0, 0x1a98b6542730, 9, "Bc"],
-		[0x0, 0x2a981654b730, 9, "Ba"],
-		[0x0, 0x7a9816542b30, 9, "Bb"],
-		[0x0, 0x2a9876541b30, 9, "Br"],
-		[0x0, 0x1a9826547b30, 9, "Bl"],
-		[0x110, 0xba9826541730, 9, "T"],
-		[0x110, 0x1a98b6542730, 9, "Tc"],
-		[0x110, 0x2a981654b730, 9, "Ta"],
-		[0x110, 0x7a9816542b30, 9, "Tb"],
-		[0x110, 0x2a9876541b30, 9, "Tr"],
-		[0x110, 0x1a9826547b30, 9, "Tl"],
-		[0x110, 0xba9816542703, 9, "Z"],
-		[0x110, 0x2a98b6541703, 9, "Zc"],
-		[0x110, 0x1a982654b703, 9, "Za"],
-		[0x110, 0x7a9826541b03, 9, "Zb"],
-		[0x110, 0x1a9876542b03, 9, "Zr"],
-		[0x110, 0x2a9816547b03, 9, "Zl"],
-		[0x110, 0xba9826541073, 9, "S"],
-		[0x110, 0x1a98b6542073, 9, "Sc"],
-		[0x110, 0x2a981654b073, 9, "Sa"],
-		[0x110, 0x7a98165420b3, 9, "Sb"],
-		[0x110, 0x2a98765410b3, 9, "Sr"],
-		[0x110, 0x1a98265470b3, 9, "Sl"],
-		[0x0, 0x1a9826540b73, 3, "X"],
+		[0x110, 0x7a98b6543120, 9, "Vb"],
+		[0x0, 0xba9876541320, 9, "Qs"],
+		[0x0, 0x7a981654b320, 9, "Qc"],
+		[0x0, 0x1a98b6547320, 9, "Qa"],
+		[0x0, 0x7a98b6542310, 9, "Qb"],
+		[0x0, 0x2a987654b310, 9, "Qr"],
+		[0x0, 0xba9826547310, 9, "Ql"],
+		[0x110, 0xba9876542130, 9, "Js"],
+		[0x110, 0x7a982654b130, 9, "Jc"],
+		[0x110, 0x2a98b6547130, 9, "Ja"],
+		[0x110, 0x7a98b6541230, 9, "Jb"],
+		[0x110, 0x1a987654b230, 9, "Jr"],
+		[0x110, 0xba9816547230, 9, "Jl"],
+		[0x110, 0xba9876541320, 9, "Ls"],
+		[0x110, 0x7a981654b320, 9, "Lc"],
+		[0x110, 0x1a98b6547320, 9, "La"],
+		[0x110, 0x7a98b6542310, 9, "Lb"],
+		[0x110, 0x2a987654b310, 9, "Lr"],
+		[0x110, 0xba9826547310, 9, "Ll"],
+		[0x110, 0xba9876541203, 9, "Ws"],
+		[0x110, 0x7a981654b203, 9, "Wc"],
+		[0x110, 0x1a98b6547203, 9, "Wa"],
+		[0x110, 0x7a98b6542103, 9, "Wb"],
+		[0x110, 0x2a987654b103, 9, "Wr"],
+		[0x110, 0xba9826547103, 9, "Wl"],
+		[0x0, 0xba9826541730, 9, "Bs"],
+		[0x0, 0x2a981654b730, 9, "Bc"],
+		[0x0, 0x1a98b6542730, 9, "Ba"],
+		[0x0, 0x2a9876541b30, 9, "Bb"],
+		[0x0, 0x1a9826547b30, 9, "Br"],
+		[0x0, 0x7a9816542b30, 9, "Bl"],
+		[0x110, 0x1a9876542b03, 9, "Zs"],
+		[0x110, 0x7a9826541b03, 9, "Zc"],
+		[0x110, 0x2a9816547b03, 9, "Za"],
+		[0x110, 0xba9816542703, 9, "Zb"],
+		[0x110, 0x2a98b6541703, 9, "Zr"],
+		[0x110, 0x1a982654b703, 9, "Zl"],
+		[0x110, 0xba9826541073, 9, "Ss"],
+		[0x110, 0x2a981654b073, 9, "Sc"],
+		[0x110, 0x1a98b6542073, 9, "Sa"],
+		[0x110, 0x2a98765410b3, 9, "Sb"],
+		[0x110, 0x1a98265470b3, 9, "Sr"],
+		[0x110, 0x7a98165420b3, 9, "Sl"],
+		[0x110, 0xba9826541730, 9, "Ts"],
+		[0x110, 0x2a981654b730, 9, "Tc"],
+		[0x110, 0x1a98b6542730, 9, "Ta"],
+		[0x110, 0x2a9876541b30, 9, "Tb"],
+		[0x110, 0x1a9826547b30, 9, "Tr"],
+		[0x110, 0x7a9816542b30, 9, "Tl"],
+		[0x0, 0x1a9826540b73, 3, "Xs"],
 		[0x0, 0x2a98165407b3, 3, "Xb"],
-		[0x110, 0x1a9826540b73, 9, "Y"],
+		[0x110, 0x1a9826540b73, 9, "Ys"],
 		[0x110, 0x2a98165407b3, 9, "Yb"]
 	];
 	// count 60
@@ -156,13 +156,14 @@
 			var uf = l3t_base[i][1];
 			var probs = l3t_base[i][2];
 			var base = l3t_base[i][3];
+			var group = base.charAt(0) + ("sca".indexOf(base.charAt(1)) != -1 ? "_even" : "_odd");
 			for (var k = 0; k < 3; k++) {
 				var cp = l3t_cp[k];
 				if (cp == 0x543210 && co == 0 && uf == 0xba9876543210) {
 					continue;
 				}
-				var name = base.charAt(0) + '-' + base + (k == 0 ? '' : k == 1 ? '+' : '-');
-				ret.push([cp, co, uf, probs, name]);
+				var name = group + '-' + base + (k == 0 ? '0' : k == 1 ? '+' : '-');
+				ret.push([cp, co, uf, probs, name, base, k]);
 			}
 		}
 		return ret;
@@ -174,19 +175,17 @@
 
 	function genTCPMap() {
 		var ret = [];
-		for (var i = 0; i < l3t_map.length; i++) {
-			var name = l3t_map[i][4];
-			if (name.charAt(0) != 'T') {
-				continue;
+		var tcpBases = ['s', 'a', 'c', 'l', 'b', 'r'];
+		var l3tBases = ['Ts', 'Ta', 'Tc', 'Tl', 'Tb', 'Tr'];
+		for (var b = 0; b < tcpBases.length; b++) {
+			for (var k = 0; k < 3; k++) {
+				for (var i = 0; i < l3t_map.length; i++) {
+					if (l3t_map[i][5] == l3tBases[b] && l3t_map[i][6] == k) {
+						ret.push([l3t_map[i][0], l3t_map[i][2], 1, tcpBases[b] + (k == 0 ? '0' : k == 1 ? '+' : '-'), i]);
+						break;
+					}
+				}
 			}
-			var base = name.slice(2);
-			var suffix = '';
-			var last = base.charAt(base.length - 1);
-			if (last == '+' || last == '-') {
-				suffix = last;
-				base = base.slice(0, -1);
-			}
-			ret.push([l3t_map[i][0], l3t_map[i][2], 1, base + '-' + base + suffix, i]);
 		}
 		return ret;
 	}
@@ -195,6 +194,11 @@
 	var tcpprobs = mathlib.idxArray(tcp_map, 2);
 	var tcpnames = mathlib.idxArray(tcp_map, 3);
 	var tcp_l3t = mathlib.idxArray(tcp_map, 4);
+
+	var x2BHalf = [
+		27, 36, 18, 45, 13, 44, 31, 71, 26, 40, 17, 58,
+		38, 41, 43, 47, 50, 52, 65, 68, 70, 56, 59, 61
+	];
 
 	function applyAuf(fc, a, b) {
 		fc = ftosolver.FtoCubie.FtoMult(ftosolver.FtoCubie.symCube[a], fc, null);
@@ -258,6 +262,21 @@
 		if (tcpcase) {
 			image.ftollImage.drawFace(getAnyState(ep0, tcpcase[0], tcpco, tcpcase[1], rl0, false).toFaceCube(), img);
 		}
+	}
+
+	function getX2Scramble(isTCP, type, length, cases, neut, filter) {
+		var probs = isTCP ? tcpprobs : l3tprobs;
+		var idxA = scrMgr.fixCase(cases, probs);
+		var idxB = scrMgr.rndState(filter, probs);
+		var rowA = l3t_map[isTCP ? tcp_l3t[idxA] : idxA];
+		var rowB = l3t_map[isTCP ? tcp_l3t[idxB] : idxB];
+		var faceA = getAnyState(ep0, rowA[0], rowA[1], rowA[2], rl0, false).toFaceCube();
+		var faceB = getAnyState(ep0, rowB[0], rowB[1], rowB[2], rl0, false).toFaceCube();
+		for (var i = 0; i < x2BHalf.length; i++) {
+			var pos = x2BHalf[i];
+			faceA[pos] = faceB[pos < 36 ? pos + 36 : pos - 36] ^ 4;
+		}
+		return ftosolver.solveFacelet(faceA, true);
 	}
 
 	var ftoMoves = ['U', 'F', 'BR', 'BL', 'D', 'B', 'R', 'L'];
@@ -337,8 +356,10 @@
 
 	scrMgr.reg('ftoso', getAnyScramble.bind(null, epf, cpf, cof, uff, rlf, false))
 		('ftol3t', getL3TScramble, [l3tnames, l3tprobs, getL3TImage, identFTO.bind(null, false)])
+		('ftol3tx2', getX2Scramble.bind(null, false), [l3tnames, l3tprobs, getL3TImage])
 		('ftol4t', getL4TScramble)
 		('ftotcp', getTCPScramble, [tcpnames, tcpprobs, getTCPImage, identFTO.bind(null, true)])
+		('ftotcpx2', getX2Scramble.bind(null, true), [tcpnames, tcpprobs, getTCPImage])
 		('ftoedge', getAnyScramble.bind(null, epf, cp0, co0, uf0, rl0, false))
 		('ftocent', getAnyScramble.bind(null, ep0, cp0, co0, uff, rlf, false))
 		('ftocorn', getAnyScramble.bind(null, ep0, cpf, cof, uf0, rl0, false));

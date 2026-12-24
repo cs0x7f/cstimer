@@ -1228,6 +1228,7 @@ html.m .mhide, html:not(.m) .mshow {
 
 .m #toolsDiv > div > div {
 	font-size: 1.2em;
+	max-height: 20vh;
 }
 
 .m .dialogoption, .m .dialogshare, .m .dialoginput, .m .dialogstats, .m .dialogcasestats, .m .dialogssmgr, .m .dialogscropt, .m .dialogexport, .m .dialoglogo, .m .dialogdonate {

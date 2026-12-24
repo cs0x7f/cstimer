@@ -797,6 +797,17 @@ var scramble_333 = (function(getNPerm, setNPerm, getNParity, rn, rndEl) {
 		return getAnyScramble(pllcase[0] + 0xba9876540000, 0x000000000000, pllcase[1] + 0x76540000, 0x00000000, neut, aufsuff, aufsuff);
 	}
 
+	function getPLLx2Scramble(type, length, cases, neut, filter) {
+		var A = pll_map[scrMgr.fixCase(cases, pllprobs)];
+		var B = pll_map[scrMgr.rndState(filter, pllprobs)];
+		var EM = [4, 7, 6, 5], ep = A[0] + 0xba9800000000, cp = A[1];
+		for (var i = 0; i < 4; i++) {
+			cp += (7 - (B[1] >> (4 * i) & 15)) * Math.pow(16, 7 - i);
+			ep += EM[B[0] >> (4 * i) & 15] * Math.pow(16, EM[i]);
+		}
+		return getAnyScramble(ep, 0, cp, 0, neut, udaufsuff, emptysuff);
+	}
+
 	function getPLLImage(cases, canvas) {
 		var arrows = pllImgParam[cases].slice(1);
 		if (arrows.length == 2) {
@@ -875,6 +886,22 @@ var scramble_333 = (function(getNPerm, setNPerm, getNParity, rn, rndEl) {
 	function getOLLScramble(type, length, cases, neut) {
 		var ollcase = oll_map[scrMgr.fixCase(cases, ollprobs)];
 		return getAnyScramble(0xba987654ffff, ollcase[0], 0x7654ffff, ollcase[1], neut, aufsuff, aufsuff);
+	}
+
+	function getOLLx2Scramble(type, length, cases, neut, filter) {
+		var A = oll_map[scrMgr.fixCase(cases, ollprobs)];
+		var B = oll_map[scrMgr.rndState(filter, ollprobs)];
+		var EM = [4, 7, 6, 5], eo = A[0], co = A[1];
+		for (var i = 0; i < 4; i++) {
+			eo += (B[0] >> (4 * i) & 15) * Math.pow(16, EM[i]);
+			co += (B[1] >> (4 * i) & 15) * Math.pow(16, 7 - i);
+		}
+		var epU = mathlib.rndPerm(4), cpU = mathlib.rndPerm(4), epMask = 0, cpMask = 0;
+		for (var i = 0; i < 4; i++) {
+			epMask += epU[i] * Math.pow(16, i);
+			cpMask += cpU[i] * Math.pow(16, i);
+		}
+		return getAnyScramble(0xba98ffff0000 + epMask, eo, 0xffff0000 + cpMask, co, neut, udaufsuff, emptysuff);
 	}
 
 	function getOLLImage(cases, canvas) {
@@ -1202,7 +1229,9 @@ var scramble_333 = (function(getNPerm, setNPerm, getNParity, rn, rndEl) {
 		('coll', getCOLLScramble, [conames, coprobs, getCOLLImage.bind(null, 'D'), identLL.bind(null, cubeutil.eollMask)])
 		('ell', getELLScramble)
 		('pll', getPLLScramble, [pllnames, pllprobs, getPLLImage, identLL.bind(null, cubeutil.ollMask)])
+		('pllx2', getPLLx2Scramble, [pllnames, pllprobs, getPLLImage])
 		('oll', getOLLScramble, [ollnames, ollprobs, getOLLImage, identLL.bind(null, cubeutil.f2lMask)])
+		('ollx2', getOLLx2Scramble, [ollnames, ollprobs, getOLLImage])
 		('2gll', get2GLLScramble)
 		('sbrx', getSBRouxScramble)
 		('half', subsetScramble.bind(null, ["U2", "R2", "F2", "D2", "L2", "B2"]))
@@ -1245,7 +1274,9 @@ var scramble_333 = (function(getNPerm, setNPerm, getNParity, rn, rndEl) {
 		getELLScramble: getELLScramble,
 		getAnyScramble: getAnyScramble,
 		getPLLImage: getPLLImage,
+		getPLLx2Scramble: getPLLx2Scramble,
 		getOLLImage: getOLLImage,
+		getOLLx2Scramble: getOLLx2Scramble,
 		getCOLLImage: getCOLLImage,
 		getZBLLImage: getZBLLImage,
 		genFacelet: genFacelet,
