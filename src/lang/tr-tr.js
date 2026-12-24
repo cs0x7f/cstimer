@@ -366,7 +366,8 @@ var scrdata = [
 		['edges only', "ftoedge", 0],
 		['centers only', "ftocent", 0],
 		['corners only', "ftocorn", 0],
-		['Diamond Rastgele Durum', "dmdso", 0]
+		['Diamond Rastgele Durum', "dmdso", 0],
+		['Master FTO', "mfto", 50]
 	]],
 	['===DİĞER===', [
 		['--', "blank", 0]

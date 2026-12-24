@@ -979,9 +979,10 @@ var poly3d = (function() {
 				var powfix = pow < 0 ? "'" : "";
 				return ["[" + move + powfix + "]", move + powfix, move.toUpperCase() + powfix, move.toUpperCase() + 'w' + powfix][layer];
 			});
-		} else if (name == "fto" || name == "dmd") {
+		} else if (name == "fto" || name == "mfto" || name == "dmd") {
 			polyParam = {
 				"fto": [8, [-5, 1/3, -1/3], [], [-5]],
+				"mfto": [8, [-5, 0.5, 0], [], []],
 				"dmd": [8, [-5, 0], [], [-5]]
 			}[name];
 			parser = makeParser(/(?:^|\s*)\[?([URFDLT]|(?:B[RL]?))(w)?(')?(\])?(?:$|\s*)/g, function(m, p1, p2, p3, p4) {

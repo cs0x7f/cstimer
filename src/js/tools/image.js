@@ -921,6 +921,9 @@ var image = (function() {
 					'stroke-width': '3px'
 				});
 			}
+			if (type == 'mfto') {
+				return null;
+			}
 			var recons = [];
 			for (var midx = 0; midx < moves.length; midx++) {
 				recons.push(params.parser.move2str(moves[midx]));
@@ -1006,11 +1009,11 @@ var image = (function() {
 			recons = nnnImage.draw(svg, size + 2, scramble[1]);
 		} else if (type == "cubennn") {
 			nnnImage.draw(svg, scramble[2], scramble[1]);
-		} else if (poly3d.udpolyre.exec(type)) {
+		} else if (type == 'mfto' || poly3d.udpolyre.exec(type)) {
 			var faceNameMask = 0;
 			if (/^prc|giga|mgm|klm$/.exec(type)) {
 				faceNameMask = 0x3;
-			} else if (type == 'fto') {
+			} else if (type == 'fto' || type == 'mfto') {
 				faceNameMask = 0xff;
 			} else if (type == 'ctico') {
 				faceNameMask = 0xfffff;

@@ -159,6 +159,8 @@ cstimer_module = $(destnpm)/cstimer_module.js
 compileChunks = $(compile) $(debugoff) --chunk cstimer:$(words $(timerSrc)) --chunk cstimer_ext:$(words $(timerExtSrc)):cstimer --chunk_output_path_prefix $(dest)/js/ --chunk_output_type GLOBAL_NAMESPACE $(timerSrc) $(timerExtSrc)
 css = $(addprefix $(dest)/css/, $(shell ls $(src)/css))
 langJS = $(addprefix $(dest)/lang/, $(shell ls $(src)/lang/ | grep .*\.js))
+langSrc = $(addprefix $(src)/lang/, $(notdir $(langJS)))
+langMain = $(firstword $(langJS))
 langPHP = $(addprefix $(dest)/lang/, $(shell ls $(src)/lang/ | grep .*\.php))
 
 version := $(shell git describe --tags --always 2>/dev/null || echo Unspecified)
@@ -205,9 +207,20 @@ $(langPHP): $(dest)/lang/%: $(src)/lang/%
 	@echo $@
 	@cp $< $@
 
-$(langJS): $(dest)/lang/%: $(src)/lang/%
+$(langMain): $(langSrc)
 	@echo $@
-	@$(compile) $< --js_output_file $@
+	@mkdir -p $(dest)/lang
+	@i=0; for f in $(langSrc); do \
+		b=$${f##*/}; \
+		pfx=_LX$${i}_; i=$$((i+1)); \
+		printf '__LB__("%s","%s");\n' "$$pfx" "$$b"; \
+		sed "s/^var /var $${pfx}/" "$$f"; \
+	done | $(compile) --js - | sed 's/__LB__/\n__LB__/g' | \
+	awk -v outdir="$(dest)/lang" '\
+		/^__LB__\(/ { split($$0, a, "\""); pfx = a[2]; path = outdir "/" a[4]; next } \
+		path { gsub(pfx, ""); print > path }'
+
+$(filter-out $(langMain),$(langJS)): $(langMain)
 
 $(dest)/cache.manifest: $(cache) version
 	@echo $@
