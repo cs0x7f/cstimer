@@ -869,6 +869,6 @@ var bldhelper = execMain(function() {
 			cPreSel.append('<option value="' + pres[i][1] + '">' + pres[i][0].replace('$', 'Corner') + '</option>');
 			ePreSel.append('<option value="' + pres[i][1] + '">' + pres[i][0].replace('$', 'Edge') + '</option>');
 		}
-		tools.regTool('bldhelper', TOOLS_BLDHELPER, execFunc);
+		tools.regTool('bldhelper', TOOLS_TRAINING + '>' + TOOLS_BLDHELPER, execFunc);
 	});
 });

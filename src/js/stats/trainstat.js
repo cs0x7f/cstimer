@@ -161,7 +161,7 @@ var trainStat = execMain(function() {
 
 	$(function() {
 		if (typeof tools != "undefined") {
-			tools.regTool('trainstat', TOOLS_TRAINSTAT, execFunc);
+			tools.regTool('trainstat', TOOLS_TRAINING + '>' + TOOLS_TRAINSTAT, execFunc);
 		}
 		stats.regUtil('trainstat', update);
 		kernel.regListener('trainstat', 'property', procSignal, /^scrType$/);

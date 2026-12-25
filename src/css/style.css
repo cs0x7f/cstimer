@@ -824,6 +824,14 @@ div.helptable ul {
 	overflow-y: auto;
 }
 
+#toolsDiv textarea.scrgen {
+	height: calc(30vh - 4.5em);
+}
+
+.m #toolsDiv textarea.scrgen {
+	height: calc(20vh - 4.5em);
+}
+
 #toolsDiv > div {
 	display: inline-block;
 	overflow-x: hidden;

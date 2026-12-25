@@ -162,7 +162,7 @@ var crossSessionStats = execMain(function(kpretty, round, kpround) {
 	$(function() {
 		toolDiv.append(nameSelect, dateSelect, scrSelect, ' ', calcSpan, '<br>', infoDiv);
 		if (typeof tools != "undefined") {
-			tools.regTool('hugestats', TOOLS_HUGESTATS, execFunc);
+			tools.regTool('hugestats', TOOLS_ANALYSIS + '>' + TOOLS_HUGESTATS, execFunc);
 		}
 		kernel.regListener('labelstat', 'property', procSignal, /^sessionData$/);
 	});

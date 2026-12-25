@@ -302,9 +302,10 @@ var tools = (function() {
 		}
 
 		var lazyTools = {
-			'pat3x3': [['giikerutil', TOOLS_GIIKER]],
-			'mtrnm': [['onlinecomp', OLCOMP_OLCOMP], ['battle', TOOLS_BATTLE]],
-			'bldhelper': [['stackmatutil', 'stackmat']]
+			'pat3x3': [['giikerutil', TOOLS_HARDWARE + '>' + TOOLS_GIIKER]],
+			'mtrnm': [['onlinecomp', TOOLS_SCRAMBLE + '>' + OLCOMP_OLCOMP]],
+			'bldhelper': [['stackmatutil', TOOLS_HARDWARE + '>stackmat']],
+			'syncseed': [['battle', TOOLS_BATTLE_GROUP + '>' + TOOLS_BATTLE]]
 		};
 
 		function regTool(name, str, execFunc) {

@@ -80,7 +80,7 @@ var distribution = execMain(function(kpretty) {
 				}
 			}, /^disPrec$/);
 			kernel.regProp('tools', 'disPrec', 1, STATS_PREC, ['a', ['a', 0, 1, 2, 3, 4, 5, 6, 7, 8, 9], STATS_PREC_STR.split('|')], 1);
-			tools.regTool('distribution', TOOLS_DISTRIBUTION, execFunc);
+			tools.regTool('distribution', TOOLS_ANALYSIS + '>' + TOOLS_DISTRIBUTION, execFunc);
 		}
 		stats.regUtil('distribution', updateDistribution);
 	});

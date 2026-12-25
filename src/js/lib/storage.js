@@ -28,7 +28,7 @@ var storage = execMain(function() {
 		if (!curDB) { // wait for db ok
 			if (dbFailed) {
 				logohint.push('Database Error!!!');
-				fail_callback(new Error('Cannot open database'));
+				fail_callback('Cannot open database');
 				return;
 			}
 			openDB();
@@ -68,7 +68,14 @@ var storage = execMain(function() {
 		if (dbRequest) {
 			return;
 		}
-		dbRequest = indexedDB.open("cstimer", 1);
+		try {
+			dbRequest = indexedDB.open("cstimer", 1);
+		} catch (e) {
+			dbFailed = true;
+			dbRequest = null;
+			logerr(e);
+			return;
+		}
 		dbRequest.onerror = function(event) {
 			dbFailed = true;
 			dbRequest = null;

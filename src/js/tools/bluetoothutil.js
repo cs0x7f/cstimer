@@ -748,7 +748,7 @@ var giikerutil = execMain(function(CubieCube) {
 		kernel.regListener('giiker', 'scrambleX', procSignal);
 		kernel.regListener('giiker', 'timestd', procSignal);
 		kernel.regListener('giiker', 'property', procSignal, /^(?:giiVRC|imgSize|preScrT?|isTrainScr)$/);
-		tools.regTool('giikerutil', TOOLS_GIIKER, execFunc);
+		tools.regTool('giikerutil', TOOLS_HARDWARE + '>' + TOOLS_GIIKER, execFunc);
 	});
 
 	function chkAvail() {

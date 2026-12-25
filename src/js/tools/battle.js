@@ -497,7 +497,7 @@ var battle = execMain(function() {
 
 	$(function() {
 		roomTable = $('<table class="table">');
-		tools.regTool('battle', TOOLS_BATTLE, execFunc);
+		tools.regTool('battle', TOOLS_BATTLE_GROUP + '>' + TOOLS_BATTLE, execFunc);
 		kernel.regListener('battle', 'timestd', procSignal);
 		kernel.regListener('battle', 'timepnt', procSignal);
 		kernel.regListener('battle', 'timerStatus', procSignal);

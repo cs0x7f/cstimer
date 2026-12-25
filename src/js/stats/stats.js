@@ -571,7 +571,7 @@ var stats = execMain(function(kpretty, round, kpround) {
 		}
 
 		$(function() {
-			tools.regTool('cfm', TOOLS_CFMTIME, execFunc);
+			tools.regTool('cfm', TOOLS_ANALYSIS + '>' + TOOLS_CFMTIME, execFunc);
 			kernel.regListener('cfm', 'session', hideToTools);
 		});
 

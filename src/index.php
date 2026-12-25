@@ -53,11 +53,11 @@
   <script type="text/javascript" src="js/lib/storage.js"></script>
   <script type="text/javascript" src="js/stats/timestat.js"></script>
   <script type="text/javascript" src="js/stats/timeagg.js"></script>
-  <script type="text/javascript" src="js/stats/stats.js"></script>
-  <script type="text/javascript" src="js/stats/stattool.js"></script>
   <script type="text/javascript" src="js/stats/trend.js"></script>
   <script type="text/javascript" src="js/stats/distribution.js"></script>
+  <script type="text/javascript" src="js/stats/stattool.js"></script>
   <script type="text/javascript" src="js/stats/hugestat.js"></script>
+  <script type="text/javascript" src="js/stats/stats.js"></script>
   <script type="text/javascript" src="js/stats/dlystat.js"></script>
   <script type="text/javascript" src="js/stats/recons.js"></script>
   <script type="text/javascript" src="js/stats/trainstat.js"></script>

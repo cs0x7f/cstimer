@@ -60,7 +60,7 @@ var stattool = execMain(function(kpretty, round, kpround) {
 
 	$(function() {
 		if (typeof tools != "undefined") {
-			tools.regTool('stats', TOOLS_STATS, execFunc);
+			tools.regTool('stats', TOOLS_ANALYSIS + '>' + TOOLS_STATS, execFunc);
 		}
 		stats.regUtil('stattool', updateInfo);
 	});

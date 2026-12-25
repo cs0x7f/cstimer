@@ -166,7 +166,7 @@ var metronome = execMain(function() {
 				vol.gain.value = 0.3;
 				vol.connect(context.destination);
 			});
-			tools.regTool('mtrnm', TOOLS_METRONOME, execFunc);
+			tools.regTool('mtrnm', TOOLS_TRAINING + '>' + TOOLS_METRONOME, execFunc);
 		}
 		initBeep();
 	});

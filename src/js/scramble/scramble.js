@@ -942,9 +942,9 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 		var tdiv = $('<div />').css('text-align', 'center').css('font-size', '0.7em');
 		var button = $('<span />').addClass('click').html(SCRGEN_GEN);
 		var scrNum = $('<input type="text" maxlength="3">').val(5);
-		var output = $('<textarea rows="10" style="width: 100%" readonly />');
+		var output = $('<textarea class="scrgen" rows="10" style="width: 100%" readonly />');
 		var prefix = $('<select><option value="1. ">1. </option><option value="1) ">1) </option><option value="(1) ">(1) </option><option value=""></option></select>');
-		var downclk = $('<span class="click">').html('Download');
+		var downclk = $('<span class="click">').html(TOOLS_DOWNLOAD);
 		tdiv.append(SCRGEN_NSCR, scrNum, "&nbsp;", SCRGEN_PRE).append(prefix, "<br>", button, ' | ', downclk, "<br>", output);
 		var genScrambles = "";
 
@@ -982,7 +982,7 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 			if (!fdiv) {
 				return;
 			}
-			fdiv.empty().append(tdiv.width(div.width() / 2));
+			fdiv.empty().append(tdiv);
 			prefix.rechg(kernel.blur);
 			button.reclk(generate);
 			downclk.reclk(downClk);
@@ -1025,7 +1025,7 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 		title.append($('<nobr>').append(selects[0], ' ', selects[1], ' ', scrOpt), " <wbr>");
 		title.append($('<nobr>').append(lastClick, '/', nextClick, ' ', SCRAMBLE_SCRAMBLE));
 		div.append(title, ssdiv.append(sdiv).click(procScrambleClick));
-		tools.regTool('scrgen', TOOLS_SCRGEN, scrambleGenerator);
+		tools.regTool('scrgen', TOOLS_SCRAMBLE + '>' + TOOLS_SCRGEN, scrambleGenerator);
 		ssdiv.click(function() {
 			title.show();
 			kernel.blur();
@@ -1041,6 +1041,10 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 		getTypeIdx: getTypeIdx,
 		scrStd: scrStd,
 		pushScramble: pushScramble,
-		setCacheEnable: setCacheEnable
+		setCacheEnable: setCacheEnable,
+		refreshRemote: function() {
+			remoteScrambleGen.clear();
+			genScramble();
+		}
 	}
 }, [mathlib.rn, mathlib.rndEl]);

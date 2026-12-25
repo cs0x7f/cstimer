@@ -71,6 +71,6 @@ execMain(function() {
 	}
 
 	$(function() {
-		tools.regTool('syncseed', TOOLS_SYNCSEED, execFunc);
+		tools.regTool('syncseed', TOOLS_BATTLE_GROUP + '>' + TOOLS_SYNCSEED, execFunc);
 	});
 });

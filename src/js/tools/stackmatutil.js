@@ -117,7 +117,7 @@ var stackmatutil = execMain(function(CubieCube) {
 	}
 
 	$(function() {
-		tools.regTool('stackmatutil', 'stackmat', execFunc);
+		tools.regTool('stackmatutil', TOOLS_HARDWARE + '>stackmat', execFunc);
 		kernel.regProp('timer', 'stkHead', 0, PROPERTY_STKHEAD, [true]);
 		updateDevices();
 	});

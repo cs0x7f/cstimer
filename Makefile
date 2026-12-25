@@ -54,11 +54,11 @@ scramble/utilscramble.js \
 lib/storage.js \
 stats/timestat.js \
 stats/timeagg.js \
-stats/stats.js \
-stats/stattool.js \
 stats/trend.js \
 stats/distribution.js \
+stats/stattool.js \
 stats/hugestat.js \
+stats/stats.js \
 stats/dlystat.js \
 stats/recons.js \
 stats/trainstat.js \
