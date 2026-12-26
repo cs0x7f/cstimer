@@ -87,7 +87,7 @@ var TOOLS_SOLVERS = 'Çözücüler';
 var TOOLS_DLYSTAT = 'Günlük İstatistikler';
 var TOOLS_DLYHEAT_CURSESSION = 'Current Session';
 var TOOLS_DLYHEAT_ALLSESSION = 'All Sessions';
-var TOOLS_DLYSTAT1 = 'Periyot|Gün Başlangıcı|Hafta';
+var TOOLS_DLYSTAT1 = 'Periyot|Saat Dilimi|Hafta';
 var TOOLS_DLYSTAT_OPT1 = 'Gün|Hafta|Ay|Yıl';
 var TOOLS_DLYSTAT_OPT2 = 'Paz|Pzt|Sal|Çrş|Prş|Cum|Cmt';
 var TOOLS_SYNCSEED = 'Yaygın Karışım';
@@ -343,6 +343,8 @@ var scrdata = [
 	['Kare-1', [
 		["Rastgele Durum (WCA)", "sqrs", 0],
 		["CSP", "sqrcsp", 0],
+		["CPEP", "sq1cpep", 0],
+		["OBL", "sq1obl", 0],
 		["PLL", "sq1pll", 0],
 		['yüz dönüş metriği', "sq1h", 40],
 		['büküm metriği', "sq1t", 20]

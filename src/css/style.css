@@ -941,6 +941,8 @@ div.helptable ul {
 .sflt img {
 	display: block;
 	margin: 0.1em auto;
+	max-width: 100%;
+	max-height: 5em;
 }
 
 .sflt .sgrp > label.noimg {

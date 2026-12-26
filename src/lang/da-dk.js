@@ -87,7 +87,7 @@ var TOOLS_SOLVERS = 'Løsere';
 var TOOLS_DLYSTAT = 'Daglig statistik';
 var TOOLS_DLYHEAT_CURSESSION = 'Current Session';
 var TOOLS_DLYHEAT_ALLSESSION = 'All Sessions';
-var TOOLS_DLYSTAT1 = 'Periode|Start af dag|uge';
+var TOOLS_DLYSTAT1 = 'Periode|Tidszone|uge';
 var TOOLS_DLYSTAT_OPT1 = 'dag|uge|måned|år';
 var TOOLS_DLYSTAT_OPT2 = 'Søn|Man|Tir|Ons|Tor|Fre|Lør';
 var TOOLS_SYNCSEED = 'Regulær blanding';
@@ -343,6 +343,8 @@ var scrdata = [
 	['Firkant-1', [
 		["tilfældig tilstand (WCA)", "sqrs", 0],
 		["CSP", "sqrcsp", 0],
+		["CPEP", "sq1cpep", 0],
+		["OBL", "sq1obl", 0],
 		["PLL", "sq1pll", 0],
 		['side rotér metrik', "sq1h", 40],
 		['dreje metrik', "sq1t", 20]

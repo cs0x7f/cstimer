@@ -87,7 +87,7 @@ var TOOLS_SOLVERS = 'Solvery';
 var TOOLS_DLYSTAT = 'Denní statistiky';
 var TOOLS_DLYHEAT_CURSESSION = 'Current Session';
 var TOOLS_DLYHEAT_ALLSESSION = 'All Sessions';
-var TOOLS_DLYSTAT1 = 'Period|Day starts at|Week starts on';
+var TOOLS_DLYSTAT1 = 'Period|Timezone|Week starts on';
 var TOOLS_DLYSTAT_OPT1 = 'den|týden|měsíc|rok';
 var TOOLS_DLYSTAT_OPT2 = 'Ne|Po|Út|St|Čt|Pá|So';
 var TOOLS_SYNCSEED = 'Společné zamíchání';
@@ -343,6 +343,8 @@ var scrdata = [
 	['Square-1', [
 		["náhodný stav (WCA)", "sqrs", 0],
 		["CSP", "sqrcsp", 0],
+		["CPEP", "sq1cpep", 0],
+		["OBL", "sq1obl", 0],
 		["PLL", "sq1pll", 0],
 		['přední metrické otočení', "sq1h", 40],
 		['metrický twist', "sq1t", 20]

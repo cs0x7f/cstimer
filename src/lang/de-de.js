@@ -87,7 +87,7 @@ var TOOLS_SOLVERS = 'Löser';
 var TOOLS_DLYSTAT = 'Tägliche Statistik';
 var TOOLS_DLYHEAT_CURSESSION = 'Current Session';
 var TOOLS_DLYHEAT_ALLSESSION = 'All Sessions';
-var TOOLS_DLYSTAT1 = 'Zeitraum|Anfang des/der Tages|Woche';
+var TOOLS_DLYSTAT1 = 'Zeitraum|Zeitzone|Woche';
 var TOOLS_DLYSTAT_OPT1 = 'Tag|Woche|Monat|Jahr';
 var TOOLS_DLYSTAT_OPT2 = 'So|Mo|Di|Mi|Do|Fr|Sa';
 var TOOLS_SYNCSEED = 'Gemeinsamen Scramble';
@@ -343,6 +343,8 @@ var scrdata = [
 	['Square-1', [
 		["zufälliger Status (WCA)", "sqrs", 0],
 		["CSP", "sqrcsp", 0],
+		["CPEP", "sq1cpep", 0],
+		["OBL", "sq1obl", 0],
 		["PLL", "sq1pll", 0],
 		['Flächen-Zug-Metrik', "sq1h", 40],
 		['Zug-Metrik', "sq1t", 20]

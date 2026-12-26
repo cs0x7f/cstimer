@@ -812,6 +812,211 @@ var sq1 = (function(setNPerm, getNPerm, circle, rn) {
 		return scrambleString;
 	}
 
+	var cpep_map = [
+		[6608, 'CP-J|J'], [125, 'CP-J|N'], [10821, 'CP-N|J'],
+		[10823, 'CP-N|N'], [840, 'CP-J|-'], [5886, 'CP--|J'],
+		[16696, 'CP-N|-'], [11543, 'CP--|N'], [122, 'EP22-Adj|Adj'],
+		[10805, 'EP22-Opp|Opp'], [725, 'EP22-Adj|Opp'], [10806, 'EP22-Opp|Adj'],
+		[1440, 'EP3-Ua|-'], [10920, 'EP3-Ub|-'], [12, 'EP3--|Ua'],
+		[3, 'EP3--|Ub'], [11520, 'EP4-H|-'], [5160, 'EP4-Z|-'],
+		[16, 'EP4--|H'], [23, 'EP4--|Z'], [15977, 'EP24-Adj|W'],
+		[138, 'EP24-Adj|Oa'], [15969, 'EP24-Adj|Ob'], [10822, 'EP24-Opp|W'],
+		[10818, 'EP24-Opp|Oa'], [10809, 'EP24-Opp|Ob'], [10206, 'EP24-W|Adj'],
+		[15122, 'EP24-Oa|Adj'], [5881, 'EP24-Ob|Adj'], [10205, 'EP24-W|Opp'],
+		[15125, 'EP24-Oa|Opp'], [5885, 'EP24-Ob|Opp'], [15844, 'EP33-Ua|Ua'],
+		[10931, 'EP33-Ub|Ub'], [15848, 'EP33-Ua|Ub'], [844, 'EP33-Ub|Ua'],
+		[15856, 'EP34-Ua|H'], [10936, 'EP34-Ub|H'], [1463, 'EP34-Ua|Z'],
+		[10943, 'EP34-Ub|Z'], [11524, 'EP34-H|Ua'], [11523, 'EP34-H|Ub'],
+		[5172, 'EP34-Z|Ua'], [5163, 'EP34-Z|Ub'], [11536, 'EP44-H|H'],
+		[5183, 'EP44-Z|Z'], [11527, 'EP44-H|Z'], [16696, 'EP44-Z|H'],
+		[15138, 'EP44-Oa|Oa'], [15129, 'EP44-Oa|Ob'], [5889, 'EP44-Ob|Ob'],
+		[5898, 'EP44-Ob|Oa'], [16570, 'EP44-W|W'], [15137, 'EP44-Oa|W'],
+		[6498, 'EP44-W|Oa'], [5897, 'EP44-Ob|W'], [6489, 'EP44-W|Ob']
+	];
+	var cpepProbs = mathlib.valuedArray(cpep_map.length, 1);
+	var cpepNames = mathlib.idxArray(cpep_map, 1);
+	var oblPatterns = [
+		['1C', 0x1010, 1],
+		['1E', 0x0820, 1],
+		['3C', 0xabab, 1],
+		['3E', 0x2aa8, 1],
+		['4E', 0xaaaa, 1],
+		['Cadj', 0x5050, 1],
+		['Copp', 0x1111, 1],
+		['Gem', 0xe0c2, 1],
+		['Hazard', 0x5258, 1],
+		['I', 0x2288, 1],
+		['L', 0x28a0, 1],
+		['Shell', 0x70d0, 1],
+		['Squid', 0x4a68, 1],
+		['T', 0x72d8, 1],
+		['Tie', 0x6ce4, 1],
+		['ceArrow', 0x4860, 1],
+		['ceAxe', 0x9832, 1],
+		['ceBird', 0x5870, 1],
+		['ceBunny', 0x9a3a, 1],
+		['ceCut', 0x5a78, 0],
+		['ceKite', 0x78f0, 0],
+		['ceKnight', 0x68e0, 1],
+		['ceN', 0x66cc, 0],
+		['cePair', 0x60c0, 1],
+		['ceYoshi', 0x464c, 1],
+		['ceeThumb', 0xe8e2, 1],
+		['ecArrow', 0x4248, 1],
+		['ecAxe', 0xc862, 1],
+		['ecBird', 0xd052, 1],
+		['ecBunny', 0xca6a, 1],
+		['ecCut', 0xd25a, 0],
+		['ecKite', 0xf0d2, 0],
+		['ecKnight', 0xc24a, 1],
+		['ecN', 0xcc66, 0],
+		['ecPair', 0xc042, 1],
+		['ecYoshi', 0x4c64, 1],
+		['eecThumb', 0xe2ca, 1]
+	];
+	var obl_map = [], oblNames = [];
+	for (var i = 0; i < oblPatterns.length; i++) for (var j = 0; j < oblPatterns.length; j++) {
+		var u = oblPatterns[i], d = oblPatterns[j];
+		var uc = bitCount(u[1] & 0x55) | bitCount(u[1] & 0xaa) << 4;
+		var dc = bitCount(d[1] & 0x55) | bitCount(d[1] & 0xaa) << 4;
+		if (uc + dc == 0x44) {
+			obl_map.push(u[1] & 255 | d[1] & 0xff00);
+			oblNames.push(u[0] + '-' + d[0]);
+		}
+		if (u[2] && d[2] && uc == dc) {
+			obl_map.push(u[1] & 255 | (d[1] & 0xff00) ^ 0xff00);
+			oblNames.push(u[0] + '-' + d[0] + (uc == 0x22 ? '2' : ''));
+		}
+	}
+	var oblProbs = mathlib.valuedArray(obl_map.length, 1);
+
+	var cornerSlots = [1, 4, 7, 10, 12, 15, 18, 21];
+	var edgeSlots = [0, 3, 6, 9, 14, 17, 20, 23];
+
+	function buildSq1State(cc, corners, edges, ml) {
+		for (var i = 0; i < 8; i++) {
+			var c = corners[i] * 2 + 1;
+			cc.setPiece(cornerSlots[i], c);
+			cc.setPiece(cornerSlots[i] + 1, c);
+			cc.setPiece(edgeSlots[i], edges[i] * 2);
+		}
+		cc.ml = ml;
+		return cc;
+	}
+
+	function randomPoolPerm() {
+		var top = mathlib.rndPerm(4);
+		var bot = mathlib.rndPerm(4);
+		for (var i = 0; i < 4; i++) {
+			bot[i] += 4;
+		}
+		return top.concat(bot);
+	}
+
+	function randomAuf(cc) {
+		var top = rn(4) * 3;
+		var bot = rn(4) * 3;
+		if (top) {
+			cc.doMove(top);
+		}
+		if (bot) {
+			cc.doMove(-bot);
+		}
+	}
+
+	function oblState(mask, randomize) {
+		var corners = [];
+		var edges = [];
+		var cperm = randomize ? randomPoolPerm() : [0, 1, 2, 3, 4, 5, 6, 7];
+		var eperm = randomize ? randomPoolPerm() : [0, 1, 2, 3, 4, 5, 6, 7];
+		var cui = 0, cdi = 4, eui = 0, edi = 4;
+		for (var i = 0; i < 8; i++) {
+			corners[i] = (mask & 1) ? cperm[cdi++] : cperm[cui++];
+			edges[i] = (mask & 2) ? eperm[edi++] : eperm[eui++];
+			mask >>= 2;
+		}
+		return [corners, edges];
+	}
+	function getCPEPState(idx) {
+		var corners = [0, 1, 2, 3, 4, 5, 6, 7];
+		var edges = [0, 1, 2, 3, 4, 5, 6, 7];
+		setNPerm(idx < 8 ? corners : edges, cpep_map[idx][0], 8);
+		return [corners, edges];
+	}
+
+	function getCPEPScramble(type, length, cases) {
+		Shape_$clinit();
+		Square_$clinit();
+		var idx = scrMgr.fixCase(cases, cpepProbs);
+		var state = getCPEPState(idx);
+		var corners = state[0];
+		var edges = state[1];
+		if (idx < 8) {
+			edges = randomPoolPerm();
+		}
+		var cc = buildSq1State(new SqCubie, corners, edges, rn(2));
+		randomAuf(cc);
+		return Search_solution(search, cc);
+	}
+
+	function getOBLScramble(type, length, cases) {
+		Shape_$clinit();
+		Square_$clinit();
+		var mask = obl_map[scrMgr.fixCase(cases, oblProbs)];
+		var state = oblState(mask, true);
+		var cc = buildSq1State(new SqCubie, state[0], state[1], rn(2));
+		randomAuf(cc);
+		return Search_solution(search, cc);
+	}
+
+	function getCSPImage(cases, canvas) {
+		Shape_$clinit();
+		Square_$clinit();
+		CSPInit();
+		var idx = cspcases[scrMgr.fixCase(cases, cspprobs)][0];
+		var shape = Shape_ShapeIdx[idx];
+		var cc = new SqCubie;
+		var ci = 0;
+		var ei = 0;
+		for (var i = 0; i < 24; i++) {
+			var corner = (shape >> i) & 1;
+			var val = ((corner ? ci++ : ei++) << 1) | corner;
+			cc.setPiece(23 - i, val);
+			if (corner) {
+				cc.setPiece(22 - i, val);
+				i++;
+			}
+		}
+		if (!canvas) {
+			return [cc, false, null];
+		}
+		image.sqllImage(cc, null, canvas, 'shape', 1.1);
+	}
+
+	function getCPEPImage(cases, canvas) {
+		Shape_$clinit();
+		Square_$clinit();
+		var idx = scrMgr.fixCase(cases, cpepProbs);
+		var state = getCPEPState(idx);
+		var cc = buildSq1State(new SqCubie, state[0], state[1], 0);
+		if (!canvas) {
+			return [cc, false, null];
+		}
+		image.sqllImage(cc, null, canvas, 'full', 1.3);
+	}
+
+	function getOBLImage(cases, canvas) {
+		Shape_$clinit();
+		Square_$clinit();
+		var mask = obl_map[scrMgr.fixCase(cases, oblProbs)];
+		var state = oblState(mask, false);
+		var cc = buildSq1State(new SqCubie, state[0], state[1], 0);
+		if (!canvas) {
+			return [cc, false, null];
+		}
+		image.sqllImage(cc, null, canvas, 'obl', 1.3);
+	}
+
 	var pll_map = [
 		[0x1032, 0x3210], // H
 		[0x3102, 0x3210], // Ua
@@ -892,11 +1097,13 @@ var sq1 = (function(setNPerm, getNPerm, circle, rn) {
 		if (!canvas) {
 			return [cc, false, null];
 		}
-		image.sqllImage(cc, false, canvas);
+		image.sqllImage(cc, false, canvas, 'll', 1.3);
 	}
 
 	scrMgr.reg('sqrs', square1SolverGetRandomScramble);
-	scrMgr.reg('sqrcsp', getCSPScramble, [cspnames, cspprobs]);
+	scrMgr.reg('sqrcsp', getCSPScramble, [cspnames, cspprobs, getCSPImage]);
+	scrMgr.reg('sq1cpep', getCPEPScramble, [cpepNames, cpepProbs, getCPEPImage]);
+	scrMgr.reg('sq1obl', getOBLScramble, [oblNames, oblProbs, getOBLImage]);
 	scrMgr.reg('sq1pll', getPLLScramble, [pllnames, pllprobs, getPLLImage]);
 
 	return {

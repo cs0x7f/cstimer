@@ -153,7 +153,9 @@ var timer = execMain(function(regListener, regProp, getProp, pretty, ui, pushSig
 						voice = getProp('voiceIns') == '1' ? voicem12s : voicef12s;
 					}
 					voice.volume = ~~getProp('voiceVol') / 100;
-					voice.play();
+					try {
+						voice.play().catch($.noop);
+					} catch (e) {}
 				}
 			} else if (runningDiv !== rightDiv) {
 				setHtml(rightDiv, '');

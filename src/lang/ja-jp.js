@@ -87,7 +87,7 @@ var TOOLS_SOLVERS = 'ソルバー';
 var TOOLS_DLYSTAT = '日別の統計';
 var TOOLS_DLYHEAT_CURSESSION = 'Current Session';
 var TOOLS_DLYHEAT_ALLSESSION = 'All Sessions';
-var TOOLS_DLYSTAT1 = '期間|開始日|週';
+var TOOLS_DLYSTAT1 = '期間|タイムゾーン|週';
 var TOOLS_DLYSTAT_OPT1 = '日|週|月|年';
 var TOOLS_DLYSTAT_OPT2 = '日|月|火|水|木|金|土';
 var TOOLS_SYNCSEED = '共通スクランブル';
@@ -343,6 +343,8 @@ var scrdata = [
 	['スクエア１', [
 		["ランダム状態 (WCA)", "sqrs", 0],
 		["CSP", "sqrcsp", 0],
+		["CPEP", "sq1cpep", 0],
+		["OBL", "sq1obl", 0],
 		["PLL", "sq1pll", 0],
 		['face turn metric', "sq1h", 40],
 		['twist metric', "sq1t", 20]

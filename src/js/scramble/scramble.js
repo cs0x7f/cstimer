@@ -692,8 +692,6 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 				}
 				var img = $('<img>');
 				imgGen(idx, img);
-				img.width('5em');
-				img.height('5em');
 				label.append(img);
 			}
 

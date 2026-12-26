@@ -87,7 +87,7 @@ var TOOLS_SOLVERS = '해법';
 var TOOLS_DLYSTAT = 'Daily Statistics';
 var TOOLS_DLYHEAT_CURSESSION = 'Current Session';
 var TOOLS_DLYHEAT_ALLSESSION = 'All Sessions';
-var TOOLS_DLYSTAT1 = 'Period|Day starts at|Week starts on';
+var TOOLS_DLYSTAT1 = 'Period|Timezone|Week starts on';
 var TOOLS_DLYSTAT_OPT1 = 'day|week|month|year';
 var TOOLS_DLYSTAT_OPT2 = 'Sun|Mon|Tue|Wed|Thu|Fri|Sat';
 var TOOLS_SYNCSEED = '공통 섞기';
@@ -343,6 +343,8 @@ var scrdata = [
 	['스퀘어-1', [
 		["무작위 상태 (WCA)", "sqrs", 0],
 		["CSP", "sqrcsp", 0],
+		["CPEP", "sq1cpep", 0],
+		["OBL", "sq1obl", 0],
 		["PLL", "sq1pll", 0],
 		['면회전 계량', "sq1h", 40],
 		['연회전 계량', "sq1t", 20]

@@ -87,7 +87,7 @@ var TOOLS_SOLVERS = 'Cборщики';
 var TOOLS_DLYSTAT = 'Ежедневная статистика';
 var TOOLS_DLYHEAT_CURSESSION = 'Current Session';
 var TOOLS_DLYHEAT_ALLSESSION = 'All Sessions';
-var TOOLS_DLYSTAT1 = 'Период|Начало дня|Неделя';
+var TOOLS_DLYSTAT1 = 'Период|Часовой пояс|Неделя';
 var TOOLS_DLYSTAT_OPT1 = 'день|неделя|месяц|год';
 var TOOLS_DLYSTAT_OPT2 = 'Вс|Пн|Вт|Ср|Чт|Пт|Сб';
 var TOOLS_SYNCSEED = 'Обычный скрамбл';
@@ -343,6 +343,8 @@ var scrdata = [
 	['Скваер', [
 		["случайное состояние (WCA)", "sqrs", 0],
 		["CSP", "sqrcsp", 0],
+		["CPEP", "sq1cpep", 0],
+		["OBL", "sq1obl", 0],
 		["PLL", "sq1pll", 0],
 		['метрическое вращение граней', "sq1h", 40],
 		['метрическое вращение', "sq1t", 20]

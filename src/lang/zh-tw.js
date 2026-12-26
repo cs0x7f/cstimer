@@ -87,7 +87,7 @@ var TOOLS_SOLVERS = '速解小幫手';
 var TOOLS_DLYSTAT = '每日數據';
 var TOOLS_DLYHEAT_CURSESSION = 'Current Session';
 var TOOLS_DLYHEAT_ALLSESSION = 'All Sessions';
-var TOOLS_DLYSTAT1 = 'Period|Day starts at|Week starts on';
+var TOOLS_DLYSTAT1 = 'Period|Timezone|Week starts on';
 var TOOLS_DLYSTAT_OPT1 = '天|週|月|年';
 var TOOLS_DLYSTAT_OPT2 = '日|一|二|三|四|五|六';
 var TOOLS_SYNCSEED = '共同打亂';
@@ -343,6 +343,8 @@ var scrdata = [
 	['SQ-1', [
 		["隨機狀態 (WCA)", "sqrs", 0],
 		["CSP", "sqrcsp", 0],
+		["CPEP", "sq1cpep", 0],
+		["OBL", "sq1obl", 0],
 		["PLL", "sq1pll", 0],
 		['面轉演算法', "sq1h", 40],
 		['扭轉演算法', "sq1t", 20]

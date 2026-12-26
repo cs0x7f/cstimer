@@ -140,6 +140,7 @@ var image = (function() {
 			'L': '#f00',
 			'B': '#00f'
 		};
+		var gray = '#999';
 
 		var width = 45;
 
@@ -157,32 +158,34 @@ var image = (function() {
 			}
 		}
 
-		function drawPosit(svg, sc, colors, sq2sc, half) {
+		function drawPosit(svg, sc, colors, sq2sc, half, scale) {
+			scale = scale || 1;
 			for (var i = 0; i < (half ? 12 : 24); i++) {
-				var trans = i < 12 ? [width, sqb, sqb] : [width, sqb * 3, sqb];
+				var trans = i < 12 ? [width * scale, sqb / scale, sqb / scale] :
+					[width * scale, sqb * 3 / scale, sqb / scale];
 				var val = sc.pieceAt(i);
-				var colorUD = colors[udcol[val >= 8 ? 1 : 0]];
+				var colorUD = colors[udcol[val >= 8 ? 1 : 0]] || gray;
 				var cRot = -(i < 12 ? (i - 1) : (i - 6)) * PI / 6;
 				var eRot = -(i < 12 ? (i) : (i - 5)) * PI / 6;
 				if (val % 2 == 1) { // corner
 					if (sq2sc) {
 						var cLR = sq2sc.pieceAt(i) & 1;
 						cRot += cLR ? 0 : PI / 6;
-						drawPolygon(svg, colors[ccol[val - cLR]],
+						drawPolygon(svg, colors[ccol[val - cLR]] || gray,
 							Rotate(cLR ? cpr : cpl, cRot), trans);
 						drawPolygon(svg, colorUD,
 							Rotate(cLR ? cprs : cpls, cRot), trans);
 					} else {
-						drawPolygon(svg, colors[ccol[val - 1]],
+						drawPolygon(svg, colors[ccol[val - 1]] || gray,
 							Rotate(cpr, cRot), trans);
-						drawPolygon(svg, colors[ccol[val]],
+						drawPolygon(svg, colors[ccol[val]] || gray,
 							Rotate(cpl, cRot), trans);
 						drawPolygon(svg, colorUD,
 							Rotate(cps, cRot), trans);
 						i++;
 					}
 				} else { // edge
-					drawPolygon(svg, colors[ecol[val]],
+					drawPolygon(svg, colors[ecol[val]] || gray,
 						Rotate(ep, eRot), trans);
 					drawPolygon(svg, colorUD,
 						Rotate(eps, eRot), trans);
@@ -190,22 +193,26 @@ var image = (function() {
 			}
 		}
 
-		function llImage(sc, sq2sc, img) {
+		function llImage(sc, sq2sc, img, mode, scale) {
 			var svg = new $.svg();
 			var cols = kernel.getProp('colsq1').match(colre);
-			colors = {
-				'U': cols[0],
-				'R': cols[1],
-				'F': cols[2],
-				'D': cols[3],
-				'L': cols[4],
-				'B': cols[5]
-			};
-			svg.width = 2 * sqb * width;
+			colors = {};
+			if (mode != 'shape') {
+				colors['U'] = cols[0];
+				colors['D'] = cols[3];
+			}
+			if (mode != 'shape' && mode != 'obl') {
+				colors['R'] = cols[1];
+				colors['F'] = cols[2];
+				colors['L'] = cols[4];
+				colors['B'] = cols[5];
+			}
+			svg.width = (mode == 'll' ? 2 : 4) * sqb * width;
 			svg.height = 2 * sqb * width;
-			drawPosit(svg, sc, colors, sq2sc, true);
+			drawPosit(svg, sc, colors, sq2sc, mode == 'll', scale);
 			if (img) {
 				img.attr('src', 'data:image/svg+xml;base64,' + btoa(svg.render()));
+				img.css('object-fit', 'contain');
 			}
 			return svg;
 		}

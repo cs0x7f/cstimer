@@ -87,7 +87,7 @@ var TOOLS_SOLVERS = '求解器';
 var TOOLS_DLYSTAT = '逐日统计';
 var TOOLS_DLYHEAT_CURSESSION = '当前分组';
 var TOOLS_DLYHEAT_ALLSESSION = '全部分组';
-var TOOLS_DLYSTAT1 = '周期|每天起始时刻|每周起始日';
+var TOOLS_DLYSTAT1 = '周期|时区|每周起始日';
 var TOOLS_DLYSTAT_OPT1 = '天|周|月|年';
 var TOOLS_DLYSTAT_OPT2 = '日|一|二|三|四|五|六';
 var TOOLS_SYNCSEED = '公共打乱';
@@ -343,6 +343,8 @@ var scrdata = [
 	['Square-1', [
 		["随机状态 (WCA)", "sqrs", 0],
 		["CSP", "sqrcsp", 0],
+		["CPEP", "sq1cpep", 0],
+		["OBL", "sq1obl", 0],
 		["PLL", "sq1pll", 0],
 		['ftm', "sq1h", 40],
 		['ttm', "sq1t", 20]

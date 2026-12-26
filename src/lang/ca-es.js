@@ -87,7 +87,7 @@ var TOOLS_SOLVERS = 'Solucionadors';
 var TOOLS_DLYSTAT = 'Estadístiques Diàries';
 var TOOLS_DLYHEAT_CURSESSION = 'Current Session';
 var TOOLS_DLYHEAT_ALLSESSION = 'All Sessions';
-var TOOLS_DLYSTAT1 = 'Periode|Començament de Dia|Setmana';
+var TOOLS_DLYSTAT1 = 'Periode|Zona horària|Setmana';
 var TOOLS_DLYSTAT_OPT1 = 'dia|setmana|mes|any';
 var TOOLS_DLYSTAT_OPT2 = 'Sun|Mon|Tue|Wed|Thu|Fri|Sat';
 var TOOLS_SYNCSEED = 'Barreja Comuna';
@@ -343,6 +343,8 @@ var scrdata = [
 	['Square-1', [
 		["estat aleatori (WCA)", "sqrs", 0],
 		["CSP", "sqrcsp", 0],
+		["CPEP", "sq1cpep", 0],
+		["OBL", "sq1obl", 0],
 		["PLL", "sq1pll", 0],
 		['Mètrica de gir de cara', "sq1h", 40],
 		['Mètrica de gir', "sq1t", 20]

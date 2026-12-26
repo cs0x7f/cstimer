@@ -87,7 +87,7 @@ var TOOLS_SOLVERS = 'Solveurs';
 var TOOLS_DLYSTAT = 'Stats quotidiennes';
 var TOOLS_DLYHEAT_CURSESSION = 'Current Session';
 var TOOLS_DLYHEAT_ALLSESSION = 'All Sessions';
-var TOOLS_DLYSTAT1 = 'Période|Début de journée|Semaine';
+var TOOLS_DLYSTAT1 = 'Période|Fuseau horaire|Semaine';
 var TOOLS_DLYSTAT_OPT1 = 'jour|semaine|mois|année';
 var TOOLS_DLYSTAT_OPT2 = 'Dim|Lun|Mar|Mer|Jeu|Ven|Sam';
 var TOOLS_SYNCSEED = 'Mélange classique';
@@ -343,6 +343,8 @@ var scrdata = [
 	['Square-1', [
 		["état aléatoire (WCA)", "sqrs", 0],
 		["CSP", "sqrcsp", 0],
+		["CPEP", "sq1cpep", 0],
+		["OBL", "sq1obl", 0],
 		["PLL", "sq1pll", 0],
 		['métrique face à face', "sq1h", 40],
 		['torsion métrique', "sq1t", 20]

@@ -87,7 +87,7 @@ var TOOLS_SOLVERS = 'Risolutori';
 var TOOLS_DLYSTAT = 'Statistiche giornaliere';
 var TOOLS_DLYHEAT_CURSESSION = 'Current Session';
 var TOOLS_DLYHEAT_ALLSESSION = 'All Sessions';
-var TOOLS_DLYSTAT1 = 'Periodo|Inizio del giorno|Settimana';
+var TOOLS_DLYSTAT1 = 'Periodo|Fuso orario|Settimana';
 var TOOLS_DLYSTAT_OPT1 = 'giorno|settimana|mese|anno';
 var TOOLS_DLYSTAT_OPT2 = 'Dom|Lun|Mar|Mer|Gio|Ven|Sab';
 var TOOLS_SYNCSEED = 'Scramble comune';
@@ -343,6 +343,8 @@ var scrdata = [
 	['Square-1', [
 		["stato casuale (WCA)", "sqrs", 0],
 		["CSP", "sqrcsp", 0],
+		["CPEP", "sq1cpep", 0],
+		["OBL", "sq1obl", 0],
 		["PLL", "sq1pll", 0],
 		['Giro della faccia metrica', "sq1h", 40],
 		['torsione metrica', "sq1t", 20]
