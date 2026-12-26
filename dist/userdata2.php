@@ -1,6 +1,6 @@
 <?php
 	foreach ($_POST as $v) if (!is_string($v)) { http_response_code(400); exit; }
-	define('CSTIMER_USERDATA_LOGFILE', 'logfile');
+	define('CSTIMER_USERDATA_LOGFILE', getenv('CSTIMER_USERDATA_LOGPREFIX') . date('Y-m-d') . '.log');
 
 	if (!isset($_POST['id']) || empty($_POST['id']) || strlen($_POST['id']) >= 250) {
 		echo '{"retcode":400,"reason":"invalid uid"}';

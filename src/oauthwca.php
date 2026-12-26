@@ -21,7 +21,7 @@ $wca = new WcaOauth(array(
 	'scope' => 'public'
 ));
 
-if(isset($_REQUEST["code"]) && !empty($_REQUEST["code"])) {
+if(isset($_REQUEST["code"]) && !empty($_REQUEST["code"]) && is_string($_REQUEST["code"])) {
 	try {
 		$wca->fetchAccessToken($_REQUEST['code']);
 		$user = $wca->getUser();
