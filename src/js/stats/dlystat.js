@@ -30,8 +30,19 @@ execMain(function() {
 	var incTd = $('<td class="click">').html('+');
 	var decTd = $('<td class="click">').html('-');
 
-	function getPidx(timestamp, period, offset, sow) {
-		timestamp -= offset;
+	// timezone offset in seconds at the given moment, it changes with DST
+	function tzOffset(timestamp) {
+		return new Date(timestamp * 1000).getTimezoneOffset() * 60;
+	}
+
+	// format the local date of a day index
+	function day2str(day, format) {
+		var noon = day * 86400 + 43200;
+		return mathlib.time2str(noon + tzOffset(noon), format);
+	}
+
+	function getPidx(timestamp, period, sod, sow) {
+		timestamp -= sod + tzOffset(timestamp);
 		var date = new Date(timestamp * 1000);
 		switch (period) {
 			case 'd':
@@ -39,18 +50,18 @@ execMain(function() {
 			case 'w':
 				return ~~((timestamp / 86400 - sow) / 7);
 			case 'm':
-				return date.getFullYear() * 12 + date.getMonth();
+				return date.getUTCFullYear() * 12 + date.getUTCMonth();
 			case 'y':
-				return date.getFullYear();
+				return date.getUTCFullYear();
 		}
 	}
 
-	function pidx2str(pidx, period, offset, sow) {
+	function pidx2str(pidx, period, sow) {
 		switch (period) {
 			case 'd':
-				return mathlib.time2str(pidx * 86400 + offset, '%Y-%M-%D');
+				return day2str(pidx, '%Y-%M-%D');
 			case 'w':
-				return mathlib.time2str((pidx * 7 + sow) * 86400 + offset, 'Start@ %Y-%M-%D');
+				return day2str(pidx * 7 + sow, 'Start@ %Y-%M-%D');
 			case 'm':
 				return ~~(pidx / 12) + "-" + ("0" + (pidx % 12 + 1)).slice(-2);
 			case 'y':
@@ -114,9 +125,9 @@ execMain(function() {
 			return;
 		}
 		var period = dateSelect.val();
-		var offset = sodSelect.val() * 3600 + (new Date().getTimezoneOffset() * 60);
+		var sod = sodSelect.val() * 3600;
 		var sow = ~~sowSelect.val();
-		var curPidx = getPidx(+new Date / 1000, period, offset, sow);
+		var curPidx = getPidx(+new Date / 1000, period, sod, sow);
 		var table = $('<table class="table">');
 		var dlyStr = TOOLS_DLYSTAT1.split('|');
 		toolDiv.empty().append(
@@ -130,7 +141,7 @@ execMain(function() {
 		var tr0 = $('<tr>').append(prevTd.reclk(procClick), nextTd.reclk(procClick));
 		var tr1 = $('<tr>').append(incTd.reclk(procClick), decTd.reclk(procClick));
 		for (var i = 0; i < n_col; i++) {
-			tr0.append($('<td rowspan=2>').html(pidx2str(curPidx - i + idxPrev, period, offset, sow).replace(' ', '<br>')));
+			tr0.append($('<td rowspan=2>').html(pidx2str(curPidx - i + idxPrev, period, sow).replace(' ', '<br>')));
 		}
 		table.append(tr0, tr1);
 		for (var i = 0; i < rankIdx.length; i++) {
@@ -169,15 +180,14 @@ execMain(function() {
 		if (isHeat && heatEnabled) {
 			var heatKeys = getSessionKeys(true);
 			if (heatKeys == heatSessionKeys) {
-				genHeat(heatStat, new Date().getTimezoneOffset() * 60);
+				genHeat(heatStat);
 				return;
 			}
 			heatSessionKeys = heatKeys;
-			var off = new Date().getTimezoneOffset() * 60;
 			var idxs = heatIdxList();
 			var tag = ++heatTag;
 			genPeriodStat(idxs, function(ts) {
-				return ts < 946684800 ? null : Math.floor((ts - off) / 86400);
+				return ts < 946684800 ? null : getPidx(ts, 'd', 0);
 			}).then(function(ret) {
 				if (tag != heatTag) {
 					return;
@@ -189,7 +199,7 @@ execMain(function() {
 						heatStat[day] = (heatStat[day] || 0) + days[day][0];
 					}
 				}
-				genHeat(heatStat, off);
+				genHeat(heatStat);
 			});
 		}
 		if (!isHeat && tableEnabled) {
@@ -200,11 +210,11 @@ execMain(function() {
 			}
 			tableSessionKeys = tableKeys;
 			var curPeriod = dateSelect.val();
-			var curOffset = sodSelect.val() * 3600 + (new Date().getTimezoneOffset() * 60);
+			var curSod = sodSelect.val() * 3600;
 			var curSow = ~~sowSelect.val();
 			var tag = ++tableTag;
 			genPeriodStat(getSessionIdxList(), function(ts) {
-				return getPidx(ts, curPeriod, curOffset, curSow);
+				return getPidx(ts, curPeriod, curSod, curSow);
 			}).then(function(ret) {
 				if (tag != tableTag) {
 					return;
@@ -231,7 +241,6 @@ execMain(function() {
 	var heatInfo = $('<div style="display:inline-block;vertical-align:middle;margin-left:0.5rem;font-size:0.75rem;line-height:1rem;white-space:nowrap;"></div>');
 	var heatWeeks = [];
 	var heatMonthTotals = {};
-	var heatOff = 0;
 
 	function heatHover(e) {
 		var rect = this.getBoundingClientRect();
@@ -247,7 +256,7 @@ execMain(function() {
 		var day = heatWeeks[col];
 		var row = Math.floor((y - 1.0875) / 0.875);
 		if (row < 0) {
-			var ym = mathlib.time2str(day * 86400 + heatOff, '%Y-%M');
+			var ym = day2str(day, '%Y-%M');
 			var total = heatMonthTotals[ym] || 0;
 			if (total) {
 				heatInfo.html(ym + ': ' + total);
@@ -260,7 +269,7 @@ execMain(function() {
 		day += row;
 		var n = heatStat[day] || 0;
 		if (n) {
-			heatInfo.html(mathlib.time2str(day * 86400 + heatOff, '%Y-%M-%D') + ': ' + n);
+			heatInfo.html(day2str(day, '%Y-%M-%D') + ': ' + n);
 		}
 	}
 
@@ -326,11 +335,10 @@ execMain(function() {
 		});
 	}
 
-	function genHeat(stat, off) {
+	function genHeat(stat) {
 		heatGrid.empty();
 		heatWeeks = [];
 		heatMonthTotals = {};
-		heatOff = off;
 		var minDay = Infinity;
 		var maxDay = -Infinity;
 		for (var key in stat) {
@@ -341,7 +349,7 @@ execMain(function() {
 			if (dayKey > maxDay) {
 				maxDay = dayKey;
 			}
-			var monthKey = mathlib.time2str(dayKey * 86400 + off, '%Y-%M');
+			var monthKey = day2str(dayKey, '%Y-%M');
 			heatMonthTotals[monthKey] = (heatMonthTotals[monthKey] || 0) + stat[key];
 		}
 		if (minDay == Infinity) {
@@ -362,10 +370,10 @@ execMain(function() {
 		var headers = [];
 		for (var col = 0; col < cols;) {
 			var wd0 = (startWeek + col) * 7 - 4;
-			var mk = mathlib.time2str(wd0 * 86400 + off, '%Y-%M'), span = 0, hasData = false;
+			var mk = day2str(wd0, '%Y-%M'), span = 0, hasData = false;
 			while (col + span < cols) {
 				var wd2 = (startWeek + col + span) * 7 - 4;
-				if (mathlib.time2str(wd2 * 86400 + off, '%Y-%M') != mk) {
+				if (day2str(wd2, '%Y-%M') != mk) {
 					break;
 				}
 				for (var r = 0; r < 7; r++) {
@@ -474,16 +482,16 @@ execMain(function() {
 		stats.regUtil('dlystat', function(msg) {
 			if (msg[0] == 'push') {
 				var time = stats.timesAt(stats.getTimesStatsList().timesLen - 1);
-				var idx = ~~kernel.getProp('session'), off = new Date().getTimezoneOffset() * 60;
+				var idx = ~~kernel.getProp('session');
 				if (tableEnabled) {
 					var data = tableStat[idx] = tableStat[idx] || {};
-					var bucket = getPidx(time[3], dateSelect.val(), sodSelect.val() * 3600 + off, ~~sowSelect.val());
+					var bucket = getPidx(time[3], dateSelect.val(), sodSelect.val() * 3600, ~~sowSelect.val());
 					data[bucket] = data[bucket] || [0, 0];
 					data[bucket][0] += 1;
 					data[bucket][1] += time[0][0] != -1;
 				}
 				if (heatEnabled && $.inArray(idx, heatIdxList()) != -1) {
-					var day = Math.floor((time[3] - off) / 86400);
+					var day = getPidx(time[3], 'd', 0);
 					heatStat[day] = (heatStat[day] || 0) + 1;
 				}
 			} else {
