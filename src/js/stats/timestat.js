@@ -132,15 +132,15 @@ var TimeStat = execMain(function() {
 			var rbt = this.treesAvg[j] || sbtree.tree(this.timeSort);
 			if (this.timesLen == size - 1) {
 				for (var k = 0; k < size - 1; k++) {
-					rbt.insert(this.timeAt(k), k);
+					rbt.insert(this.timeAt(k), 0);
 				}
 				this.treesAvg[j] = rbt;
 				continue;
 			} else if (this.timesLen == size) {
 				this._bestAvg[j] = [];
-				rbt.insert(t, i);
+				rbt.insert(t, 0);
 			} else {
-				rbt.remove(this.timeAt(i - size)).insert(t, i);
+				rbt.remove(this.timeAt(i - size), 0).insert(t, 0);
 			}
 			var trimlr = this.avgSizes[j] < 0 ? [0, 0] : getNTrimLR(size);
 			var avgstd = rbt.avgstd(trimlr[0], size - trimlr[1]);
@@ -172,7 +172,7 @@ var TimeStat = execMain(function() {
 	TimeStat.prototype.toPop = function(next) {
 		var i = this.timesLen - 1;
 		var t = this.timeAt(i);
-		this.tree.remove(t);
+		this.tree.remove(t, i);
 		if (!next) {
 			this.bestTime = this.timesLen == 0 ? -1 : this.tree.rank(0);
 			this.bestTimeIndex = this.tree.find(this.bestTime);
@@ -190,10 +190,10 @@ var TimeStat = execMain(function() {
 			} else if (this.timesLen == size) {
 				this.lastAvg[j] = null;
 				this._bestAvg[j] = null;
-				rbt.remove(t);
+				rbt.remove(t, 0);
 				continue;
 			}
-			rbt.remove(t).insert(this.timeAt(i - size), i - size);
+			rbt.remove(t, 0).insert(this.timeAt(i - size), 0);
 			if (!next) {
 				var trimlr = this.avgSizes[j] < 0 ? [0, 0] : getNTrimLR(size);
 				var avgstd = rbt.avgstd(trimlr[0], size - trimlr[1]);
@@ -267,15 +267,15 @@ var TimeStat = execMain(function() {
 			var rbt = this.treesAvg[j] || sbtree.tree(this.timeSort);
 			if (this.timesLen != size - 1) {
 				toRemove = this.timeAt(this.timesLen - size);
-				rbt.remove(toRemove);
+				rbt.remove(toRemove, 0);
 			}
 			rbt.insert(0, 0);
 			bpa[j] = (rbt.rankOf(-1) < size - trimlr[1]) ? -1 : rbt.avgstd(trimlr[0], size - trimlr[1])[0];
-			rbt.remove(0).insert(-1, 0);
+			rbt.remove(0, 0).insert(-1, 0);
 			wpa[j] = (rbt.rankOf(-1) < size - trimlr[1]) ? -1 : rbt.avgstd(trimlr[0], size - trimlr[1])[0];
-			rbt.remove(-1);
+			rbt.remove(-1, 0);
 			if (this.timesLen != size - 1) {
-				rbt.insert(toRemove, this.timesLen - size);
+				rbt.insert(toRemove, 0);
 			}
 		}
 		return [bpa, wpa];
@@ -323,7 +323,7 @@ var TimeStat = execMain(function() {
 		}
 		var rbt = sbtree.tree(this.timeSort);
 		for (var j = 0; j < size; j++) {
-			rbt.insert(this.timeAt(start + j), j);
+			rbt.insert(this.timeAt(start + j), 0);
 		}
 		var avgstd = rbt.avgstd(trimlr[0], size - trimlr[1]);
 		var ret = [
@@ -331,7 +331,7 @@ var TimeStat = execMain(function() {
 		];
 		var start0 = start - size;
 		for (var i = size; i < length; i++) {
-			rbt.remove(this.timeAt(start0 + i)).insert(this.timeAt(start + i), j);
+			rbt.remove(this.timeAt(start0 + i), 0).insert(this.timeAt(start + i), 0);
 			avgstd = rbt.avgstd(trimlr[0], size - trimlr[1]);
 			ret.push([(rbt.rankOf(-1) < size - trimlr[1]) ? -1 : avgstd[0], avgstd[1] / 1000, rbt.rank(trimlr[0] - 1), rbt.rank(size - trimlr[1])]);
 		}

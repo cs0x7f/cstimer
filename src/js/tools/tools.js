@@ -66,7 +66,7 @@ var tools = (function() {
 			return "777";
 		} else if (/^pyr(s?[om]|l4e|top|nb|4c)$/.exec(scrambleType)) {
 			return "pyr";
-		} else if (/^skb(s?o|nb|ll)?$/.exec(scrambleType)) {
+		} else if (/^skb(s?o|nb|ll|l6c)?$/.exec(scrambleType)) {
 			return "skb";
 		} else if (/^sq(rs|1pll|1cpep|1obl|1[ht]|rcsp)$/.exec(scrambleType)) {
 			return "sq1";

@@ -138,6 +138,58 @@
 		return solvivy.toStr(solvivy.search([perm, twst], maxl).reverse(), "RLDB", "' ");
 	}
 
+	var l6c_map = [
+		[250, 'Double U1', 12],
+		[229, 'Double U2', 12],
+		[341, 'Super O1', 6],
+		[227, 'Super X1', 12],
+		[83, 'Super W1', 24],
+		[173, 'Super W2', 24],
+		[110, 'Super S1', 12],
+		[131, 'Super S2', 12],
+		[122, 'Double O1', 4],
+		[73, 'Double O2', 4],
+		[74, 'Double O3', 8]
+	];
+	var l6cNames = mathlib.idxArray(l6c_map, 1);
+	var l6cProbs = mathlib.idxArray(l6c_map, 2);
+
+	function getL6CScramble(type, length, cases) {
+		var arr = ctcord.set([], l6c_map[scrMgr.fixCase(cases, l6cProbs)][0]);
+		var rot = [0, 1, 2, 3, 4, 5];
+		var ori = mathlib.rn(24);
+		if (ori >= 8) {
+			mathlib.acycle(rot, [0, 1, 2], ori >> 3);
+			mathlib.acycle(rot, [5, 4, 3], ori >> 3);
+			ori &= 7;
+		}
+		if (ori >= 4) {
+			mathlib.acycle(rot, [0, 1, 5, 4], 2);
+			ori &= 3;
+		}
+		if (ori >= 1) {
+			mathlib.acycle(rot, [1, 2, 4, 3], ori);
+		}
+		var np = [];
+		for (var i = 0; i < 6; i++) {
+			np[rot[i]] = rot[arr[i]];
+		}
+		var state = ctcord.get(np) * 12;
+		return sol2str(solv.search([state, 0], 0).reverse());
+	}
+
+	function getL6CImage(cases, canvas) {
+		if (!canvas) {
+			return;
+		}
+		var idx = scrMgr.fixCase(cases, l6cProbs);
+		var scr = sol2str(solv.search([l6c_map[idx][0] * 12, 0], 0).reverse());
+		var svg = image.draw(['skb', scr], false);
+		canvas.attr('src', 'data:image/svg+xml;base64,' + btoa(svg.render()));
+		canvas.css('object-fit', 'contain');
+	}
+
 	scrMgr.reg(['skbo', 'skbso', 'skbnb', 'skbll'], getScramble)(['ivyo', 'ivyso'], getScrambleIvy);
+	scrMgr.reg('skbl6c', getL6CScramble, [l6cNames, l6cProbs, getL6CImage]);
 
 })();

@@ -338,7 +338,8 @@ var scrdata = [
 		['最少步', "skbo", 0],
 		['随机转动', "skb", 25],
 		['No bar', "skbnb", 0],
-		['顶层训练', "skbll", 0]
+		['顶层训练', "skbll", 0],
+		['L6C', "skbl6c", 0]
 	]],
 	['Square-1', [
 		["随机状态 (WCA)", "sqrs", 0],

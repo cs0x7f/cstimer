@@ -338,7 +338,8 @@ var scrdata = [
 		['optimaal', "skbo", 0],
 		['willekeurige draai', "skb", 25],
 		['No bar', "skbnb", 0],
-		['Laatste laag', "skbll", 0]
+		['Laatste laag', "skbll", 0],
+		['L6C', "skbl6c", 0]
 	]],
 	['Square-1', [
 		["willekeurige staat (WCA)", "sqrs", 0],

@@ -338,7 +338,8 @@ var scrdata = [
 		['ottimale', "skbo", 0],
 		['mossa casuale', "skb", 25],
 		['No bar', "skbnb", 0],
-		['last layer', "skbll", 0]
+		['last layer', "skbll", 0],
+		['L6C', "skbl6c", 0]
 	]],
 	['Square-1', [
 		["stato casuale (WCA)", "sqrs", 0],

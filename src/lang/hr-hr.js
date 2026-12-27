@@ -338,7 +338,8 @@ var scrdata = [
 		['optimalno', "skbo", 0],
 		['nasumični potez', "skb", 25],
 		['No bar', "skbnb", 0],
-		['zadnji sloj', "skbll", 0]
+		['zadnji sloj', "skbll", 0],
+		['L6C', "skbl6c", 0]
 	]],
 	['Square-1', [
 		["nasumično stanje (WCA)", "sqrs", 0],

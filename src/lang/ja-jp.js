@@ -338,7 +338,8 @@ var scrdata = [
 		['最適', "skbo", 0],
 		['ランダムムーブ', "skb", 25],
 		['No bar', "skbnb", 0],
-		['last layer', "skbll", 0]
+		['last layer', "skbll", 0],
+		['L6C', "skbl6c", 0]
 	]],
 	['スクエア１', [
 		["ランダム状態 (WCA)", "sqrs", 0],

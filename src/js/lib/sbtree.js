@@ -40,10 +40,11 @@ var sbtree = (function() {
 	SBTree.prototype.find = function(key) {
 		var node = this.root;
 		while (node != NULL_NODE) {
-			if (key == node.k) {
+			var cmp = this.cmp(node.k, key);
+			if (cmp == 0) {
 				return node.v;
 			}
-			node = node.get(this.cmp(node.k, key) < 0);
+			node = node.get(cmp < 0);
 		}
 		return undefined;
 	};
@@ -128,7 +129,8 @@ var sbtree = (function() {
 		node.size += 1;
 		node.sum += key;
 		node.sk2 += Math.pow(key, 2);
-		var dir = this.cmp(node.k, key) < 0;
+		var cmp = this.cmp(node.k, key);
+		var dir = cmp < 0 || (cmp == 0 && node.v < value);
 		node.set(dir, this.insertR(node.get(dir), key, value));
 		if (node.get(dir).get(dir).size > node.get(!dir).size) {
 			node = single_rotate(node, !dir);
@@ -143,19 +145,20 @@ var sbtree = (function() {
 		return this;
 	};
 
-	SBTree.prototype.remove = function(key) {
-		this.root = this.removeR(this.root, key);
+	SBTree.prototype.remove = function(key, value) {
+		this.root = this.removeR(this.root, key, value);
 		return this;
 	};
 
-	SBTree.prototype.removeR = function(node, key) {
+	SBTree.prototype.removeR = function(node, key, value) {
 		if (node == NULL_NODE) {
 			return NULL_NODE;
 		}
 		node.size -= 1;
 		node.sum -= key;
 		node.sk2 -= Math.pow(key, 2);
-		if (node.k == key) {
+		var cmp = this.cmp(node.k, key);
+		if (cmp == 0 && node.v == value) {
 			if (node.left == NULL_NODE || node.right == NULL_NODE) {
 				return node.get(node.left == NULL_NODE);
 			} else {
@@ -166,10 +169,11 @@ var sbtree = (function() {
 				node.k = heir.k;
 				node.v = heir.v;
 				key = heir.k;
+				value = heir.v;
 			}
 		}
-		var dir = this.cmp(node.k, key) < 0;
-		node.set(dir, this.removeR(node.get(dir), key));
+		var dir = cmp < 0 || (cmp == 0 && node.v < value);
+		node.set(dir, this.removeR(node.get(dir), key, value));
 		return node;
 	};
 

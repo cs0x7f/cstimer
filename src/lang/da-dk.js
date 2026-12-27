@@ -338,7 +338,8 @@ var scrdata = [
 		['Optimal', "skbo", 0],
 		['tilfældig træk', "skb", 25],
 		['No bar', "skbnb", 0],
-		['sidste lag', "skbll", 0]
+		['sidste lag', "skbll", 0],
+		['L6C', "skbl6c", 0]
 	]],
 	['Firkant-1', [
 		["tilfældig tilstand (WCA)", "sqrs", 0],

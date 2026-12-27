@@ -338,7 +338,8 @@ var scrdata = [
 		['ideal', "skbo", 0],
 		['Rastgele hamle', "skb", 25],
 		['No bar', "skbnb", 0],
-		['son katman', "skbll", 0]
+		['son katman', "skbll", 0],
+		['L6C', "skbl6c", 0]
 	]],
 	['Kare-1', [
 		["Rastgele Durum (WCA)", "sqrs", 0],

@@ -338,7 +338,8 @@ var scrdata = [
 		['optimální', "skbo", 0],
 		['náhodný tah', "skb", 25],
 		['No bar', "skbnb", 0],
-		['poslední vrstva', "skbll", 0]
+		['poslední vrstva', "skbll", 0],
+		['L6C', "skbl6c", 0]
 	]],
 	['Square-1', [
 		["náhodný stav (WCA)", "sqrs", 0],

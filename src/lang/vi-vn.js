@@ -338,7 +338,8 @@ var scrdata = [
 		['optimal', "skbo", 0],
 		['random move', "skb", 25],
 		['No bar', "skbnb", 0],
-		['tầng 3', "skbll", 0]
+		['tầng 3', "skbll", 0],
+		['L6C', "skbl6c", 0]
 	]],
 	['Rubik square ', [
 		["random state (WCA)", "sqrs", 0],

@@ -338,7 +338,8 @@ var scrdata = [
 		['Optimalt', "skbo", 0],
 		['Tilfeldig trekk', "skb", 25],
 		['No bar', "skbnb", 0],
-		['Siste rad', "skbll", 0]
+		['Siste rad', "skbll", 0],
+		['L6C', "skbl6c", 0]
 	]],
 	['Square-1', [
 		["tilfeldig tilstand (WCA)", "sqrs", 0],

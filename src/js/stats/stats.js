@@ -891,13 +891,16 @@ var stats = execMain(function(kpretty, round, kpround) {
 				trimList[i] += start;
 			}
 		}
+		var exportTimes = [];
 		for (var i = 0; i < nsolves; i++) {
-			s.push(detailTimeLine(kernel.getProp('absidx') ? start + i : i, timesAt(start + i), trimList));
+			var time = timesAt(start + i);
+			exportTimes.push(time);
+			s.push(detailTimeLine(kernel.getProp('absidx') ? start + i : i, time, trimList));
 		}
 		s = s.join("").slice(0, -2);
 		stext.val(s);
 		kernel.showDialog([stext, clearText, undefined, clearText, [STATS_EXPORTCSV, function() {
-			exportCSV(times_stats, timesAt, start, nsolves);
+			exportCSV(exportTimes);
 			return false;
 		}], [COPY_LANG, function() {
 			$.clipboardCopy(s).then(logohint.push.bind(logohint, COPY_LANG));
@@ -914,8 +917,8 @@ var stats = execMain(function(kpretty, round, kpround) {
 		return val;
 	}
 
-	function exportCSV(times_stats, timesAt, start, nsolves) {
-		if (times_stats.timesLen == 0) return;
+	function exportCSV(times) {
+		if (!times || times.length == 0) return;
 		if (!window.Blob) {
 			$.alert(STATS_BROWSER);
 		}
@@ -923,8 +926,9 @@ var stats = execMain(function(kpretty, round, kpround) {
 		for (var i = 0; i < curDim; i++) {
 			s[0] += ";P." + (i + 1);
 		}
-		for (var i = 0; i < nsolves; i++) {
-			var time = timesAt(start + i);
+		for (var i = 0; i < times.length; i++) {
+			var time = times[i];
+			if (!time) continue;
 			var line = [];
 			line.push(i + 1);
 			line.push(pretty(time[0], true));
@@ -1325,11 +1329,7 @@ var stats = execMain(function(kpretty, round, kpround) {
 					break;
 				case 'v':
 					storage.get(idx).then(function(newTimes) {
-						exportCSV(new TimeStat([], newTimes.length, function(times, idx) {
-							return (times[idx][0][0] == -1) ? -1 : (~~((times[idx][0][0] + times[idx][0][1]) / roundMilli)) * roundMilli;
-						}.bind(undefined, newTimes)), function(times, idx) {
-							return times[idx];
-						}.bind(undefined, newTimes), 0, newTimes.length);
+						exportCSV(newTimes);
 					});
 					break;
 				default:
@@ -1679,11 +1679,14 @@ var stats = execMain(function(kpretty, round, kpround) {
 		s.push(hlstr[8].replace("%v", prettyFunc[1](sessionavg[0])).replace("%sgm", trim(sessionavg[1], 2)).replace(/[{}]/g, ""));
 		s.push(hlstr[9].replace("%v", prettyFunc[1](sessionmean) + '\n'));
 
+		var exportTimes = [];
 		if (length != 0) {
 			s.push(hlstr[10]);
 			var timeStr = [];
 			for (var i = 0; i < length; i++) {
-				timeStr.push(detailTimeLine(i, timesAt(i), []));
+				var time = timesAt(i);
+				exportTimes.push(time);
+				timeStr.push(detailTimeLine(i, time, []));
 			}
 			timeStr = timeStr.join("").slice(0, -2);
 			s.push(timeStr);
@@ -1691,7 +1694,7 @@ var stats = execMain(function(kpretty, round, kpround) {
 		s = s.join("\n");
 		stext.val(s);
 		kernel.showDialog([stext, clearText, undefined, clearText, [STATS_EXPORTCSV, function() {
-			exportCSV(times_stats, timesAt, 0, length);
+			exportCSV(exportTimes);
 			return false;
 		}], [COPY_LANG, function() {
 			$.clipboardCopy(s).then(logohint.push.bind(logohint, COPY_LANG));

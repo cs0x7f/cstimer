@@ -338,7 +338,8 @@ var scrdata = [
 		['Optimal', "skbo", 0],
 		['Slumpmässigt drag', "skb", 25],
 		['No bar', "skbnb", 0],
-		['sista lagret', "skbll", 0]
+		['sista lagret', "skbll", 0],
+		['L6C', "skbl6c", 0]
 	]],
 	['Square-1', [
 		["Slumpmässigt tillstånd (WCA)", "sqrs", 0],

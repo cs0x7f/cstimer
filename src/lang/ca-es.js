@@ -338,7 +338,8 @@ var scrdata = [
 		['òptim', "skbo", 0],
 		['moviment aleatori', "skb", 25],
 		['No bar', "skbnb", 0],
-		['Última capa', "skbll", 0]
+		['Última capa', "skbll", 0],
+		['L6C', "skbl6c", 0]
 	]],
 	['Square-1', [
 		["estat aleatori (WCA)", "sqrs", 0],

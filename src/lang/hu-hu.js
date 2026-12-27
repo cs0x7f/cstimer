@@ -338,7 +338,8 @@ var scrdata = [
 		['optimális', "skbo", 0],
 		['véletlen mozdulat', "skb", 25],
 		['No bar', "skbnb", 0],
-		['utolsó réteg', "skbll", 0]
+		['utolsó réteg', "skbll", 0],
+		['L6C', "skbl6c", 0]
 	]],
 	['Square-1', [
 		["véletlen állapot (WCA)", "sqrs", 0],
