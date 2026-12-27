@@ -69,7 +69,7 @@ var logohint = execMain(function() {
 		logocc = logo.children().children();
 		logocc.bind('oanimationend animationend webkitAnimationEnd', msgFinished);
 		var about = $('#about');
-		var title = about.children('h1').appendTo(kernel.temp).html();
+		var title = about.children('h1').appendTo(kernel.temp).text();
 		logo.mouseenter(function() {
 			isMouseIn = true;
 			render();

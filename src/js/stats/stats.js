@@ -417,8 +417,10 @@ var stats = execMain(function(kpretty, round, kpround) {
 				return;
 			}
 			if (which == 'p') {
-				var selected = {" OK ": 0, " +2 ": 2000, " DNF ": -1}[target.html()];
-				setPenalty(selected, cfmIdx);
+				var selected = {"OK": 0, "+2": 2000, "DNF": -1}[$.trim(target.text())];
+				if (selected != undefined) {
+					setPenalty(selected, cfmIdx);
+				}
 			} else if (which == 'd') {
 				if (delIdx(cfmIdx)) {
 					cfmIdx = undefined;
@@ -577,7 +579,7 @@ var stats = execMain(function(kpretty, round, kpround) {
 
 	function procClick(e) {
 		var target = $(e.target);
-		if (!target.is('td,td>span') || target.html() == '-') {
+		if (!target.is('td,td>span') || target.text() == '-') {
 			return;
 		}
 		if (target.is('td>span')) {
@@ -585,7 +587,7 @@ var stats = execMain(function(kpretty, round, kpround) {
 		}
 		var prev = target.prevAll();
 		var row = prev.length;
-		var idx = ~~(row == 0 ? target : prev.eq(-1)).html().replace("*", "") - 1;
+		var idx = ~~(row == 0 ? target : prev.eq(-1)).text().replace("*", "") - 1;
 		if (row > 4 || row < 0) {
 			return;
 		}
@@ -1265,7 +1267,7 @@ var stats = execMain(function(kpretty, round, kpround) {
 			if (child.length < 5) {
 				child = row.prev().children();
 			}
-			var rank = ~~child.first().html().replace(/-.*$/, "");
+			var rank = ~~child.first().text().replace(/-.*$/, "");
 			var idx = ssSorted[rank - 1];
 			switch (target.attr('data') || target.val()) {
 				case 'r':

@@ -887,7 +887,7 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 			}
 		} else if (signal == 'button' && value[0] == 'scramble') {
 			isEn = value[1];
-			if (isEn && sdiv.html() == '') {
+			if (isEn && sdiv.is(':empty')) {
 				genScramble();
 			}
 		} else if (signal == 'ctrl' && value[0] == 'scramble') {

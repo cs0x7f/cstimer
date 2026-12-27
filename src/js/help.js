@@ -16,7 +16,7 @@ var help = execMain(function(regProp, setProp, getProp) {
 		if ($(this).hasClass('enable')) {
 			return;
 		}
-		updateTable($(this).html());
+		updateTable($(this).text());
 	}
 
 	function updateTable(val) {
@@ -38,7 +38,7 @@ var help = execMain(function(regProp, setProp, getProp) {
 		}
 		elems.each(function(idx, elem) {
 			elem = $(elem);
-			if (elem.html() == val) {
+			if (elem.text() == val) {
 				elem.removeClass('disable').addClass('enable');
 			} else {
 				elem.removeClass('enable').addClass('disable');
@@ -61,7 +61,7 @@ var help = execMain(function(regProp, setProp, getProp) {
 			if (docs[m].position().top > 10) {
 				continue;
 			}
-			type = docs[m].is('h1, h2, h3') ? docs[m].html() : ABOUT_LANG;
+			type = docs[m].is('h1, h2, h3') ? docs[m].text() : ABOUT_LANG;
 		}
 		updateLeft(type);
 	}
@@ -70,7 +70,7 @@ var help = execMain(function(regProp, setProp, getProp) {
 		var elems = $('#about').children();
 		for (var i = 0; i < elems.length; i++) {
 			var elem = elems.eq(i);
-			var type = elem.appendTo(rightDiv).html();
+			var type = elem.appendTo(rightDiv).text();
 			if (elem.is('h1, h2, h3') && !elems.eq(i + 1).is('h1, h2, h3')) {
 				docs[type] = elem;
 			} else {

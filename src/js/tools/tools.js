@@ -180,7 +180,7 @@ var tools = (function() {
 					for (var i = 0; i < 4; i++) {
 						if (i < value[1]) {
 							divs[i].show();
-							if (fdivs[i].html() == '') {
+							if (fdivs[i].is(':empty')) {
 								execFunc(i, signal);
 							}
 						} else {
@@ -213,7 +213,7 @@ var tools = (function() {
 					return;
 				}
 				for (var i = 0; i < kernel.getProp('NTools'); i++) {
-					if (isEn && fdivs[i].html() == '') {
+					if (isEn && fdivs[i].is(':empty')) {
 						execFunc(i, signal);
 					}
 				}

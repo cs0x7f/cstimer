@@ -113,7 +113,7 @@ var kernel = execMain(function() {
 			var target = $(this);
 			var key = target.prop('name');
 			if (target.is('.opthelp')) {
-				if (target.html() == DEFAULT_HELP_SPAN) {
+				if (target.text() == DEFAULT_HELP_SPAN) {
 					target.html('<br>' + DEFAULT_HELP_SPAN + $('strong[data="opt_' + target.attr('data') + '"]').parent().html().split('</strong>. ')[1]);
 				} else {
 					target.html(DEFAULT_HELP_SPAN);

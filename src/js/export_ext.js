@@ -177,14 +177,14 @@ var exportExt = execMain(function() {
 		}
 		var gen = ++exportGen;
 		var target = $(e.target);
-		var rawText = target.html();
+		var rawText = target.text();
 		target.html('...');
 		uploadData(id, gen).then(function() {
 			gen == exportGen && $.alert(EXPORT_UPLOADED);
 		}, function() {
 			gen == exportGen && $.alert(EXPORT_ERROR);
 		}).then(function() {
-			target.html(rawText);
+			target.text(rawText);
 		});
 	}
 
@@ -208,7 +208,7 @@ var exportExt = execMain(function() {
 			return;
 		}
 		var target = $(e.target);
-		var rawText = target.html();
+		var rawText = target.text();
 		target.html(EXPORT_BTN.split('|')[0]);
 
 		var cntCallback = function(val) {
@@ -313,7 +313,7 @@ var exportExt = execMain(function() {
 			}
 			$.alert(EXPORT_ERROR + (msg ? ': ' + msg : ''));
 		}).then(function() {
-			target.html(rawText);
+			target.text(rawText);
 		});
 	}
 

@@ -457,7 +457,7 @@ var cross = (function(createMove, edgeMove, createPrun, setNPerm, getNPerm, Cnk,
 			curScramble = cubeutil.parseScramble(scramble, "FRUBLD");
 			var solutions = solve_cross(curScramble);
 			for (var face = 0; face < 6; face++) {
-				var span = $('<span class="sol"/>');
+				var span = $('<span class="sol"/>').data('face', face).data('mode', 'ec');
 				var clk = $('<span />').html('ec').addClass('click').click(ecClick);
 				span.append(faceStr[face] + "(", clk, "): " + rotIdx[face], tools.getSolutionSpan(solutions[face]), '<br>');
 				fdiv.append(span);
@@ -466,9 +466,9 @@ var cross = (function(createMove, edgeMove, createPrun, setNPerm, getNPerm, Cnk,
 
 		function ecClick() {
 			var span = $(this).parent();
-			var face = "DULRFB".indexOf(span.html()[0]);
+			var face = span.data('face');
 			var sol = solve_xcross(curScramble, face);
-			var clktxt = $(this).html();
+			var clktxt = span.data('mode');
 			if (clktxt == 'ec') {
 				sol = solve_xcross(curScramble, face);
 				clktxt = 'xx';
@@ -482,6 +482,7 @@ var cross = (function(createMove, edgeMove, createPrun, setNPerm, getNPerm, Cnk,
 				sol = solve_cross(curScramble)[face];
 				clktxt = 'ec';
 			}
+			span.data('mode', clktxt);
 			var clk = $('<span />').html(clktxt).addClass('click').click(ecClick);
 			span.empty().append(faceStr[face] + "(", clk, "): " + rotIdx[face], tools.getSolutionSpan(sol), '<br>');
 		}
