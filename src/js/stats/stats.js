@@ -1648,9 +1648,9 @@ var stats = execMain(function(kpretty, round, kpround) {
 	function getStats(times_stats, timesAt, title) {
 		var theStats = times_stats.getAllStats();
 		var numdnf = theStats[0];
-		var sessionavg = times_stats.runAvgMean(0, times.length)[0];
-		var sessionmean = theStats[1];
 		var length = times_stats.timesLen;
+		var sessionavg = times_stats.runAvgMean(0, length)[0];
+		var sessionmean = theStats[1];
 
 		var tstr = "";
 		if (kernel.getProp('printDate') && length > 2) {
@@ -1660,16 +1660,17 @@ var stats = execMain(function(kpretty, round, kpround) {
 				.replace("%e", mathlib.time2str(tend && tend[3]));
 			tstr = " (" + tstr + ")";
 		}
-		var prettyFunc = times_stats_table.prettyFunc || [kpretty, kpround];
+		var prettyFunc = times_stats.prettyFunc || [kpretty, kpround];
 		var s = [mathlib.time2str(+new Date / 1000, hlstr[3]) + tstr];
 		s.push(hlstr[4].replace("%d", (length - numdnf) + "/" + length) + '\n');
 		s.push(hlstr[5]);
 		s.push('    ' + hlstr[0] + ": " + prettyFunc[0](times_stats.bestTime));
 		s.push('    ' + hlstr[2] + ": " + prettyFunc[0](times_stats.worstTime) + "\n");
-		for (var j = 0; j < avgSizes.length; j++) {
-			var size = Math.abs(avgSizes[j]);
+		var statAvgSizes = times_stats.avgSizes;
+		for (var j = 0; j < statAvgSizes.length; j++) {
+			var size = Math.abs(statAvgSizes[j]);
 			if (length >= size) {
-				s.push(hlstr[7 - (avgSizes[j] >>> 31)].replace("%mk", size));
+				s.push(hlstr[7 - (statAvgSizes[j] >>> 31)].replace("%mk", size));
 				s.push('    ' + hlstr[1] + ": " + prettyFunc[1](times_stats.lastAvg[j][0]) + " (σ = " + trim(times_stats.lastAvg[j][1], 2) + ")");
 				s.push('    ' + hlstr[0] + ": " + prettyFunc[1](times_stats.bestAvg(j, 0)) + " (σ = " + trim(times_stats.bestAvg(j, 1), 2) + ")\n");
 			}

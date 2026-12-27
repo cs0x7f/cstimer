@@ -10,6 +10,7 @@ compile = java -jar $(closure) --use_types_for_optimization --language_out STABL
 isolation = --isolation_mode IIFE
 advanced = -O ADVANCED
 debugoff = --define='DEBUGM=false' --define='DEBUGWK=false'
+sourcemap =
 timerSrc = $(addprefix $(src)/js/, \
 lib/utillib.js \
 lib/extloader.js \
@@ -156,7 +157,7 @@ worker.js)
 cstimer = $(dest)/js/cstimer.js
 cstimer_ext = $(dest)/js/cstimer_ext.js
 cstimer_module = $(destnpm)/cstimer_module.js
-compileChunks = $(compile) $(debugoff) --chunk cstimer:$(words $(timerSrc)) --chunk cstimer_ext:$(words $(timerExtSrc)):cstimer --chunk_output_path_prefix $(dest)/js/ --chunk_output_type GLOBAL_NAMESPACE $(timerSrc) $(timerExtSrc)
+compileChunks = $(compile) $(debugoff) $(sourcemap) --chunk cstimer:$(words $(timerSrc)) --chunk cstimer_ext:$(words $(timerExtSrc)):cstimer --chunk_output_path_prefix $(dest)/js/ --chunk_output_type GLOBAL_NAMESPACE $(timerSrc) $(timerExtSrc)
 css = $(addprefix $(dest)/css/, $(shell ls $(src)/css))
 langJS = $(addprefix $(dest)/lang/, $(shell ls $(src)/lang/ | grep .*\.js))
 langSrc = $(addprefix $(src)/lang/, $(notdir $(langJS)))
@@ -166,6 +167,14 @@ langPHP = $(addprefix $(dest)/lang/, $(shell ls $(src)/lang/ | grep .*\.php))
 version := $(shell git describe --tags --always 2>/dev/null || echo Unspecified)
 
 all: $(cstimer) $(cstimer_ext) $(css) $(langJS) $(langPHP) version $(dest)/cache.manifest $(dest)/sw.js
+
+src:
+	@rm -f $(cstimer) $(cstimer_ext) $(cstimer).map $(cstimer_ext).map
+	@$(MAKE) --no-print-directory \
+		dest=$(dest) \
+		debugoff="--define='DEBUGM=true' --define='DEBUGWK=false'" \
+		sourcemap="--create_source_map %outname%.map --source_map_include_content --chunk_wrapper 'cstimer:%output%%n%//# sourceMappingURL=%basename%.map%n%' --chunk_wrapper 'cstimer_ext:%output%%n%//# sourceMappingURL=%basename%.map%n%'" \
+		all
 
 module: $(cstimer_module)
 
@@ -233,4 +242,4 @@ $(dest)/sw.js: $(cache) version
 	@sed -i '$$d' $@
 	@echo 'var CACHE_NAME = "cstimer_cache_'`cat $(cache) | md5sum | awk '{print $$1}'`'";' >> $@
 
-.PHONY: all clean version check
+.PHONY: all clean version check src
