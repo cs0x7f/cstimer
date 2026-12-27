@@ -254,13 +254,13 @@ execMain(function(timer) {
 				rawMoves.reverse();
 				var pretty = cubeutil.getPrettyReconstruction(rawMoves, solvingMethod);
 				var moveCnt = pretty.totalMoves;
-				giikerutil.setLastSolve(pretty.prettySolve);
+				var sol = giikerutil.tsLinearFix(rawMoves.flat());
+				giikerutil.setLastSolve(cubeutil.moveSeq2str(sol), pretty.prettySolve);
 				timer.curTime()[1] = locTime - timer.startTime();
 				timer.status(-1);
 				giikerutil.reSync();
 				timer.lcd.fixDisplay(false, true);
 				if (timer.curTime()[1] != 0) {
-					var sol = giikerutil.tsLinearFix(rawMoves.flat()); // fit deviceTime to locTime
 					var cnt = 0;
 					DEBUG && console.log('time fit, old=', timer.curTime());
 					for (var i = 0; i < rawMoves.length; i++) {

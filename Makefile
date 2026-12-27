@@ -74,7 +74,6 @@ tools/pat3x3gen.js \
 tools/metronome.js \
 tools/syncseed.js \
 tools/bldhelper.js \
-twisty/twistyreplay.js \
 shortcut.js \
 help.js \
 worker.js)
@@ -94,6 +93,7 @@ twisty/twistysq1.js \
 twisty/twistyskb.js \
 twisty/twistyclk.js \
 twisty/twistypoly.js \
+twisty/twistyreplay.js \
 twisty/qcube.js \
 twisty/qcubennn.js \
 twisty/qcubeminx.js \

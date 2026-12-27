@@ -1083,21 +1083,27 @@ var image = (function() {
 		img.width(svg.width * scale + 'em');
 		img.height(svg.height * scale + 'em');
 
-		if (recons && kernel.getProp('imgRep')) {
-			for (var i = 0; i < recons[1].length; i++) {
-				recons[1][i] = recons[1][i] + '@' + (i + 1) * 1000;
-			}
+		if (recons) {
 			recons[1] = recons[1].join(' ');
+		}
+		if (recons && kernel.getProp('imgRep')) {
 			img.reclk(function(recons) {
-				replay.popupReplay.apply(null, recons);
+				puzzleFactory.popupReplay.apply(null, recons);
 			}.bind(null, recons));
 		} else {
-			img.reclk(function(svg, scale) {
+			img.reclk(function(svg, scale, recons) {
 				var popImg = $('<img style="display:block;">');
 				popImg.attr('src', 'data:image/svg+xml;base64,' + btoa(svg.render()));
 				popImg.css('object-fit', 'contain');
-				kernel.showDialog([popImg, $.noop, undefined, $.noop], 'share', TOOLS_IMAGE);
-			}.bind(null, svg, scale));
+				var values = [popImg, $.noop, undefined, $.noop];
+				if (recons) {
+					values.push([STATS_REVIEW, function() {
+						puzzleFactory.popupReplay.apply(null, recons);
+						return false;
+					}]);
+				}
+				kernel.showDialog(values, 'share', TOOLS_IMAGE);
+			}.bind(null, svg, scale, recons));
 		}
 		return true;
 	}

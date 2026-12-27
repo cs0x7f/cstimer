@@ -1,4 +1,4 @@
-var replay = execMain(function() {
+execMain(function() {
 
 	var div;
 	var puzzleDiv;
@@ -6,6 +6,7 @@ var replay = execMain(function() {
 	var puzzle;
 	var options = {};;
 	var rawRecons;
+	var algRecons;
 	var autoOri = true;
 
 	var rangeTime;
@@ -29,6 +30,29 @@ var replay = execMain(function() {
 	var maxMoveLen = 0;
 
 	var vrcOriStr = VRCREPLAY_ORI.split('|');
+
+	function getAlgCubingUrl(alg, setup, puzzle) {
+		var dim = {
+			'222': '2x2x2',
+			'333': '3x3x3',
+			'444': '4x4x4',
+			'555': '5x5x5',
+			'666': '6x6x6',
+			'777': '7x7x7'
+		};
+		if (puzzle && !dim[puzzle] && typeof tools != 'undefined' && tools.puzzleType) {
+			puzzle = tools.puzzleType(puzzle) || puzzle;
+		}
+		if (!puzzle || !dim[puzzle]) {
+			puzzle = (typeof tools != 'undefined' && tools.getCurPuzzle && tools.getCurPuzzle()) || '333';
+		}
+		var url = 'https://alg.cubing.net/?alg=' + encodeURIComponent(alg || '') +
+			'&setup=' + encodeURIComponent(setup || '');
+		if (dim[puzzle]) {
+			url += '&puzzle=' + dim[puzzle];
+		}
+		return url;
+	}
 
 	function setStatus(_status) {
 		if (_status != status) {
@@ -229,21 +253,30 @@ var replay = execMain(function() {
 
 	function parseRecons(recons) {
 		rawRecons = recons;
-		algSpan.attr('href', cubeutil.getAlgCubingUrl(
-			(recons || '').replace(/@(\d+)/g, '/*$1*/').replace(/-/g, '&#45;'),
+		algSpan.attr('href', getAlgCubingUrl(
+			algRecons != undefined ? algRecons :
+				(recons || '').replace(/@(\d+)/g, '/*$1*/').replace(/-/g, '&#45;'),
 			curScramble || '',
 			puzzle
 		));
-		var movets = recons.split(' ');
+		var movets = (recons || '').replace(/\/\/[^\n]*/g, ' ').split(/\s+/);
 		var moves = [];
 		var tstamp = [];
+		var ts = 0;
 		for (var i = 0; i < movets.length; i++) {
-			var m = /^(.*)@(\d+)$/.exec(movets[i]);
-			if (!m) {
+			if (!movets[i]) {
 				continue;
 			}
-			moves.push(m[1]);
-			tstamp.push(~~m[2]);
+			var m = /^(.*)@(\d+)$/.exec(movets[i]);
+			if (m) {
+				ts = ~~m[2];
+				moves.push(m[1]);
+				tstamp.push(ts);
+			} else {
+				ts += 1000;
+				moves.push(movets[i]);
+				tstamp.push(ts);
+			}
 		}
 		var puzzleMoves = puzzleObj.parseScramble(moves.join(' '));
 		if (puzzleMoves.length != tstamp.length) {
@@ -271,7 +304,9 @@ var replay = execMain(function() {
 		startPlayMoves();
 	}
 
-	function popupReplay(scramble, recons, _puzzle) {
+	function openReplay(container, scramble, recons, _puzzle, _algRecons) {
+		initDom(container);
+		algRecons = _algRecons;
 		puzzle = _puzzle || tools.puzzleType(tools.getCurScramble()[0]) || '333';
 		// Accept scramble types (222so) or puzzle ids (222)
 		if (tools.puzzleType(puzzle)) {
@@ -291,35 +326,34 @@ var replay = execMain(function() {
 		} else if (puzzleFactory.twistyre.exec(puzzle)) {
 			options.puzzle = puzzle;
 		}
-		kernel.showDialog([div, function() {
-			setStatus(0);
-		}, undefined, function() {
-			setStatus(0);
-		}], 'share', VRCREPLAY_TITLE, function() {
-			puzzleFactory.init(options, $.noop, puzzleDiv, function(ret, isInit) {
-				div.reclk(procClick);
-				rangeTime.unbind('input click').bind('input', procClick);
-				puzzleObj = ret;
-				if (!puzzleObj) {
-					return;
-				}
-				puzzleObj.resize();
-				scrMoves = puzzleObj.parseScramble(scramble);
-				puzzleObj.applyMoves(scrMoves);
-				parseRecons(recons);
-			});
+		puzzleFactory.init(options, $.noop, puzzleDiv, function(ret, isInit) {
+			div.reclk(procClick);
+			rangeTime.unbind('input click').bind('input', procClick);
+			puzzleObj = ret;
+			if (!puzzleObj) {
+				return;
+			}
+			puzzleObj.resize();
+			scrMoves = puzzleObj.parseScramble(scramble);
+			puzzleObj.applyMoves(scrMoves);
+			parseRecons(recons);
 		});
 	}
 
-	function bindDomElem(elem, scramble, recons, puzzle) {
-		if (!elem.hasClass('click')) {
-			elem.addClass('click');
+	function stopReplay() {
+		setStatus(0);
+		if (activeTid) {
+			clearTimeout(activeTid);
+			activeTid = 0;
 		}
-		elem.reclk(popupReplay.bind(null, scramble, recons, puzzle));
 	}
 
-	$(function() {
-		div = $('<table>');
+	function initDom(container) {
+		if (div) {
+			return;
+		}
+		div = container;
+		container.empty();
 		puzzleDiv = $('<td style="height:80%">');
 		var spanTpl = $.format.bind(null, '<span class="click playbutton" data="{0}">{1}</span>');
 		rangeTime = $('<input type="range" style="width:50%;" data="r">');
@@ -346,22 +380,10 @@ var replay = execMain(function() {
 				spanTpl(['e', '\ue803'])
 			))
 		);
-		var req = $.urlParam('vrcreplay');
-		if (req) {
-			$.clearUrl('vrcreplay');
-			try {
-				req = JSON.parse(LZString.decompressFromEncodedURIComponent(decodeURIComponent(req)));
-				setTimeout(function() {
-					popupReplay(req[0], req[1], req[2]);
-				}, 500);
-			} catch (e) {
-				console.log(e);
-			}
-		}
-	});
-
-	return {
-		popupReplay: popupReplay,
-		bindDomElem: bindDomElem
 	}
+
+	puzzleFactory.replay = {
+		open: openReplay,
+		stop: stopReplay
+	};
 });

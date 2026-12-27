@@ -157,8 +157,8 @@ var giikerutil = execMain(function(CubieCube) {
 	var connectClick = $('<span class="click"></span>');
 	var debugClick = $('<span class="click" style="font-family:iconfont;padding-left:0.5em;">\ue69d</span>');
 	var resetClick = $('<span>' + GIIKER_RESET + '</span>').addClass('click');
-	var algCubingClick = $('<a target="_blank">' + GIIKER_RAWPRETTY.split('|')[0] + '(N/A)</a>').addClass('click');
-	var lastSolveClick = $('<a target="_blank">' + GIIKER_RAWPRETTY.split('|')[1] + '(N/A)</a>').addClass('click');
+	var algCubingClick = $('<span>' + GIIKER_RAWPRETTY.split('|')[0] + '(N/A)</span>').addClass('click');
+	var lastSolveClick = $('<span>' + GIIKER_RAWPRETTY.split('|')[1] + '(N/A)</span>').addClass('click');
 	var canvas = $('<canvas>').css({
 		'display': 'block',
 		'box-sizing': 'content-box',
@@ -493,7 +493,7 @@ var giikerutil = execMain(function(CubieCube) {
 		var scrambleStr = "";
 		for (var i = 0; i < scrambleLength; i++) {
 			var move = moveTsList[i + moveTsStart][0];
-			scrambleStr += "URFDLB".charAt(~~(move / 3)) + " 2'".charAt(move % 3);
+			scrambleStr += "URFDLB".charAt(~~(move / 3)) + " 2'".charAt(move % 3) + " ";
 		}
 		var solveStr = "";
 		var solvMoves = [];
@@ -503,7 +503,7 @@ var giikerutil = execMain(function(CubieCube) {
 		solvMoves = tsLinearFix(solvMoves);
 		for (var i = 0; i < solvMoves.length; i++) {
 			var move = solvMoves[i];
-			solveStr += "URFDLB".charAt(~~(move[0] / 3)) + " 2'".charAt(move[0] % 3) + "/*" + move[1] + "*/";
+			solveStr += "URFDLB".charAt(~~(move[0] / 3)) + " 2'".charAt(move[0] % 3) + "@" + move[1] + " ";
 		}
 		updateAlgClick(algCubingClick, GIIKER_RAWPRETTY.split('|')[0] + ' (' + moveCount + ')', scrambleStr, solveStr)
 	}
@@ -517,17 +517,19 @@ var giikerutil = execMain(function(CubieCube) {
 		slopeTd.html(slopeIcon + Math.round((param[0] - 1) * 100000) / 1000 + '%');
 	}
 
-	function updateAlgClick(click, text, setup, alg) {
+	function updateAlgClick(click, text, setup, alg, algRecons) {
 		if (setup || alg) {
-			click.attr('href', cubeutil.getAlgCubingUrl(alg, setup, curPuzzle));
+			click.reclk(function() {
+				puzzleFactory.popupReplay(setup, alg, curPuzzle, algRecons);
+			});
 		} else {
-			click.removeAttr('href');
+			click.unbind('click');
 		}
 		click.html(text);
 	}
 
-	function setLastSolve(solve) {
-		updateAlgClick(lastSolveClick, "Pretty", cubeutil.getConjMoves(curScramble), solve)
+	function setLastSolve(solve, algRecons) {
+		updateAlgClick(lastSolveClick, "Pretty", cubeutil.getConjMoves(curScramble), solve, algRecons)
 	}
 
 	function giikerEvtCallback(info, event) {

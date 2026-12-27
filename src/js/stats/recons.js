@@ -3,7 +3,7 @@ var recons = execMain(function() {
 	var titleStr = TOOLS_RECONS_TITLE.split('|');
 
 	var div = $('<div style="font-size:0.9em;">');
-	var reconsClick = $('<div>').append('<a target="_blank" class="exturl click"></a>');
+	var reconsClick = $('<div>').append('<span class="exturl click"></span>');
 	var table = $('<table class="table">');
 	var rangeSelect = $('<select>');
 	var methodSelect = $('<select>');
@@ -162,7 +162,7 @@ var recons = execMain(function() {
 	}
 
 	// data = [[name, insp, exec, turn], ...]
-	function renderResult(stepData, tidx, isPercent, scramble, solve) {
+	function renderResult(stepData, tidx, isPercent, scramble, solve, algSolve) {
 		var maxSubt = 0;
 		var sumSubt = 0;
 		var stepSData = [];
@@ -243,7 +243,9 @@ var recons = execMain(function() {
 		table.reclk(procClick);
 		requestBack.text('No.' + tidx);
 		if (scramble || solve) {
-			reconsClick.children('a').attr('href', cubeutil.getAlgCubingUrl(solve, scramble, tools.getCurPuzzle())).text(Math.round(totMov * 10) / 10);
+			reconsClick.children('.exturl').text(Math.round(totMov * 10) / 10).reclk(function() {
+				puzzleFactory.popupReplay(scramble, solve, tools.getCurPuzzle(), algSolve);
+			});
 		}
 	}
 
@@ -291,8 +293,8 @@ var recons = execMain(function() {
 			var curData = data[i] || [0, 0, 0, 0];
 			stepData.push([steps[i], curData[1] - curData[0], curData[2] - curData[1], curData[3]]);
 		}
-		var solve = cubeutil.getPrettyReconstruction(rec.rawMoves, method).prettySolve;
-		renderResult(stepData, value[1] + 1, isPercent, times[1], solve);
+		var algSolve = cubeutil.getPrettyReconstruction(rec.rawMoves, method).prettySolve;
+		renderResult(stepData, value[1] + 1, isPercent, times[1], times[4] && times[4][0], algSolve);
 	}
 
 	function update() {
@@ -348,8 +350,9 @@ var recons = execMain(function() {
 			stepData[i][3] /= nvalid;
 		}
 		if (nrec == 1) {
-			var solve = cubeutil.getPrettyReconstruction(rec.rawMoves, method).prettySolve;
-			renderResult(stepData, null, isPercent, stats.timesAt(nsolv - 1)[1], solve);
+			var time = stats.timesAt(nsolv - 1);
+			var algSolve = cubeutil.getPrettyReconstruction(rec.rawMoves, method).prettySolve;
+			renderResult(stepData, null, isPercent, time[1], time[4] && time[4][0], algSolve);
 		} else {
 			renderResult(stepData, null, isPercent);
 		}

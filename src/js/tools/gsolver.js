@@ -369,7 +369,7 @@
 				}
 				solstr += sols[i].join(' ').replace(/\s+/g, ' ') + ' // ' + meta[i]['head'] + (sols[i].length == 0 ? ' skip' : '') + '\n';
 			}
-			return 'https://alg.cubing.net/?alg=' + encodeURIComponent(solstr);
+			return solstr;
 		}
 
 		function solveStepByStep(meta, span) {
@@ -394,7 +394,10 @@
 				sol = sol.concat(sols[i]);
 				DEBUG && console.log('[step solver]', meta[i]['head'] + ': ', sols[i], '->', ret[1], stateInit(cubeMove, mathlib.SOLVED_FACELET), +new Date - t);
 			}
-			span.append($('<a class="click" target="_blank">alg.cubing.net</a>').attr('href', toAlgLink(meta, sols, curOri) + '&setup=' + encodeURIComponent(curScrambleStr)));
+			var solstr = toAlgLink(meta, sols, curOri);
+			span.append($('<span class="click">' + STATS_REVIEW + '</span>').reclk(function() {
+				puzzleFactory.popupReplay(curScrambleStr, solstr, '333', solstr);
+			}));
 		}
 
 		var block222solv;

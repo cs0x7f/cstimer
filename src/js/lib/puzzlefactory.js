@@ -147,8 +147,58 @@ var puzzleFactory = execMain(function() {
 		callback(child[2], isInit);
 	}
 
+	var replayTable;
+	var replaySession = 0;
+
+	function popupReplay(scramble, recons, _puzzle, _algRecons) {
+		var session = ++replaySession;
+		var ready = false;
+
+		function tryOpen() {
+			if (replaySession == session && ready && puzzleFactory.replay) {
+				puzzleFactory.replay.open(replayTable, scramble, recons, _puzzle, _algRecons);
+			}
+		}
+
+		function cancel(hide) {
+			if (replaySession != session) {
+				return;
+			}
+			replaySession++;
+			puzzleFactory.replay && puzzleFactory.replay.stop();
+			hide && kernel.hideDialog();
+		}
+
+		if (puzzleFactory.replay) {
+			puzzleFactory.replay.stop();
+		} else {
+			extLoader.load().then(tryOpen, cancel.bind(null, true));
+		}
+		kernel.showDialog([replayTable, cancel, undefined, cancel], 'share', VRCREPLAY_TITLE, function() {
+			ready = true;
+			tryOpen();
+		});
+	}
+
+	$(function() {
+		replayTable = $('<table>').html('...');
+		var req = $.urlParam('vrcreplay');
+		if (req) {
+			$.clearUrl('vrcreplay');
+			try {
+				req = JSON.parse(LZString.decompressFromEncodedURIComponent(decodeURIComponent(req)));
+				setTimeout(function() {
+					popupReplay(req[0], req[1], req[2]);
+				}, 500);
+			} catch (e) {
+				console.log(e);
+			}
+		}
+	});
+
 	return {
 		twistyre: new RegExp("^(" + $.TWISTY_RE + ")$"),
-		init: init
+		init: init,
+		popupReplay: popupReplay
 	}
 });

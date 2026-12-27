@@ -146,15 +146,6 @@ var stats = execMain(function(kpretty, round, kpround) {
 		return "=" + ret.join("+");
 	}
 
-	function getReviewUrl(time) {
-		var puzzle = time[4] && typeof time[4][1] == 'string' && time[4][1] || tools.getCurPuzzle() || '333';
-		return cubeutil.getAlgCubingUrl(
-			(time[4][0] || '').replace(/@(\d+)/g, '/*$1*/').replace(/-/g, '&#45;'),
-			time[1] || '',
-			puzzle
-		);
-	}
-
 	var table_ctrl = (function() {
 
 		var pattern = /.*/;
@@ -451,7 +442,7 @@ var stats = execMain(function(kpretty, round, kpround) {
 				var time = timesAt(cfmIdx);
 				if (time[4]) {
 					var puzzle = typeof time[4][1] == 'string' && time[4][1] || tools.getCurPuzzle() || '333';
-					replay.popupReplay(time[1], time[4][0], puzzle);
+					puzzleFactory.popupReplay(time[1], time[4][0], puzzle);
 				}
 			}
 		}
@@ -2050,7 +2041,6 @@ var stats = execMain(function(kpretty, round, kpround) {
 
 	return {
 		importSessions: sessionManager.importSessions,
-		getReviewUrl: getReviewUrl,
 		pretty: pretty,
 		getStat12: function() {
 			return [stat1, stat2, len1, len2];
