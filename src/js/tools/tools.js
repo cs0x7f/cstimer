@@ -305,7 +305,23 @@ var tools = (function() {
 			'pat3x3': [['giikerutil', TOOLS_HARDWARE + '>' + TOOLS_GIIKER]],
 			'mtrnm': [['onlinecomp', TOOLS_SCRAMBLE + '>' + OLCOMP_OLCOMP]],
 			'bldhelper': [['stackmatutil', TOOLS_HARDWARE + '>stackmat']],
-			'syncseed': [['battle', TOOLS_BATTLE_GROUP + '>' + TOOLS_BATTLE]]
+			'syncseed': [['battle', TOOLS_BATTLE_GROUP + '>' + TOOLS_BATTLE]],
+			'roux1': [
+				['222face', TOOLS_SOLVERS + '>' + TOOLS_222FACE],
+				['333cf', TOOLS_SOLVERS + '>Cross + F2L'],
+				['333roux', TOOLS_SOLVERS + '>' + TOOLS_333ROUX],
+				['333petrus', TOOLS_SOLVERS + '>2x2x2 + 2x2x3'],
+				['333zz', TOOLS_SOLVERS + '>EOLine + ZZF2L'],
+				['333222', TOOLS_SOLVERS + '>2x2x2'],
+				['333eodr', TOOLS_SOLVERS + '>EO + DR'],
+				['sq1cs', TOOLS_SOLVERS + '>SQ1 S1 + S2'],
+				['pyrv', TOOLS_SOLVERS + '>' + TOOLS_PYRV],
+				['pyrt', TOOLS_SOLVERS + '>' + TOOLS_PYRT],
+				['skbl1', TOOLS_SOLVERS + '>' + TOOLS_SKBL1],
+				['333udf', TOOLS_SOLVERS + '>' + TOOLS_333UDF],
+				['333koc', TOOLS_SOLVERS + '>' + TOOLS_333KOC],
+				['333thistle', TOOLS_SOLVERS + '>EO DR HTR OK']
+			]
 		};
 
 		function regTool(name, str, execFunc) {

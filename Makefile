@@ -21,7 +21,6 @@ lib/grouplib.js \
 lib/poly3dlib.js \
 lib/pat3x3.js \
 lib/sbtree.js \
-lib/sqlfile.js \
 lib/lzstring.js \
 lib/min2phase.js \
 lib/cubeutil.js \
@@ -68,8 +67,6 @@ tools/image.js \
 tools/cross.js \
 tools/eoline.js \
 tools/roux1.js \
-tools/gsolver.js \
-tools/thistlethwaite.js \
 tools/pat3x3gen.js \
 tools/metronome.js \
 tools/syncseed.js \
@@ -111,9 +108,12 @@ hardware/qiyicube.js \
 hardware/gantimer.js \
 hardware/qiyitimer.js \
 tools/bluetoothutil.js \
+tools/gsolver.js \
+tools/thistlethwaite.js \
 timer/giiker.js \
 timer/bttimer.js \
 timer/virtual.js \
+lib/sqlfile.js \
 lib/tdconverter.js \
 export_ext.js \
 tools/onlinecomp.js \
