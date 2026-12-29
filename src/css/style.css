@@ -680,6 +680,20 @@ a {
 	line-height: 2;
 }
 
+.replayViewControls {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: .25em;
+}
+
+.replayViewControls input {
+	cursor: pointer;
+	min-width: 1.7em;
+	min-height: 1.7em;
+}
+
 .reconsDetails {
 	flex: 1 1 50%;
 	min-width: 0;
@@ -1111,6 +1125,10 @@ select {
 #toolsDiv > div > span > select.twolv1, #toolsDiv > div > span > select.twolv2 {
 	max-width: 60px;
 	max-width: 5em;
+}
+
+#toolsDiv > div:has(.reconsSummary) > span > select {
+	max-width: 10em;
 }
 
 td.seltd {

@@ -12,6 +12,7 @@ advanced = -O ADVANCED
 debugoff = --define='DEBUGM=false' --define='DEBUGWK=false'
 timerSrc = $(addprefix $(src)/js/, \
 lib/utillib.js \
+lib/forklocale.js \
 lib/extloader.js \
 lib/sha256.js \
 lib/isaac.js \

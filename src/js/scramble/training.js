@@ -126,12 +126,11 @@ var algTrainer = ISCSTIMER && execMain(function() {
 	}
 
 	function mount(div, replace) {
-		var ru = LANG_CUR == 'ru-ru';
 		var panel = $('<div id="trainingPanel">').hide().appendTo(div);
 		var name = $('<strong>').appendTo(panel);
-		var slot = $('<select aria-label="F2L slot">');
+		var slot = $('<select>').attr('aria-label', forkText.slot);
 		slots.forEach(function(s) { slot.append($('<option>').text(s)); });
-		var slotLabel = $('<label>').append(ru ? 'Слот ' : 'Slot ', slot).appendTo(panel);
+		var slotLabel = $('<label>').append(forkText.slot + ' ', slot).appendTo(panel);
 		var auf = $('<input type="checkbox">');
 		var aufLabel = $('<label>').append(auf, ' AUF').appendTo(panel);
 		var reveal = $('<button type="button">').appendTo(panel);
@@ -139,7 +138,7 @@ var algTrainer = ISCSTIMER && execMain(function() {
 		var current;
 		function toggle(show) {
 			answer.toggle(show);
-			reveal.text(show ? (ru ? 'Скрыть' : 'Hide') : (ru ? 'Решение' : 'Solution'));
+			reveal.text(show ? forkText.hideSolution : forkText.solution);
 		}
 		reveal.click(function() {
 			toggle(!answer.is(':visible'));

@@ -688,13 +688,12 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 			var imgGen = getExtra(type, 2);
 			sel = getScrFltSel(type, data);
 			scrFltDiv.append(scrFltSelAll, scrFltSelNon);
-			var ru = LANG_CUR == 'ru-ru';
-			var searchLabel = ru ? 'Поиск по названию' : 'Search by case name';
+			var searchLabel = forkText.caseSearch;
 			var search = $('<input type="search" class="scropt-search">')
 				.attr({'aria-label': searchLabel, placeholder: searchLabel});
 			var cardDiv = $('<div>');
 			var results = $('<div class="scropt-results">').hide();
-			var empty = $('<p role="status">').text(ru ? 'Ничего не найдено' : 'No matching cases').hide();
+			var empty = $('<p role="status">').text(forkText.noMatchingCases).hide();
 			var searchCards = [];
 			var openEnt = null;
 			scrFltDiv.append($('<p class="scropt-search-row">').append(search), cardDiv, results, empty);

@@ -10,7 +10,6 @@ var replay = execMain(function() {
 	var moveOffset = 0;
 	var shownStep = -1;
 	var generation = 0;
-	var unavailable = LANG_CUR == 'ru-ru' ? 'Повтор этой записи недоступен.' : 'Cannot replay this recording.';
 	var autoOri = true;
 
 	var rangeTime;
@@ -23,6 +22,7 @@ var replay = execMain(function() {
 	var playSpan;
 	var curScramble;
 	var moveSeqTd;
+	var viewControls;
 
 	var startTs = 0;
 	var activeTid = 0;
@@ -41,7 +41,9 @@ var replay = execMain(function() {
 		}
 		if (_status != status) {
 			status = _status;
-			playSpan.html(status ? '\ue801' : '\ue800');
+			playSpan.text(status ? '\ue801' : '\ue800');
+			var label = status ? forkText.pause : forkText.play;
+			playSpan.attr({title: label, 'aria-label': label});
 		}
 	}
 
@@ -98,7 +100,7 @@ var replay = execMain(function() {
 
 	function procClick(e) {
 		var obj = $(e.target);
-		if (!obj.hasClass('click') && !obj.is('input')) {
+		if (!obj.hasClass('click') && !obj.is('[data="r"]')) {
 			return;
 		}
 		var key = obj.attr('data');
@@ -290,7 +292,7 @@ var replay = execMain(function() {
 
 	function showError() {
 		div.hide();
-		viewer.prepend($('<p>').text(unavailable));
+		viewer.prepend($('<p>').text(forkText.replayUnavailable));
 	}
 
 	function popupReplay(scramble, raw, puzzleId) {
@@ -306,6 +308,7 @@ var replay = execMain(function() {
 		stop();
 		var id = generation;
 		div.detach().hide();
+		viewControls.hide();
 		viewer.empty().append(div, details).toggleClass('reconsViewer', !!details);
 		moveLinks = viewer.find('.reconsMoves span');
 		kernel.showDialog([viewer, stop, undefined, stop], details ? 'recons' : 'share',
@@ -334,6 +337,7 @@ var replay = execMain(function() {
 		var options = {};
 		if (size != -1) {
 			options['puzzle'] = 'cube' + (size + 2);
+			options.allowViewRotation = true;
 		} else if (/^udpoly$/.exec(puzzle)) {
 			options.puzzle = puzzle;
 			options.scramble = scramble;
@@ -351,6 +355,7 @@ var replay = execMain(function() {
 			if (!puzzleObj) {
 				return showError();
 			}
+			viewControls.toggle(size != -1);
 			puzzleObj.resize();
 			puzzleObj.applyMoves(puzzleObj.parseScramble(scramble));
 			if (!parseRecons(record)) {
@@ -373,29 +378,47 @@ var replay = execMain(function() {
 	$(function() {
 		div = $('<table class="replayPlayer">').click(procClick);
 		puzzleDiv = $('<td style="height:80%">');
-		var spanTpl = $.format.bind(null, '<span class="click playbutton" data="{0}">{1}</span>');
-		rangeTime = $('<input type="range" style="width:50%;" data="r">').on('input', procClick);
+		function control(key, icon, label) {
+			return $('<span class="click playbutton">').attr({data: key, title: label, 'aria-label': label}).text(icon);
+		}
+		function viewButton(horizontal, vertical, text, label) {
+			return $('<input type="button">').val(text).attr({title: label, 'aria-label': label})
+				.click(function() { puzzleObj.rotateView(horizontal, vertical); });
+		}
+		viewControls = $('<tr>').append($('<td colspan="2">').append(
+			$('<div class="replayViewControls" role="group">').attr('aria-label', forkText.rotateCube).append(
+				$('<span>').text(forkText.rotateCube),
+				viewButton(-1, 0, '←', forkText.rotateLeft),
+				viewButton(1, 0, '→', forkText.rotateRight),
+				viewButton(0, -1, '↑', forkText.rotateUp),
+				viewButton(0, 1, '↓', forkText.rotateDown),
+				viewButton(0, 0, forkText.resetView, forkText.resetView)
+			)
+		)).hide();
+		rangeTime = $('<input type="range" style="width:50%;" data="r">')
+			.attr('aria-label', forkText.replayTimeline).on('input', procClick);
 		txtTime = $('<span style="user-select:none;"></span>');
 		txtSpeed = $('<span style="user-select:none;">1x</span>');
 		algSpan = $('<a target="_blank">\u23efAlg</a>');
-		playSpan = $(spanTpl(['p', '\ue800']));
+		playSpan = control('p', '\ue800', forkText.play);
 		moveSeqTd = $('<td style="width:0%;font-family:monospace;white-space:pre;">');
 		div.append(
 			$('<tr>').append($('<td>').append(
-				spanTpl(['o', vrcOriStr[1]]), '| ',
+				control('o', vrcOriStr[1]), ' | ',
 				algSpan, ' |',
-				spanTpl(['a', VRCREPLAY_SHARE])
+				control('a', VRCREPLAY_SHARE)
 			)),
 			$('<tr>').append(puzzleDiv, moveSeqTd),
+			viewControls,
 			$('<tr>').append($('<td style="display:flex;justify-content:center;">').append(txtSpeed, ' ', rangeTime, ' ', txtTime)),
 			$('<tr>').append($('<td>').append(
-				spanTpl(['s-', '\ue807']),
-				spanTpl(['s+', '\ue806']),
-				spanTpl(['s', '\ue802']),
-				spanTpl(['l', '\ue804']),
+				control('s-', '\ue807', forkText.slower),
+				control('s+', '\ue806', forkText.faster),
+				control('s', '\ue802', forkText.firstMove),
+				control('l', '\ue804', forkText.previousMove),
 				playSpan,
-				spanTpl(['n', '\ue805']),
-				spanTpl(['e', '\ue803'])
+				control('n', '\ue805', forkText.nextMove),
+				control('e', '\ue803', forkText.lastMove)
 			))
 		);
 		var req = $.urlParam('vrcreplay');

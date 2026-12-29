@@ -18,6 +18,10 @@ var puzzleFactory = execMain(function() {
 		return this.twistyScene.resize();
 	};
 
+	Puzzle.prototype.rotateView = function(horizontal, vertical) {
+		this.twistyScene.rotateView(horizontal, vertical);
+	};
+
 	Puzzle.prototype.addMoves = function(args) {
 		return this.twistyScene.addMoves(args);
 	};

@@ -11,6 +11,7 @@
   <link rel='stylesheet' type='text/css' href='css/style.css'>
   <script type="text/javascript" src="js/lib/jquery-1.8.0.js"></script>
   <script type="text/javascript" src="js/lib/utillib.js"></script>
+  <script type="text/javascript" src="js/lib/forklocale.js"></script>
   <script type="text/javascript" src="js/lib/sha256.js"></script>
   <script type="text/javascript" src="js/lib/isaac.js"></script>
   <script type="text/javascript" src="js/lib/mathlib.js"></script>

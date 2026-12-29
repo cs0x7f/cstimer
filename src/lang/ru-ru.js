@@ -659,6 +659,56 @@ var TOOLS_333UDF = '3x3x3 General';
 var TOOLS_333KOC = '3x3x3 TwoPhase';
 var TOOLS_333PATS = '3x3x3 Pattern';
 var TOOLS_RECONS_SUB = 'Сводка и этапы|Кейсы|График ходов';
+
+var FORK_LANG = {
+	colorScheme: 'Цветовая схема',
+	squareOne: 'Скваер',
+	top: 'Верх',
+	bottom: 'Низ',
+	black: 'Чёрный',
+	yellow: 'Жёлтый',
+	white: 'Белый',
+	topBottom: 'Верх / Низ',
+	caseSearch: 'Поиск по названию',
+	noMatchingCases: 'Ничего не найдено',
+	slot: 'Слот F2L',
+	solution: 'Решение',
+	hideSolution: 'Скрыть решение',
+	moves: 'Ходы',
+	noMoves: 'Для этой сборки ходы не записаны.',
+	noTimestamps: 'Нет корректных меток времени. Повтор, паузы и этапы недоступны.',
+	puzzleCounter: 'счётчик головоломки',
+	recordedActions: 'все действия в записи',
+	cstimerHTM: 'HTM csTimer',
+	recorded: 'с записью',
+	means: 'Средние',
+	sessionMetrics: 'Без DNF и нулевого времени. TPS усреднён по сборкам без +2. 3×3 — HTM, прочие — счётчик или все действия.',
+	longestPauses: 'Самые длинные паузы',
+	milliseconds: 'мс',
+	seconds: 'с',
+	noLongPauses: 'Нет таких пауз',
+	noStages: 'Этапы не распознаны',
+	previousSolve: 'Предыдущая сборка',
+	nextSolve: 'Следующая сборка',
+	timeWithoutPenalty: 'время без +2',
+	zeroTime: 'Для TPS нужно время больше нуля.',
+	replayUnavailable: 'Повтор этой записи недоступен.',
+	replayTimeline: 'Шкала воспроизведения',
+	rotateCube: 'Повернуть куб',
+	rotateLeft: 'Повернуть куб влево',
+	rotateRight: 'Повернуть куб вправо',
+	rotateUp: 'Повернуть куб вверх',
+	rotateDown: 'Повернуть куб вниз',
+	resetView: 'Сбросить вид',
+	slower: 'Уменьшить скорость',
+	faster: 'Увеличить скорость',
+	firstMove: 'К началу',
+	lastMove: 'К концу',
+	previousMove: 'Предыдущий ход',
+	nextMove: 'Следующий ход',
+	play: 'Воспроизвести',
+	pause: 'Пауза'
+};
 var STACKMAT_CONNECT = 'Stackmat Connect|Press OK to connect to Stackmat';
 var BT_CONNECT_TITLE = 'Bluetooth Connect|Bluetooth Timer';
 var BT_CONNECT_MSG = 'Press OK to connect to Bluetooth cube|Press OK to connect to Bluetooth timer';

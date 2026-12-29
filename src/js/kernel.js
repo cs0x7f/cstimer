@@ -161,8 +161,7 @@ var kernel = execMain(function() {
 			}
 		}
 
-		var ruScheme = LANG_CUR == 'ru-ru';
-		MODULE_NAMES['scheme'] = ruScheme ? 'Цветовая схема' : 'Color scheme';
+		MODULE_NAMES['scheme'] = forkText.colorScheme;
 		var moduleIcon = {
 			"kernel": '\ue8ce',
 			"ui": '\ue60d',
@@ -199,9 +198,9 @@ var kernel = execMain(function() {
 		}
 
 		function squareScheme() {
-			var labels = ruScheme ? ['Верх', 'Низ'] : ['Top', 'Bottom'];
-			var names = ruScheme ? ['Чёрный', 'Жёлтый', 'Белый'] : ['Black', 'Yellow', 'White'];
-			var box = $('<div class="squareScheme">').append($('<strong>').text(ruScheme ? 'Скваер' : 'Square-1'));
+			var labels = [forkText.top, forkText.bottom];
+			var names = [forkText.black, forkText.yellow, forkText.white];
+			var box = $('<div class="squareScheme">').append($('<strong>').text(forkText.squareOne));
 			[0, 3].forEach(function(index, i) {
 				var row = $('<div role="group">').attr('aria-label', labels[i]).appendTo(box);
 				row.append($('<span>').text(labels[i] + ' —'));
@@ -292,7 +291,7 @@ var kernel = execMain(function() {
 						}
 						valTd.append(proSet[2], ': ', proSet[0], colorsInput);
 						if (key == 'colsq1') {
-							valTd.append(' ', $('<span class="click">').text(ruScheme ? 'Верх / Низ' : 'Top / Bottom')
+							valTd.append(' ', $('<span class="click">').text(forkText.topBottom)
 								.click(function() { subDivs['scheme'][0].click(); }));
 						}
 					} else if (type == 5) { //internal

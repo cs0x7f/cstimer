@@ -12,13 +12,9 @@ var recons = execMain(function() {
 	var tableTh = $('<tr>').append($('<th style="padding:0;">').append(methodSelect),
 		'<th>' + titleStr[0] + '</th><th>' + titleStr[1] + '</th><th>' + titleStr[2] + '</th><th>' + titleStr[3] + '</th>');
 
-	var ru = LANG_CUR == 'ru-ru';
 	var pauseThreshold = 500;
 	var summary = $('<div class="reconsSummary">');
-	var movesLabel = ru ? 'Ходы' : 'Moves';
-	var noMoves = ru ? 'Для этой сборки ходы не записаны.' : 'No moves recorded for this solve.';
-	var noTiming = ru ? 'Нет корректных меток времени. Повтор, паузы и этапы недоступны.' :
-		'Missing or invalid timestamps. Replay, pauses and stages are unavailable.';
+	var movesLabel = forkText.moves;
 
 	// Older cube records may omit the puzzle id. Never infer it from the live scramble.
 	function readRecording(ext) {
@@ -51,13 +47,13 @@ var recons = execMain(function() {
 			return;
 		}
 		var count = time[4][2];
-		var metric = ru ? 'счётчик головоломки' : 'puzzle counter';
+		var metric = forkText.puzzleCounter;
 		if (record.puzzle == '333') {
 			count = getMoveCnt(record.moves);
-			metric = 'HTM csTimer';
+			metric = forkText.cstimerHTM;
 		} else if (!Number.isInteger(count) || count <= 0) {
 			count = record.moves.length;
-			metric = ru ? 'все действия в записи' : 'all recorded actions';
+			metric = forkText.recordedActions;
 		}
 		var ms = time[0][1];
 		return { count: count, metric: metric, tps: ms > 0 ? count * 1000 / ms : null };
@@ -79,12 +75,11 @@ var recons = execMain(function() {
 			tps += info.tps;
 		}
 		summary.empty().append(
-			$('<b>').text(STATS_SESSION + ' · ' + (ru ? 'с записью ' : 'recorded ') + recorded + '/' + total),
-			$('<div>').text((ru ? 'Средние' : 'Means') + ' (n=' + valid + ') · ' +
+			$('<b>').text(STATS_SESSION + ' · ' + forkText.recorded + ' ' + recorded + '/' + total),
+			$('<div>').text(forkText.means + ' (n=' + valid + ') · ' +
 				movesLabel + ' ' + (valid ? (moves / valid).toFixed(2) : '—') +
 				' · TPS ' + (valid ? (tps / valid).toFixed(2) : '—')),
-			$('<small>').text(ru ? 'Без DNF и нулевого времени. TPS усреднён по сборкам без +2. 3×3 — HTM, прочие — счётчик или все действия.' :
-				'Excludes DNF and zero times. Mean of individual TPS without +2. 3×3 HTM, otherwise puzzle counter or all actions.')
+			$('<small>').text(forkText.sessionMetrics)
 		);
 	}
 
@@ -96,15 +91,15 @@ var recons = execMain(function() {
 				gaps.push({ step: i, ms: gap });
 			}
 		}
-		panel.append($('<b>').text((ru ? 'Самые длинные паузы' : 'Longest pauses') + ' ≥ ' + pauseThreshold + (ru ? ' мс' : ' ms')));
+		panel.append($('<b>').text(forkText.longestPauses + ' ≥ ' + pauseThreshold + ' ' + forkText.milliseconds));
 		var list = $('<div>').appendTo(panel);
 		if (!gaps.length) {
-			list.text(ru ? 'Нет таких пауз' : 'None');
+			list.text(forkText.noLongPauses);
 		}
 		gaps.sort((a, b) => b.ms - a.ms).slice(0, 3).forEach(function(gap) {
 			var i = gap.step;
 			list.append($('<div>').attr('data-step', i).text('#' + i + ' ' + record.moves[i - 1] + ' → ' +
-				record.moves[i] + ' · ' + (gap.ms / 1000).toFixed(3) + (ru ? ' с' : ' s')));
+				record.moves[i] + ' · ' + (gap.ms / 1000).toFixed(3) + ' ' + forkText.seconds));
 		});
 	}
 
@@ -118,7 +113,7 @@ var recons = execMain(function() {
 			var rec = stats.getExtraInfo('recons_' + method.val(), idx);
 			rows.empty();
 			if (!rec) {
-				rows.append($('<tr>').append($('<td colspan="3">').text(ru ? 'Этапы не распознаны' : 'No stages recognized')));
+				rows.append($('<tr>').append($('<td colspan="3">').text(forkText.noStages)));
 				return;
 			}
 			var names = cubeutil.getStepNames(method.val());
@@ -141,7 +136,7 @@ var recons = execMain(function() {
 		var panel = $('<div class="reconsDetails">');
 		var total = stats.getTimesStatsTable().timesLen;
 		function nav(dir, label) {
-			var title = dir < 0 ? (ru ? 'Предыдущая сборка' : 'Previous solve') : (ru ? 'Следующая сборка' : 'Next solve');
+			var title = dir < 0 ? forkText.previousSolve : forkText.nextSolve;
 			return $('<input type="button">').val(label).prop('disabled', idx + dir < 0 || idx + dir >= total)
 				.attr({title: title, 'aria-label': title})
 				.click(function() { openSolve(idx + dir); });
@@ -150,22 +145,25 @@ var recons = execMain(function() {
 			$('<b>').text('#' + (idx + 1) + ' / ' + total + ' · ' + stats.pretty(time[0], true)), nav(1, '▶')),
 			$('<b>').text(SCRAMBLE_SCRAMBLE.trim()), $('<div class="reconsScramble">').text(time[1] || '—'));
 		if (!record) {
-			panel.append($('<p>').text(noMoves));
+			panel.append($('<p>').text(forkText.noMoves));
 		} else {
 			var info = stats.getExtraInfo('recordMetrics', idx);
 			var seq = $('<div class="reconsMoves">');
 			record.moves.forEach(function(move, i) {
-				var label = '#' + (i + 1) + (record.stamps ? ' · ' + (record.stamps[i] / 1000).toFixed(3) + (ru ? ' с' : ' s') : '');
+				var label = '#' + (i + 1);
+				if (record.stamps) {
+					label += ' · ' + (record.stamps[i] / 1000).toFixed(3) + ' ' + forkText.seconds;
+				}
 				seq.append($('<span>').attr({'data-step': i + 1, title: label}).text(move), ' ');
 			});
 			panel.append($('<b>').text(movesLabel + ' ' + info.count + ' · TPS ' + (info.tps == null ? '—' : info.tps.toFixed(2))),
-				seq, $('<small>').text('TPS = ' + info.metric + ' / ' + (ru ? 'время без +2' : 'time without +2') +
-					' (' + (time[0][1] / 1000).toFixed(3) + (ru ? ' с)' : ' s)')));
+				seq, $('<small>').text('TPS = ' + info.metric + ' / ' + forkText.timeWithoutPenalty +
+					' (' + (time[0][1] / 1000).toFixed(3) + ' ' + forkText.seconds + ')'));
 			if (info.tps == null) {
-				panel.append($('<div>').text(ru ? 'Для TPS нужно время больше нуля.' : 'TPS requires a positive solve time.'));
+				panel.append($('<div>').text(forkText.zeroTime));
 			}
 			if (!record.stamps) {
-				panel.append($('<p>').text(noTiming));
+				panel.append($('<p>').text(forkText.noTimestamps));
 			} else {
 				renderPauses(panel, record);
 				if (record.puzzle == '333' && time[0][0] >= 0) {

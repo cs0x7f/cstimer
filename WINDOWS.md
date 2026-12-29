@@ -1,5 +1,7 @@
 # csTimer на Windows
 
+[English instructions](WINDOWS.en.md)
+
 Для статической версии нужны Node.js 24.2+ и браузер. Из корня репозитория в PowerShell выполните
 
 ```powershell
