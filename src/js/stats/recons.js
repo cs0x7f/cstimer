@@ -7,13 +7,172 @@ var recons = execMain(function() {
 	var table = $('<table class="table">');
 	var rangeSelect = $('<select>');
 	var methodSelect = $('<select>');
+	var requestedIdx;
 	var requestBack = $('<span class="click">');
 	var tableTh = $('<tr>').append($('<th style="padding:0;">').append(methodSelect),
 		'<th>' + titleStr[0] + '</th><th>' + titleStr[1] + '</th><th>' + titleStr[2] + '</th><th>' + titleStr[3] + '</th>');
 
-	function parseMove(moveStr) {
-		var movere = /^([URFDLB]w?|[EMSyxz]|2-2[URFDLB]w)(['2]?)@(\d+)$/;
-		return movere.exec(moveStr);
+	var pauseThreshold = 500;
+	var summary = $('<div class="reconsSummary">');
+	var movesLabel = forkText.moves;
+
+	// Older cube records may omit the puzzle id. Never infer it from the live scramble.
+	function readRecording(ext) {
+		var raw = Array.isArray(ext) && typeof ext[0] == 'string' ? ext[0].trim() : '';
+		if (!raw) {
+			return;
+		}
+		var puzzle = typeof ext[1] == 'string' && ext[1] ? tools.puzzleType(ext[1]) : '333';
+		var moves = [];
+		var stamps = [];
+		var timed = true;
+		for (var token of raw.split(/\s+/)) {
+			var parts = /^([^@]+)(?:@(\d+))?$/.exec(token);
+			var ts = parts ? Number(parts[2]) : NaN;
+			if (!Number.isSafeInteger(ts) || ts > 0x7fffffff || ts < stamps.at(-1)) {
+				timed = false;
+			}
+			var move = parts ? parts[1] : token.split('@')[0];
+			if (!move) {
+				return;
+			}
+			moves.push(move);
+			stamps.push(ts);
+		}
+		return { puzzle: puzzle, raw: raw, moves: moves, stamps: timed ? stamps : null };
+	}
+
+	function solveMetrics(time, record) {
+		if (!record) {
+			return;
+		}
+		var count = time[4][2];
+		var metric = forkText.puzzleCounter;
+		if (record.puzzle == '333') {
+			count = getMoveCnt(record.moves);
+			metric = forkText.cstimerHTM;
+		} else if (!Number.isInteger(count) || count <= 0) {
+			count = record.moves.length;
+			metric = forkText.recordedActions;
+		}
+		var ms = time[0][1];
+		return { count: count, metric: metric, tps: ms > 0 ? count * 1000 / ms : null };
+	}
+
+	function renderSummary(total) {
+		var recorded = 0, valid = 0, moves = 0, tps = 0;
+		for (var i = 0; i < total; i++) {
+			var info = stats.getExtraInfo('recordMetrics', i);
+			if (!info) {
+				continue;
+			}
+			recorded++;
+			if (stats.timesAt(i)[0][0] < 0 || info.tps == null) {
+				continue;
+			}
+			valid++;
+			moves += info.count;
+			tps += info.tps;
+		}
+		summary.empty().append(
+			$('<b>').text(STATS_SESSION + ' · ' + forkText.recorded + ' ' + recorded + '/' + total),
+			$('<div>').text(forkText.means + ' (n=' + valid + ') · ' +
+				movesLabel + ' ' + (valid ? (moves / valid).toFixed(2) : '—') +
+				' · TPS ' + (valid ? (tps / valid).toFixed(2) : '—')),
+			$('<small>').text(forkText.sessionMetrics)
+		);
+	}
+
+	function renderPauses(panel, record) {
+		var gaps = [];
+		for (var i = 1; i < record.stamps.length; i++) {
+			var gap = record.stamps[i] - record.stamps[i - 1];
+			if (gap >= pauseThreshold) {
+				gaps.push({ step: i, ms: gap });
+			}
+		}
+		panel.append($('<b>').text(forkText.longestPauses + ' ≥ ' + pauseThreshold + ' ' + forkText.milliseconds));
+		var list = $('<div>').appendTo(panel);
+		if (!gaps.length) {
+			list.text(forkText.noLongPauses);
+		}
+		gaps.sort((a, b) => b.ms - a.ms).slice(0, 3).forEach(function(gap) {
+			var i = gap.step;
+			list.append($('<div>').attr('data-step', i).text('#' + i + ' ' + record.moves[i - 1] + ' → ' +
+				record.moves[i] + ' · ' + (gap.ms / 1000).toFixed(3) + ' ' + forkText.seconds));
+		});
+	}
+
+	function renderStages(panel, idx) {
+		var method = $('<select>').append('<option value="cf4op">CFOP</option><option value="roux">Roux</option><option value="cf3zb">CFZB</option>');
+		method.val((methodSelect.val() || 'cf4op').replace('%', ''));
+		var rows = $('<tbody>');
+		var header = $('<tr>').append($('<th>').append(method), $('<th>').text(STATS_TIME), $('<th>').text(movesLabel + ' (HTM)'));
+		panel.append($('<table class="table">').append($('<thead>').append(header), rows));
+		method.change(function() {
+			var rec = stats.getExtraInfo('recons_' + method.val(), idx);
+			rows.empty();
+			if (!rec) {
+				rows.append($('<tr>').append($('<td colspan="3">').text(forkText.noStages)));
+				return;
+			}
+			var names = cubeutil.getStepNames(method.val());
+			for (var i = names.length - 1; i >= 0; i--) {
+				var step = rec.data[i];
+				if (step && step[3]) {
+					rows.append($('<tr>').append($('<td>').text(names[i].toUpperCase()),
+						$('<td>').text(kernel.pretty(step[2] - step[0])), $('<td>').text(step[3])));
+				}
+			}
+		}).change();
+	}
+
+	function openSolve(idx) {
+		var time = stats.timesAt(idx);
+		if (!time) {
+			return;
+		}
+		var record = readRecording(time[4]);
+		var panel = $('<div class="reconsDetails">');
+		var total = stats.getTimesStatsTable().timesLen;
+		function nav(dir, label) {
+			var title = dir < 0 ? forkText.previousSolve : forkText.nextSolve;
+			return $('<input type="button">').val(label).prop('disabled', idx + dir < 0 || idx + dir >= total)
+				.attr({title: title, 'aria-label': title})
+				.click(function() { openSolve(idx + dir); });
+		}
+		panel.append($('<div class="reconsNav">').append(nav(-1, '◀'),
+			$('<b>').text('#' + (idx + 1) + ' / ' + total + ' · ' + stats.pretty(time[0], true)), nav(1, '▶')),
+			$('<b>').text(SCRAMBLE_SCRAMBLE.trim()), $('<div class="reconsScramble">').text(time[1] || '—'));
+		if (!record) {
+			panel.append($('<p>').text(forkText.noMoves));
+		} else {
+			var info = stats.getExtraInfo('recordMetrics', idx);
+			var seq = $('<div class="reconsMoves">');
+			record.moves.forEach(function(move, i) {
+				var label = '#' + (i + 1);
+				if (record.stamps) {
+					label += ' · ' + (record.stamps[i] / 1000).toFixed(3) + ' ' + forkText.seconds;
+				}
+				seq.append($('<span>').attr({'data-step': i + 1, title: label}).text(move), ' ');
+			});
+			panel.append($('<b>').text(movesLabel + ' ' + info.count + ' · TPS ' + (info.tps == null ? '—' : info.tps.toFixed(2))),
+				seq, $('<small>').text('TPS = ' + info.metric + ' / ' + forkText.timeWithoutPenalty +
+					' (' + (time[0][1] / 1000).toFixed(3) + ' ' + forkText.seconds + ')'));
+			if (info.tps == null) {
+				panel.append($('<div>').text(forkText.zeroTime));
+			}
+			if (!record.stamps) {
+				panel.append($('<p>').text(forkText.noTimestamps));
+			} else {
+				renderPauses(panel, record);
+				if (record.puzzle == '333' && time[0][0] >= 0) {
+					renderStages(panel, idx);
+				}
+			}
+		}
+		kernel.pushSignal('reqrec', [time, idx]);
+		puzzleFactory.popupRecording(time[1], record, panel);
 	}
 
 	function MoveCounterHTM() {
@@ -63,7 +222,9 @@ var recons = execMain(function() {
 	}
 
 	function getMoveCnt(sol, metric) {
-		sol = sol.split(/ +/);
+		if (!Array.isArray(sol)) {
+			sol = typeof sol == 'string' ? sol.split(/\s+/) : [];
+		}
 		var c = new mathlib.CubieCube();
 		c.ori = 0;
 		var cnter = metric == 'lfmc' ? new MoveCounterLFMC() : new MoveCounterHTM();
@@ -77,14 +238,13 @@ var recons = execMain(function() {
 	}
 
 	function calcRecons(times, method) {
-		if (!times || !times[4] || times[0][0] < 0) {
+		var record = times && readRecording(times[4]);
+		if (!record || record.puzzle != '333' || !record.stamps || times[0][0] < 0) {
 			return;
 		}
-		var solution = times[4];
+		var solution = record.moves;
 		var c = new mathlib.CubieCube();
-		var d = new mathlib.CubieCube();
 		c.ori = 0;
-		solution = solution[0].split(/ +/);
 		for (var i = solution.length - 1; i >= 0; i--) {
 			c.selfMoveStr(solution[i], true);
 		}
@@ -98,32 +258,36 @@ var recons = execMain(function() {
 		var stepMoves = [];
 		var progress = cubeutil.getProgress(c, method);
 		for (var i = 0; i < solution.length; i++) {
+			var ts = record.stamps[i];
 			var effMove = c.selfMoveStr(solution[i], false);
 			if (effMove != undefined) {
-				tsFirst = Math.min(tsFirst, c.tstamp);
+				tsFirst = Math.min(tsFirst, ts);
 				cnter.push(effMove);
 				var axis = ~~(effMove / 3);
-				stepMoves.push(["URFDLB".charAt(axis % 6) + " 2'".charAt(effMove % 3), c.tstamp]);
+				stepMoves.push(["URFDLB".charAt(axis % 6) + " 2'".charAt(effMove % 3), ts]);
 				if (axis >= 6) { // slice move
-					stepMoves.push(["DLBURF".charAt(axis % 6) + "'2 ".charAt(effMove % 3), c.tstamp]);
+					stepMoves.push(["DLBURF".charAt(axis % 6) + "'2 ".charAt(effMove % 3), ts]);
 				}
 			}
 			var curProg = cubeutil.getProgress(c, method);
 			if (curProg < progress) {
 				var transCubie = new mathlib.CubieCube();
 				mathlib.CubieCube.CubeMult(startCubieI, c, transCubie);
-				data[--progress] = [tsStart, tsFirst, c.tstamp, cnter.moveCnt, transCubie, stepMoves, cnter.moves.slice()];
+				data[--progress] = [tsStart, tsFirst, ts, cnter.moveCnt, transCubie, stepMoves, cnter.moves.slice()];
 				while (progress > curProg) {
-					data[--progress] = [c.tstamp, c.tstamp, c.tstamp, 0, new mathlib.CubieCube(), [], []];
+					data[--progress] = [ts, ts, ts, 0, new mathlib.CubieCube(), [], []];
 				}
 				startCubieI.invFrom(c);
-				tsStart = c.tstamp;
+				tsStart = ts;
 				cnter.clear();
 				stepMoves = [];
 				tsFirst = 1e9;
 			}
 		}
 
+		if (!data[0]) {
+			return;
+		}
 		for (var i = 0; i < data.length; i++) {
 			if (data[i][3] != 1) {
 				continue;
@@ -244,7 +408,7 @@ var recons = execMain(function() {
 		requestBack.text('No.' + tidx);
 		if (scramble || solve) {
 			reconsClick.children('.exturl').text(Math.round(totMov * 10) / 10).reclk(function() {
-				puzzleFactory.popupReplay(scramble, solve, tools.getCurPuzzle(), algSolve);
+				puzzleFactory.popupReplay(scramble, solve, '333', algSolve);
 			});
 		}
 	}
@@ -259,7 +423,7 @@ var recons = execMain(function() {
 		rangeSelect.rechg(procClick);
 		methodSelect.rechg(procClick);
 		table.reclk(procClick);
-		requestBack.text('---');
+		requestBack.text(isRequest ? 'No.' + (requestedIdx + 1) : '---');
 	}
 
 	function execFunc(fdiv, signal) {
@@ -269,7 +433,7 @@ var recons = execMain(function() {
 		if (/^scr/.exec(signal)) {
 			return;
 		}
-		fdiv.empty().append(div.append(table));
+		fdiv.empty().append(div.append(summary, table));
 		update();
 	}
 
@@ -280,8 +444,9 @@ var recons = execMain(function() {
 		var method = methodSelect.val() || 'cf4op';
 		var isPercent = method.endsWith('%');
 		method = method.replace('%', '');
+		requestedIdx = value[1];
 		var times = value[0];
-		var rec = calcRecons(times, method);
+		var rec = stats.getExtraInfo('recons_' + method, requestedIdx);
 		if (!rec) {
 			renderEmpty(true);
 			return;
@@ -294,14 +459,16 @@ var recons = execMain(function() {
 			stepData.push([steps[i], curData[1] - curData[0], curData[2] - curData[1], curData[3]]);
 		}
 		var algSolve = cubeutil.getPrettyReconstruction(rec.rawMoves, method).prettySolve;
-		renderResult(stepData, value[1] + 1, isPercent, times[1], times[4] && times[4][0], algSolve);
+		renderResult(stepData, requestedIdx + 1, isPercent, times[1], times[4] && times[4][0], algSolve);
 	}
 
 	function update() {
 		if (!isEnable) {
 			return;
 		}
+		requestedIdx = undefined;
 		var nsolv = stats.getTimesStatsTable().timesLen;
+		renderSummary(nsolv);
 		var nrec = rangeSelect.val();
 		if (nrec == 'single') {
 			nrec = Math.min(1, nsolv);
@@ -402,6 +569,9 @@ var recons = execMain(function() {
 	function procClick(e) {
 		if (e.type == 'change') {
 			kernel.setProp('rcMthd', methodSelect.val());
+			if (requestedIdx != undefined && e.target == methodSelect[0]) {
+				return reqRecons('reqrec', [stats.timesAt(requestedIdx), requestedIdx]);
+			}
 			update();
 			return;
 		}
@@ -468,6 +638,7 @@ var recons = execMain(function() {
 
 	(function() {
 		stats.regUtil('recons', update);
+		stats.regExtraInfo('recordMetrics', time => solveMetrics(time, readRecording(time[4])));
 		stats.regExtraInfo('recons_n', (times) => calcRecons(times, 'n'));
 		stats.regExtraInfo('recons_cf4op', (times) => calcRecons(times, 'cf4op'));
 		stats.regExtraInfo('recons_roux', (times) => calcRecons(times, 'roux'));
@@ -516,6 +687,8 @@ var recons = execMain(function() {
 	})();
 
 	return {
+		openSolve: openSolve,
+		readRecording: readRecording,
 		calcRecons: calcRecons,
 		getMoveCnt: getMoveCnt
 	}

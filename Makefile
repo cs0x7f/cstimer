@@ -13,6 +13,7 @@ debugoff = --define='DEBUGM=false' --define='DEBUGWK=false'
 sourcemap =
 timerSrc = $(addprefix $(src)/js/, \
 lib/utillib.js \
+lib/forklocale.js \
 lib/extloader.js \
 lib/sha256.js \
 lib/isaac.js \
@@ -32,6 +33,8 @@ timer.js \
 timer/input.js \
 solver/ftocta.js \
 solver/megaminx.js \
+scramble/training_cases.js \
+scramble/training.js \
 scramble/scramble.js \
 scramble/megascramble.js \
 scramble/scramble_333_edit.js \
@@ -185,7 +188,14 @@ version: $(langPHP)
 clean:
 	rm -f $(cstimer) $(cstimer_ext) $(css) $(langJS) $(langPHP)
 
-local: all
+local:
+	node scripts/build.mjs
+ifeq ($(GITHUB_ACTIONS),true)
+	npm install --no-save --ignore-scripts playwright-core@1.66.1
+	node scripts/check.mjs
+endif
+
+local-php: all
 	mkdir -p $(dest)/local/js $(dest)/local/css
 	php -d include_path=$(dest) $(dest)/timer.php | sed "s/.*manifest.*//g" > $(dest)/local/index.html
 	cp $(dest)/js/jquery.min.js $(dest)/local/js/jquery.min.js
@@ -242,4 +252,4 @@ $(dest)/sw.js: $(cache) version
 	@sed -i '$$d' $@
 	@echo 'var CACHE_NAME = "cstimer_cache_'`cat $(cache) | md5sum | awk '{print $$1}'`'";' >> $@
 
-.PHONY: all clean version check src
+.PHONY: all clean version check src local local-php

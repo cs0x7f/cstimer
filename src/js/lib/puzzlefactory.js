@@ -18,6 +18,10 @@ var puzzleFactory = execMain(function() {
 		return this.twistyScene.resize();
 	};
 
+	Puzzle.prototype.rotateView = function(horizontal, vertical) {
+		this.twistyScene.rotateView(horizontal, vertical);
+	};
+
 	Puzzle.prototype.addMoves = function(args) {
 		return this.twistyScene.addMoves(args);
 	};
@@ -147,16 +151,27 @@ var puzzleFactory = execMain(function() {
 		callback(child[2], isInit);
 	}
 
-	var replayTable;
+	var replayTable = $('<table class="replayPlayer">');
+	var replayViewer = $('<div>');
 	var replaySession = 0;
 
-	function popupReplay(scramble, recons, _puzzle, _algRecons) {
+	function popupReplay(scramble, raw, puzzle, algorithm) {
+		puzzle = puzzle || tools.getCurPuzzle() || '333';
+		showReplay(scramble, {raw: raw, puzzle: tools.puzzleType(puzzle) || puzzle}, algorithm);
+	}
+
+	function popupRecording(scramble, record, details) {
+		showReplay(scramble, record, undefined, details);
+	}
+
+	function showReplay(scramble, record, algorithm, details) {
 		var session = ++replaySession;
 		var ready = false;
+		var playable = !details || record && record.stamps;
 
 		function tryOpen() {
 			if (replaySession == session && ready && puzzleFactory.replay) {
-				puzzleFactory.replay.open(replayTable, scramble, recons, _puzzle, _algRecons);
+				puzzleFactory.replay.open(replayTable, scramble, record, algorithm, details);
 			}
 		}
 
@@ -171,17 +186,22 @@ var puzzleFactory = execMain(function() {
 
 		if (puzzleFactory.replay) {
 			puzzleFactory.replay.stop();
-		} else {
+		}
+		replayTable.detach().hide();
+		replayViewer.empty().toggleClass('reconsViewer', !!details).append(replayTable, details);
+		if (playable && !puzzleFactory.replay) {
 			extLoader.load().then(tryOpen, cancel.bind(null, true));
 		}
-		kernel.showDialog([replayTable, cancel, undefined, cancel], 'share', VRCREPLAY_TITLE, function() {
+		kernel.showDialog([replayViewer, cancel, undefined, cancel], details ? 'recons' : 'share',
+			details ? TOOLS_RECONS : VRCREPLAY_TITLE, function() {
 			ready = true;
-			tryOpen();
+			if (playable) {
+				tryOpen();
+			}
 		});
 	}
 
 	$(function() {
-		replayTable = $('<table>').html('...');
 		var req = $.urlParam('vrcreplay');
 		if (req) {
 			$.clearUrl('vrcreplay');
@@ -199,6 +219,7 @@ var puzzleFactory = execMain(function() {
 	return {
 		twistyre: new RegExp("^(" + $.TWISTY_RE + ")$"),
 		init: init,
-		popupReplay: popupReplay
+		popupReplay: popupReplay,
+		popupRecording: popupRecording
 	}
 });

@@ -91,6 +91,11 @@ var kernel = execMain(function() {
 
 		function scrollToModule(module) {
 			setTimeout(function() {
+				// Leave enough room to scroll the short final section to the top.
+				var scheme = subDivs['scheme'][1];
+				var spacer = optTable.find('tr').last();
+				var contentHeight = spacer.position().top - scheme.position().top;
+				spacer.height(Math.max(0, scrollDiv.height() - contentHeight));
 				scrollDiv.scrollTop(module ? scrollDiv.scrollTop() + subDivs[module][1].position().top - 3 : prevScrollTop);
 			}, 0);
 		}
@@ -156,6 +161,7 @@ var kernel = execMain(function() {
 			}
 		}
 
+		MODULE_NAMES['scheme'] = forkText.colorScheme;
 		var moduleIcon = {
 			"kernel": '\ue8ce',
 			"ui": '\ue60d',
@@ -164,8 +170,53 @@ var kernel = execMain(function() {
 			"scramble": '\ue900',
 			"stats": '\ue9bb',
 			"tools": '\ue993',
-			"vrc": '\ue69d'
+			"vrc": '\ue69d',
+			"scheme": '\u25e9'
 		};
+
+		var lids = ['#000', '#ff0', '#fff'];
+		var squareDefault = '#000#f80#0f0#fff#f00#00f';
+
+		// Keep the U/R/F/D/L/B storage format and the four custom side colors.
+		function normalizeSquare(value) {
+			if (!/^(#[0-9a-f]{3}){6}$/i.test(value)) return squareDefault;
+			var colors = value.match(/#[0-9a-f]{3}/gi);
+			colors[0] = colors[0].toLowerCase();
+			colors[3] = colors[3].toLowerCase();
+			if (!lids.includes(colors[0])) colors[0] = colors[3] == '#000' ? '#fff' : '#000';
+			if (!lids.includes(colors[3]) || colors[3] == colors[0]) colors[3] = colors[0] == '#fff' ? '#000' : '#fff';
+			return colors.join('');
+		}
+
+		function updateSquareButtons(value) {
+			var colors = value.match(/#[0-9a-f]{3}/gi);
+			optTable.find('.squareScheme button').each(function() {
+				var index = +this.getAttribute('data-face');
+				this.disabled = colors[3 - index] == this.value;
+				this.setAttribute('aria-pressed', colors[index] == this.value);
+			});
+		}
+
+		function squareScheme() {
+			var labels = [forkText.top, forkText.bottom];
+			var names = [forkText.black, forkText.yellow, forkText.white];
+			var box = $('<div class="squareScheme">').append($('<strong>').text(forkText.squareOne));
+			[0, 3].forEach(function(index, i) {
+				var row = $('<div role="group">').attr('aria-label', labels[i]).appendTo(box);
+				row.append($('<span>').text(labels[i] + ' —'));
+				lids.forEach(function(color, j) {
+					$('<button type="button">').attr({'data-face': index, 'aria-label': names[j], title: names[j]})
+						.val(color).css({background: color, color: j ? '#000' : '#fff'}).click(function() {
+							var colors = getProp('colsq1').match(/#[0-9a-f]{3}/gi);
+							if (colors[3 - index] == color) return;
+							colors[index] = color;
+							setProp('colsq1', colors.join(''));
+						}).appendTo(row);
+				});
+			});
+			optTable.append($('<tr>').append($('<td colspan="3">').append(box)));
+			updateSquareButtons(getProp('colsq1'));
+		}
 
 		function generateDiv() {
 			subDivs = {};
@@ -184,6 +235,10 @@ var kernel = execMain(function() {
 					$('<th class="sr">').html('<span class="icon">\ue9bb</span>')
 				);
 				optTable.append(curDiv[1]);
+				if (module == 'scheme') {
+					squareScheme();
+					continue;
+				}
 
 				for (var key in proSets[module]) {
 					var proSet = proSets[module][key];
@@ -231,9 +286,14 @@ var kernel = execMain(function() {
 						proSet[0] = $('<input type="text" name="' + key + '" style="display:none">').val(curVal);
 						var colorsInput = [];
 						for (var i = 0; i < val.length; i++) {
+							if (key == 'colsq1' && (i == 0 || i == 3)) continue;
 							colorsInput.push($('<input type="color" name="' + key + '" data="' + (i + 1) + '" class="mulcolor">').val($.nearColor(val[i], 0, true)).change(procClick));
 						}
 						valTd.append(proSet[2], ': ', proSet[0], colorsInput);
+						if (key == 'colsq1') {
+							valTd.append(' ', $('<span class="click">').text(forkText.topBottom)
+								.click(function() { subDivs['scheme'][0].click(); }));
+						}
 					} else if (type == 5) { //internal
 						if ($.urlParam('debug')) {
 							proSet[0] = $('<input type="text" name="' + key + '" readonly>').val(curVal);
@@ -287,6 +347,8 @@ var kernel = execMain(function() {
 		}
 
 		function setProp(key, value, signalType) {
+			if (key == 'colsq1') value = normalizeSquare(value);
+			if (key == 'scrType' && value == 'ftol3t') value = 'nocache_fto1l3t';
 			for (var module in proSets) {
 				if (key in proSets[module] && proSets[module][key][0] !== undefined && proSets[module][key][0].val() != value) {
 					proSets[module][key][0].val(value);
@@ -295,6 +357,13 @@ var kernel = execMain(function() {
 			}
 			if (getProp(key) !== value) {
 				properties[key] = value;
+				if (key == 'colsq1') {
+					updateSquareButtons(value);
+					optTable.find('input[type=color][name=colsq1]').each(function() {
+						var offset = (+this.getAttribute('data') - 1) * 4;
+						this.value = $.nearColor(value.slice(offset, offset + 4), 0, true);
+					});
+				}
 				pushSignal('property', [key, getProp(key), signalType || 'modify']);
 			}
 		}
@@ -340,6 +409,8 @@ var kernel = execMain(function() {
 
 		function load() {
 			properties = $.getStorage('properties', {});
+			if ('colsq1' in properties) properties['colsq1'] = normalizeSquare(properties['colsq1']);
+			if (properties['scrType'] == 'ftol3t') properties['scrType'] = 'nocache_fto1l3t';
 		}
 
 		$(function() {
@@ -620,7 +691,7 @@ var kernel = execMain(function() {
 			".click{color:?}" +
 			".mywindow,.popup,.dialog,.table,.table td,.table th,textarea,.tabValue,.opttable td.sr,.sflt .bimg{border-color:?}" +
 			"html:not(.m) #avgstr .click:hover,#avgstr .click:active{background-color:?}" +
-			"select,input[type='button'],input[type='text']{color:?;background:?;border-color:?}" +
+			"select,input[type='button'],input[type='text'],.scropt-search{color:?;background:?;border-color:?}" +
 			"input:disabled,table.opttable tr:nth-child(odd) td:first-child,div.helptable li:nth-child(odd){background:?}" +
 			".times.pb{color:?}" +
 			".mywindow::before,.popup,.dialog,#leftbar::before";
@@ -833,7 +904,7 @@ var kernel = execMain(function() {
 			regProp('color', 'colpyr', 4, 'Pyraminx', ['#0f0#f00#00f#ff0']);
 			regProp('color', 'colskb', 4, 'Skewb', ['#fff#00f#f00#ff0#0f0#f80']);
 			regProp('color', 'colmgm', 4, 'Megaminx', ['#fff#d00#060#81f#fc0#00b#ffb#8df#f83#7e0#f9f#999']);
-			regProp('color', 'colsq1', 4, 'SQ1', ['#ff0#f80#0f0#fff#f00#00f']);
+			regProp('color', 'colsq1', 4, 'SQ1', ['#000#f80#0f0#fff#f00#00f']);
 			regProp('color', 'colclk', 4, 'Clock', ['#f00#37b#5cf#ff0#850']);
 			regProp('color', 'col15p', 4, '15 Puzzle', ['#f99#9f9#99f#fff']);
 			regProp('color', 'colfto', 4, 'FTO', ['#fff#808#0d0#f00#00f#bbb#ff0#fa0']);

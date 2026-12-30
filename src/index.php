@@ -11,6 +11,7 @@
   <link rel='stylesheet' type='text/css' href='css/style.css'>
   <script type="text/javascript" src="js/lib/jquery-1.8.0.js"></script>
   <script type="text/javascript" src="js/lib/utillib.js"></script>
+  <script type="text/javascript" src="js/lib/forklocale.js"></script>
   <script type="text/javascript" src="js/lib/sha256.js"></script>
   <script type="text/javascript" src="js/lib/isaac.js"></script>
   <script type="text/javascript" src="js/lib/mathlib.js"></script>
@@ -31,6 +32,8 @@
   <script type="text/javascript" src="js/timer/input.js"></script>
   <script type="text/javascript" src="js/solver/ftocta.js"></script>
   <script type="text/javascript" src="js/solver/megaminx.js"></script>
+  <script type="text/javascript" src="js/scramble/training_cases.js"></script>
+  <script type="text/javascript" src="js/scramble/training.js"></script>
   <script type="text/javascript" src="js/scramble/scramble.js"></script>
   <script type="text/javascript" src="js/scramble/megascramble.js"></script>
   <script type="text/javascript" src="js/scramble/scramble_333_edit.js"></script>

@@ -86,6 +86,7 @@ window.twistyjs = (function() {
 		var moveQueue = [];
 
 		var camera, scene, renderer;
+		var viewRoot;
 		var twistyCanvas;
 		var touchCube;
 		var cameraTheta = 0;
@@ -133,7 +134,15 @@ window.twistyjs = (function() {
 			 */
 
 			twisty = createTwisty(twistyType);
-			scene.addObject(twisty._3d);
+			viewRoot = null;
+			if (twistyType.allowViewRotation) {
+				viewRoot = new THREE.Object3D();
+				viewRoot.matrixAutoUpdate = false;
+				viewRoot.addChild(twisty._3d);
+				scene.addObject(viewRoot);
+			} else {
+				scene.addObject(twisty._3d);
+			}
 
 			/*
 			 * Go!
@@ -398,6 +407,26 @@ window.twistyjs = (function() {
 		this.cam = function(deltaTheta) {
 			moveCameraDelta(deltaTheta, 0);
 		}
+
+		this.rotateView = function(horizontal, vertical) {
+			if (!viewRoot) {
+				return;
+			}
+			// Rotate the display parent so the puzzle's move coordinates stay the same.
+			if (horizontal || vertical) {
+				var turn = new THREE.Matrix4();
+				if (vertical) {
+					turn.setRotationX(vertical * Math.PI / 2);
+				} else {
+					turn.setRotationY(horizontal * Math.PI / 2);
+				}
+				viewRoot.matrix.multiply(turn, viewRoot.matrix);
+			} else {
+				viewRoot.matrix.identity();
+			}
+			viewRoot.matrixWorldNeedsUpdate = true;
+			render();
+		};
 
 		function render() {
 			renderer.render(scene, camera);

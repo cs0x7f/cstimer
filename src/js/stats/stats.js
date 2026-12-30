@@ -441,12 +441,14 @@ var stats = execMain(function(kpretty, round, kpround) {
 					logohint.push.bind(logohint, LGHINT_COPYFAIL)
 				);
 			} else if (which == 'r') {
-				var time = timesAt(cfmIdx);
-				if (time[4]) {
-					var puzzle = typeof time[4][1] == 'string' && time[4][1] || tools.getCurPuzzle() || '333';
-					puzzleFactory.popupReplay(time[1], time[4][0], puzzle);
-				}
+				openReconstruction(cfmIdx);
 			}
+		}
+
+		function openReconstruction(idx) {
+			// Restoring the last-solve tool can change cfmIdx.
+			hideToTools();
+			recons.openSolve(idx);
 		}
 
 		function delLast() {
@@ -519,13 +521,7 @@ var stats = execMain(function(kpretty, round, kpround) {
 				var time = timesAt(cfmIdx);
 				time && scramble.pushScramble(time[1]);
 			}.bind(null, cfmIdx)]];
-			var curTime = timesAt(cfmIdx);
-			if (curTime && curTime[4]) {
-				params.push([TOOLS_RECONS, function() {
-					hideToTools();
-					kernel.pushSignal('reqrec', [timesAt(cfmIdx), cfmIdx]);
-				}]);
-			}
+			params.push([TOOLS_RECONS, openReconstruction.bind(null, idx)]);
 			kernel.showDialog(params, 'cfm', STATS_SOLVEHEAD.split('|')[0].replace('%d', cfmIdx + 1), undefined, 'noScrollBar');
 		}
 
