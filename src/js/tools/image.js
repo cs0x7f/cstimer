@@ -160,6 +160,15 @@ var image = (function() {
 
 		function drawPosit(svg, sc, colors, sq2sc, half, scale) {
 			scale = scale || 1;
+			// Draw Square-1 faces last to keep adjacent black pieces distinguishable.
+			var faces = [];
+			function drawFace(color, points, trans) {
+				if (!sq2sc) {
+					faces.push([Transform(points, trans), color]);
+				} else {
+					drawPolygon(svg, color, points, trans);
+				}
+			}
 			for (var i = 0; i < (half ? 12 : 24); i++) {
 				var trans = i < 12 ? [width * scale, sqb / scale, sqb / scale] :
 					[width * scale, sqb * 3 / scale, sqb / scale];
@@ -180,17 +189,18 @@ var image = (function() {
 							Rotate(cpr, cRot), trans);
 						drawPolygon(svg, colors[ccol[val]] || gray,
 							Rotate(cpl, cRot), trans);
-						drawPolygon(svg, colorUD,
-							Rotate(cps, cRot), trans);
+						drawFace(colorUD, Rotate(cps, cRot), trans);
 						i++;
 					}
 				} else { // edge
 					drawPolygon(svg, colors[ecol[val]] || gray,
 						Rotate(ep, eRot), trans);
-					drawPolygon(svg, colorUD,
-						Rotate(eps, eRot), trans);
+					drawFace(colorUD, Rotate(eps, eRot), trans);
 				}
 			}
+			faces.forEach(function(face) {
+				svg.addPoly(face[0], face[1], '#737989');
+			});
 		}
 
 		function llImage(sc, sq2sc, img, mode, scale) {

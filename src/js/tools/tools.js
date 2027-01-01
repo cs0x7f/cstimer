@@ -52,6 +52,8 @@ var tools = (function() {
 	}
 
 	function puzzleType(scrambleType) {
+		var training = /^nocache_(sq|333|fto)[a-z0-9]+$/.exec(scrambleType);
+		if (training) return training[1] == 'sq' ? 'sq1' : training[1];
 		if (/^222(so|[236o]|eg[012]?|tc[np]?|lsall|nb|easy)$/.exec(scrambleType)) {
 			return "222";
 		} else if (/^(333(oh?|ni|f[mt]|drud|custom)?|(z[zb]|[coep]|c[om]|2g|ls|tt)?ll|zbllx2|pllx2|ollx2|lse(mu)?|2genl?|3gen_[LF]|edges|corners|f2l|lsll2|(zb|w?v|eo)ls|roux|RrU|half|easyx?c|eoline|eocross|sbrx|mt(3qb|eole|tdr|6cp|l5ep|cdrll)|nocache_333(bld|pat)spec)$/.exec(scrambleType)) {
@@ -399,7 +401,7 @@ var tools = (function() {
 	}) : {};
 
 	var lastTrain = null;
-	var trainScrambleRe = /^((z[zb]|[coep]|c[om]|2g|ls|tt)?ll|zbllx2|pllx2|ollx2|lse(mu)?|2genl?|3gen_[LF]|333drud|f2l|lsll2|(zb|w?v|eo)ls|roux|eoline|eocross|sbrx|mt(3qb|eole|tdr|6cp|l5ep|cdrll)|222(eg[012]?|tc[np]?|lsall)|444(p[op]ll|l8e))$/;
+	var trainScrambleRe = /^(nocache_(sq|333|fto)[a-z0-9]+|(z[zb]|[coep]|c[om]|2g|ls|tt)?ll|zbllx2|pllx2|ollx2|lse(mu)?|2genl?|3gen_[LF]|333drud|f2l|lsll2|(zb|w?v|eo)ls|roux|eoline|eocross|sbrx|mt(3qb|eole|tdr|6cp|l5ep|cdrll)|222(eg[012]?|tc[np]?|lsall)|444(p[op]ll|l8e))$/;
 
 	function isCurTrainScramble(scramble) {
 		return !!trainScrambleRe.exec((scramble || curScramble || [])[0]);

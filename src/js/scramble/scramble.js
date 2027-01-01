@@ -206,7 +206,17 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 	var div = $('<div id="scrambleDiv"/>');
 	var title = $('<div />').addClass('title');
 	var selects = [$('<select />'), $('<select />')];
-	var menu = new kernel.TwoLvMenu(scrdata, loadScrOptsAndGen, selects[0], selects[1], '333');
+	algTrainer.install(scrdata);
+	var activeDrill, lastDrill;
+	var renderDrill = algTrainer.mount(div, function(item) {
+		activeDrill = item;
+		scrambleOK(item.scramble);
+	});
+	// Keep the legacy type in scrdata for statistics on older sessions.
+	var menuData = scrdata.map(function(group) {
+		return [group[0], group[1].filter(function(entry) { return entry[1] != 'ftol3t'; })];
+	});
+	var menu = new kernel.TwoLvMenu(menuData, loadScrOptsAndGen, selects[0], selects[1], '333');
 	var scrOpt = $('<input type="button" class="icon">').val('\ue994');
 	var scrOptDiv = $('<div>');
 	var scrFltDiv = $('<div class="sflt">');
@@ -230,6 +240,9 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 	var scrTPRe = /^\$T([a-zA-Z0-9]+)(-[0-9]+)?\$\s*(.*)$/;
 
 	function genScramble() {
+		if (!isDisplayLast) lastDrill = activeDrill;
+		activeDrill = null;
+		renderDrill(null);
 		kernel.blur();
 		kernel.pushSignal('scrambling', type);
 		sdiv.html(SCRAMBLE_SCRAMBLING + '...');
@@ -264,6 +277,7 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 
 	function procLastClick() {
 		isDisplayLast = true;
+		renderDrill(lastDrill, true);
 		sdiv.html(scrStd(lasttype, lastscramble, lastlen, true));
 		lastClick.removeClass('click').unbind('click');
 		if (lastscramble != undefined) {
@@ -274,6 +288,7 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 	function procNextClick() {
 		if (isDisplayLast) {
 			isDisplayLast = false;
+			renderDrill(activeDrill);
 			sdiv.html(scrStd(type, scramble, len, true));
 			lastClick.addClass('click').reclk(procLastClick);
 			kernel.pushSignal('scrambleX', scrStd(type, scramble, len));
@@ -283,6 +298,9 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 	}
 
 	function pushScramble(_scramble) {
+		if (!isDisplayLast) lastDrill = activeDrill;
+		activeDrill = null;
+		renderDrill(null);
 		if (!isDisplayLast) {
 			lasttype = type;
 			lastscramble = scramble;
@@ -413,6 +431,11 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 			remoteScrambleGen.clear();
 		}
 
+		if (algTrainer.sets[realType]) {
+			activeDrill = algTrainer.generate(algTrainer.sets[realType], rndState(scrFlt[1], getExtra(realType, 1)));
+			scramble = activeDrill.scramble;
+			return;
+		}
 		if (realType in scramblers) {
 			var cachedScr = $.getStorage('cachedScr', {}) || {};
 			var detailType = JSON.stringify([realType, len, scrFlt[1], neutLevel]);
@@ -423,7 +446,9 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 			} else {
 				scramble = scramblers[realType](realType, len, rndState(scrFlt[1], getExtra(realType, 1)), neutLevel, scrFlt[1]);
 			}
-			genCachedScramble([realType, len, rndState(scrFlt[1], getExtra(realType, 1)), neutLevel, scrFlt[1]], detailType);
+			if (!realType.startsWith('nocache_')) {
+				genCachedScramble([realType, len, rndState(scrFlt[1], getExtra(realType, 1)), neutLevel, scrFlt[1]], detailType);
+			}
 			return;
 		}
 
@@ -431,6 +456,7 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 	}
 
 	function scrambleOK(scrStr) {
+		renderDrill(activeDrill);
 		scramble = (scrStr || scramble).replace(/(\s*)$/, "");
 		sdiv.html(scrStd(type, scramble, len, true));
 		kernel.pushSignal('scramble', scrStd(type, scramble, len));
@@ -621,10 +647,10 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 	function loadScrOpts() {
 		kernel.blur();
 		var idx = menu.getSelIdx();
-		if (!scrdata[idx[0]] || !scrdata[idx[0]][1] || !scrdata[idx[0]][1][idx[1]]) {
+		if (!menuData[idx[0]] || !menuData[idx[0]][1][idx[1]]) {
 			idx = [0, 0];
 		}
-		var len = scrdata[idx[0]][1][idx[1]][2];
+		var len = menuData[idx[0]][1][idx[1]][2];
 		scrLen.val(Math.abs(len));
 		scrLen[0].disabled = len <= 0;
 		var curType = menu.getSelected();
@@ -650,7 +676,7 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 	}
 
 	function showScrOpt() {
-		scrFltDiv.empty();
+		scrFltDiv.empty().toggleClass('sflt-fto', tools.puzzleType(type) == 'fto');
 		var modified = false;
 		var data = getExtra(type, 0);
 		var probs = getExtra(type, 1);
@@ -662,9 +688,15 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 			var imgGen = getExtra(type, 2);
 			sel = getScrFltSel(type, data);
 			scrFltDiv.append(scrFltSelAll, scrFltSelNon);
+			var searchLabel = forkText.caseSearch;
+			var search = $('<input type="search" class="scropt-search">')
+				.attr({'aria-label': searchLabel, placeholder: searchLabel});
 			var cardDiv = $('<div>');
+			var results = $('<div class="scropt-results">').hide();
+			var empty = $('<p role="status">').text(forkText.noMatchingCases).hide();
+			var searchCards = [];
 			var openEnt = null;
-			scrFltDiv.append(cardDiv);
+			scrFltDiv.append($('<p class="scropt-search-row">').append(search), cardDiv, results, empty);
 
 			var entMap = {};
 			var entities = [];
@@ -695,6 +727,18 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 				label.append(img);
 			}
 
+			function caseChoice(ent, idx, name) {
+				var chk = $('<input type="checkbox">').prop('checked', !!sel[idx]);
+				var label = $('<label>').attr('title', data[idx]).addClass('bimg')
+					.append(chk, ' ', $('<span>').text(name));
+				addThumb(label, idx);
+				chk.change(function() {
+					sel[idx] = this.checked ? 1 : 0;
+					updateEnt(ent);
+				});
+				return {card: $('<div>').append(label), chk: chk};
+			}
+
 			function updateEnt(ent) {
 				var cnt = 0;
 				for (var i = 0; i < ent.idx.length; i++) {
@@ -706,11 +750,10 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 				if (ent.toggle) {
 					ent.toggle.text('[' + cnt + '/' + total + ']');
 				}
-				if (!ent.caseChks) {
-					return;
-				}
-				for (var i = 0; i < ent.caseChks.length; i++) {
-					ent.caseChks[i][0].checked = !!sel[ent.idx[i]];
+				for (var i = 0; i < ent.idx.length; i++) {
+					var idx = ent.idx[i];
+					if (ent.caseChks) ent.caseChks[i].prop('checked', !!sel[idx]);
+					if (searchCards[idx]) searchCards[idx].chk.prop('checked', !!sel[idx]);
 				}
 			}
 
@@ -720,16 +763,9 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 				}
 				ent.caseChks = [];
 				$.each(ent.idx, function(_, idx) {
-					var label = $('<label>').attr('title', data[idx]).addClass('bimg');
-					var chk = $('<input type="checkbox">');
-					label.append(chk, ' ', $('<span>').text(data[idx].slice(data[idx].indexOf('-') + 1)));
-					addThumb(label, idx);
-					chk.change(function() {
-						sel[idx] = this.checked ? 1 : 0;
-						updateEnt(ent);
-					});
-					ent.caseChks.push(chk);
-					ent.detail.append($('<div>').append(label));
+					var choice = caseChoice(ent, idx, data[idx].slice(ent.name.length + 1));
+					ent.caseChks.push(choice.chk);
+					ent.detail.append(choice.card);
 				});
 				updateEnt(ent);
 			}
@@ -789,6 +825,30 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 			for (var i = 0; i < entities.length; i++) {
 				addCard(entities[i]);
 			}
+
+			function normalizeName(text) {
+				return text.toLowerCase().replace(/[‐‑–]/g, '-').replace(/\s+/g, ' ').trim();
+			}
+
+			var searchableNames = data.map(normalizeName);
+			search.on('input', function() {
+				var query = normalizeName(this.value);
+				results.children().detach();
+				cardDiv.toggle(!query);
+				results.toggle(!!query);
+				if (query) {
+					entities.forEach(function(ent) {
+						ent.idx.forEach(function(idx) {
+							if (!searchableNames[idx].includes(query)) return;
+							if (!searchCards[idx]) {
+								searchCards[idx] = caseChoice(ent, idx, data[idx]);
+							}
+							results.append(searchCards[idx].card);
+						});
+					});
+				}
+				empty.toggle(!!query && !results.children().length);
+			});
 
 			function setAll(val) {
 				for (var i = 0; i < sel.length; i++) {
@@ -950,12 +1010,14 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 			var n_scramble = ~~scrNum.val();
 			genScrambles = "";
 			var scramble_copy = scramble;
+			var drillCopy = activeDrill;
 			var pre = prefix.val();
 			for (var i = 0; i < n_scramble; i++) {
 				calcScramble();
 				genScrambles += pre.replace('1', i + 1) + scramble + "\n";
 			}
 			scramble = scramble_copy;
+			activeDrill = drillCopy;
 			output.text(genScrambles);
 			$.clipboardCopy(genScrambles).then(
 				logohint.push.bind(logohint, LGHINT_SCRCOPY),
@@ -1022,7 +1084,7 @@ var scramble = ISCSTIMER && execMain(function(rn, rndEl) {
 
 		title.append($('<nobr>').append(selects[0], ' ', selects[1], ' ', scrOpt), " <wbr>");
 		title.append($('<nobr>').append(lastClick, '/', nextClick, ' ', SCRAMBLE_SCRAMBLE));
-		div.append(title, ssdiv.append(sdiv).click(procScrambleClick));
+		div.prepend(title, ssdiv.append(sdiv).click(procScrambleClick));
 		tools.regTool('scrgen', TOOLS_SCRAMBLE + '>' + TOOLS_SCRGEN, scrambleGenerator);
 		ssdiv.click(function() {
 			title.show();
