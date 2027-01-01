@@ -24,6 +24,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          submodules: recursive
       - name: Setup java
         uses: actions/setup-java@v6
         with: 
@@ -34,7 +36,11 @@ jobs:
         with:
           php-version: '8.0'
       - name: Build cstimer
-        run: mkdir dist/local dist/local/js dist/local/css && make local
+        run: |
+          mkdir -p dist/local/js dist/local/css
+          make local
+          make -C src/camera
+          cp -r dist/camera_worker dist/local/camera_worker
       - name: Setup Pages
         uses: actions/configure-pages@v6
       - name: Upload artifact

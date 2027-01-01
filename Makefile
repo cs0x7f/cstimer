@@ -67,6 +67,7 @@ tools/image.js \
 tools/cross.js \
 tools/eoline.js \
 tools/roux1.js \
+tools/camera.js \
 tools/pat3x3gen.js \
 tools/metronome.js \
 tools/syncseed.js \

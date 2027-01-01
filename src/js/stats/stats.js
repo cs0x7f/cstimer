@@ -1840,9 +1840,9 @@ var stats = execMain(function(kpretty, round, kpround) {
 			table_ctrl.hideAll();
 		} else if (signal == 'button' && value[0] == 'stats' && value[1]) {
 			setTimeout(resultsHeight, 50);
-		} else if (signal == 'giirecons') {
+		} else if (signal == 'giirecons' || signal == 'camrecons') {
 			var idx = times.length - 1;
-			if (idx < 0 || times[idx][1] != value[0]) {
+			if (idx < 0 || times[idx][1] != value[0] || times[idx][4]) {
 				return;
 			}
 			editTimes(idx, 0, function() {
@@ -1850,7 +1850,7 @@ var stats = execMain(function(kpretty, round, kpround) {
 				timesExtra[idx] = null;
 			});
 			sessionManager.save(idx);
-			updateUtil(['giirecons', idx]);
+			updateUtil([signal, idx]);
 		}
 	}
 
@@ -1871,6 +1871,7 @@ var stats = execMain(function(kpretty, round, kpround) {
 		kernel.regListener('stats', 'ashow', procSignal);
 		kernel.regListener('stats', 'button', procSignal);
 		kernel.regListener('stats', 'giirecons', procSignal);
+		kernel.regListener('stats', 'camrecons', procSignal);
 		kernel.regProp('stats', 'trim', 1, PROPERTY_TRIM, ['p5', ['0', '1', 'p1', 'p5', 'p10', 'p20', 'm'], ['0', '1', '1%', '5%', '10%', '20%', '50%/' + PROPERTY_TRIM_MED]], 1);
 		kernel.regProp('stats', 'trimr', 1, PROPERTY_TRIMR, ['a', ['a', '0', '1', 'p1', 'p5', 'p10', 'p20', 'm'], ['auto', '0', '1', '1%', '5%', '10%', '20%', '50%/' + PROPERTY_TRIM_MED]], 1);
 		kernel.regProp('stats', 'statsum', 0, PROPERTY_SUMMARY, [true], 1);

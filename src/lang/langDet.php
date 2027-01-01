@@ -1,5 +1,5 @@
 <?php
-$version = "2026.12.27";
+$version = "2027.01.01";
 
 function prefered_language($available_languages, $req_lang) {
   if ($req_lang == "auto" && isset($_SERVER['HTTP_ACCEPT_LANGUAGE'])) {

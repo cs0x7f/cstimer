@@ -677,3 +677,5 @@ var TOOLS_MTRNM_BEEPAT = 'Beep at';
 var TOOLS_BLDHELPER_SCR = 'Scrambler';
 var GSOLVER_SQ1 = 'Shape|Color';
 var GSOLVER_NOSOLNMOVES = 'no solution found in %d moves';
+var TOOLS_CAMERA_RECONSTRUCTION = 'Camera Reconstruction';
+var TOOLS_CAMERA_HINT = 'Keep the camera pointed at the cube while solving; reconstruction is attempted on timer stop. Recognition accuracy depends on lighting and viewing angle; we are continuously improving it. All processing happens on your device; no video is uploaded.';

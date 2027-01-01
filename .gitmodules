@@ -1,0 +1,4 @@
+[submodule "src/camera"]
+	path = src/camera
+	url = https://github.com/cs0x7f/God-s_EYE.git
+	branch = cstimer_worker

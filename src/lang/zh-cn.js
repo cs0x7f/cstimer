@@ -677,3 +677,5 @@ var TOOLS_MTRNM_BEEPAT = '提示时刻';
 var TOOLS_BLDHELPER_SCR = '打乱';
 var GSOLVER_SQ1 = '形状|颜色';
 var GSOLVER_NOSOLNMOVES = '在%d步内未找到解法';
+var TOOLS_CAMERA_RECONSTRUCTION = '摄像头复盘';
+var TOOLS_CAMERA_HINT = '还原过程中请将摄像头对准魔方，停表后将尝试生成复盘。识别准确度受光线和视角影响，我们正在持续改进。所有处理都在你的设备上完成，视频不会上传。';
