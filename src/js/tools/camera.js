@@ -15,6 +15,8 @@ var cameraTool = execMain(function() {
 	var startingWorker = false;
 	var inFlight = 0;
 	var frameCallback = null;
+	var previewRatio = 1;
+	var previewRes = null;
 	var faceChars = 'URFDLB';
 	var swatches = ['#ffffff', '#ff2444', '#14ed80', '#ffec25', '#ff8200', '#2788ff'];
 	var stateWidth = 30;
@@ -288,23 +290,15 @@ var cameraTool = execMain(function() {
 		'top': '0',
 		'width': '100%',
 		'height': '100%',
-		'object-fit': 'contain',
-		'background': '#000'
-	});
-	var overlay = $('<canvas />').css({
-		'position': 'absolute',
-		'left': '0',
-		'top': '0',
-		'width': '100%',
-		'height': '100%',
+		'opacity': '0',
 		'pointer-events': 'none'
 	});
-	var preview = $('<div />').css({
-		'position': 'relative',
-		'width': 'min(100cqw, 100cqh, 480px)',
-		'aspect-ratio': '1 / 1',
-		'background': '#000'
-	}).append(video, overlay);
+	var overlay = $('<canvas />').css({
+		'width': 'min(100cqw, calc(100cqh * var(--preview-ratio, 1)), 480px)',
+		'aspect-ratio': 'var(--preview-ratio, 1)',
+		'background': '#000',
+		'pointer-events': 'none'
+	});
 	var previewShell = $('<div />').css({
 		'position': 'absolute',
 		'left': '0',
@@ -316,7 +310,7 @@ var cameraTool = execMain(function() {
 		'justify-content': 'center',
 		'overflow': 'hidden',
 		'container-type': 'size'
-	}).append(preview);
+	}).append(video, overlay);
 	var deviceSel = $('<select />');
 	var locatorSel = $('<select />').append(
 		$('<option value="auto" />').text('Auto'),
@@ -392,6 +386,13 @@ var cameraTool = execMain(function() {
 		locatorSel.rechg(function() {
 			cameraOpts['locator'] = locatorSel.val();
 		});
+		deviceSel.rechg(function() {
+			if (stream) {
+				stopFrames();
+				stopStream();
+				openCamera();
+			}
+		});
 		kernel.showDialog([dialogRoot, undefined, undefined, $.noop,
 			['Open camera', function() {
 				toggleCamera();
@@ -409,7 +410,7 @@ var cameraTool = execMain(function() {
 	}
 
 	function updateControls() {
-		var disabled = opening || !!stream;
+		var disabled = opening || state === 'track';
 		if (openBtn) {
 			openBtn.val(stream ? 'Close camera' : 'Open camera').prop('disabled', opening);
 		}
@@ -426,42 +427,18 @@ var cameraTool = execMain(function() {
 	}
 
 	function clearPreview() {
+		previewRes = null;
 		var canvas = overlay[0];
 		var ctx = canvas.getContext('2d');
 		ctx.setTransform(1, 0, 0, 1, 0, 0);
 		ctx.clearRect(0, 0, canvas.width, canvas.height);
 	}
 
-	function drawPreview(res) {
-		if (!res || !res['roi'] || !res['points']) {
-			return;
-		}
-		var rect = preview[0].getBoundingClientRect();
-		var vw = video[0].videoWidth;
-		var vh = video[0].videoHeight;
-		if (!rect.width || !rect.height || !vw || !vh) {
-			return;
-		}
-		var ratio = Math.min(rect.width / vw, rect.height / vh);
-		var iw = vw * ratio;
-		var ih = vh * ratio;
-		var left = (rect.width - iw) / 2;
-		var top = (rect.height - ih) / 2;
+	function drawOverlay(ctx, rect, res) {
 		var roi = res['roi'];
-		var a = roi['size'] * Math.min(iw, ih);
-		var x = left + iw * roi['x'] - a / 2;
-		var y = top + ih * roi['y'] - a / 2;
-		var canvas = overlay[0];
-		var dpr = window.devicePixelRatio || 1;
-		var cw = Math.round(rect.width * dpr);
-		var ch = Math.round(rect.height * dpr);
-		if (canvas.width !== cw || canvas.height !== ch) {
-			canvas.width = cw;
-			canvas.height = ch;
-		}
-		var ctx = canvas.getContext('2d');
-		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-		ctx.clearRect(0, 0, rect.width, rect.height);
+		var a = roi['size'] * Math.min(rect.width, rect.height);
+		var x = rect.width * roi['x'] - a / 2;
+		var y = rect.height * roi['y'] - a / 2;
 		ctx.strokeStyle = '#79f7cc';
 		ctx.lineWidth = 1.5;
 		ctx.setLineDash([6, 4]);
@@ -477,6 +454,39 @@ var cameraTool = execMain(function() {
 			ctx.arc(x + a * point[0], y + a * point[1], Math.max(3, a / 50), 0, 2 * Math.PI);
 			ctx.fill();
 			ctx.stroke();
+		}
+	}
+
+	function drawFrame(image) {
+		var vw = image.displayWidth || image.width;
+		var vh = image.displayHeight || image.height;
+		if (!vw || !vh) {
+			return;
+		}
+		var canvas = overlay[0];
+		var aspect = vw / vh;
+		if (aspect !== previewRatio) {
+			previewRatio = aspect;
+			canvas.style.setProperty('--preview-ratio', aspect);
+		}
+		var rect = canvas.getBoundingClientRect();
+		if (!rect.width || !rect.height) {
+			return;
+		}
+		var dpr = window.devicePixelRatio || 1;
+		var cw = Math.round(rect.width * dpr);
+		var ch = Math.round(rect.height * dpr);
+		if (canvas.width !== cw || canvas.height !== ch) {
+			canvas.width = cw;
+			canvas.height = ch;
+		}
+		var ctx = canvas.getContext('2d');
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		ctx.fillStyle = '#000';
+		ctx.fillRect(0, 0, rect.width, rect.height);
+		ctx.drawImage(image, 0, 0, rect.width, rect.height);
+		if (previewRes && previewRes['roi'] && previewRes['points']) {
+			drawOverlay(ctx, rect, previewRes);
 		}
 	}
 
@@ -558,11 +568,20 @@ var cameraTool = execMain(function() {
 	}
 
 	function sendFrame(type) {
-		if (inFlight >= maxInFlight || !workerLink.ready()) {
+		var dialogOpen = !!dialogRoot.closest('.dialog').length;
+		var canSend = inFlight < maxInFlight && workerLink.ready();
+		if (!dialogOpen && !canSend) {
 			return;
 		}
 		var image = takeFrame();
 		if (!image) {
+			return;
+		}
+		if (dialogOpen) {
+			drawFrame(image);
+		}
+		if (!canSend) {
+			image.close();
 			return;
 		}
 		var started = performance.now();
@@ -584,7 +603,7 @@ var cameraTool = execMain(function() {
 				showState(res['grid']);
 			}
 			if (type === 'preview') {
-				drawPreview(res);
+				previewRes = res;
 			}
 		}, function(e) {
 			inFlight--;
@@ -651,6 +670,7 @@ var cameraTool = execMain(function() {
 			playVideo();
 			setStatus('Camera ready', 'ready');
 			updateControls();
+			updateDevices();
 			scheduleCamera();
 		}, function(e) {
 			fail('Camera error: ' + e.message);
